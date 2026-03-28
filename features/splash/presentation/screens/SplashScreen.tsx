@@ -4,6 +4,7 @@ import { Text, View } from "react-native";
 
 import { Loading } from "@/shared/components/Loading";
 import { Logo } from "@/shared/components/Logo";
+import { fonts } from "@/shared/theme/constants/fonts";
 
 export const SplashScreen = () => {
   const theme = useTheme();
@@ -16,20 +17,20 @@ export const SplashScreen = () => {
       <Logo size={80} />
 
       <Text
-        className="mt-6 text-2xl font-bold"
-        style={{ color: theme.textPrimary }}>
+        className="mt-6 text-2xl"
+        style={{ color: theme.textPrimary, fontFamily: fonts.heading }}>
         {t("appName")}
       </Text>
 
       <Text
-        className="mt-1 text-base text-center max-w-xs"
-        style={{ color: theme.textSecondary }}>
+        className="mt-1 text-sm text-center tracking-widest uppercase"
+        style={{ color: theme.accent, fontFamily: fonts.headingSemiBold }}>
         {t("tagline")}
       </Text>
 
       <Text
-        className="text-sm text-center"
-        style={{ color: theme.textMuted }}>
+        className="mt-1 text-sm text-center"
+        style={{ color: theme.textMuted, fontFamily: fonts.body }}>
         {t("subtitle")}
       </Text>
 
