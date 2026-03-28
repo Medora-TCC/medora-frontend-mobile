@@ -5,6 +5,7 @@ module.exports = {
     "./features/**/*.{js,ts,tsx}",
     "./shared/**/*.{js,ts,tsx}",
   ],
+  presets: [require("nativewind/preset")],
   theme: {
     extend: {},
   },

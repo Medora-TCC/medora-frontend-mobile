@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import "../global.css";
 import { I18nProvider } from "./providers/I18nProvider";
 import { ThemeProvider } from "./providers/ThemeProvider";
 
