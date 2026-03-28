@@ -1,5 +1,5 @@
-import { darkTheme } from "@/shared/theme/themes/dark";
-import { lightTheme } from "@/shared/theme/themes/light";
+import { darkTheme } from "@/shared/theme/constants/dark";
+import { lightTheme } from "@/shared/theme/constants/light";
 import { createContext, PropsWithChildren, useContext } from "react";
 import { useColorScheme } from "react-native";
 
