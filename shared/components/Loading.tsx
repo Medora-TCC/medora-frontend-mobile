@@ -2,7 +2,7 @@ import { useTheme } from "@/app/providers/ThemeProvider";
 import { useEffect, useRef } from "react";
 import { Animated, View } from "react-native";
 
-export const LoadingDots = ({ size = 6, gap = 4, count = 3 }: { size?: number; gap?: number; count?: number; }) => {
+export const Loading = ({ size = 6, gap = 4, count = 3 }: { size?: number; gap?: number; count?: number; }) => {
   const theme = useTheme();
 
   const animations = useRef(Array.from({ length: count }, () => new Animated.Value(0))).current;
