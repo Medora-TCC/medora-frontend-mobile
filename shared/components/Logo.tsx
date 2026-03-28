@@ -7,18 +7,16 @@ export const Logo = ({ size = 64 }: { size?: number }) => {
 
   return (
     <View
+      className="rounded-2xl items-center justify-center"
       style={{
         width: size,
         height: size,
-        borderRadius: 16,
-        alignItems: "center",
-        justifyContent: "center",
         backgroundColor: theme.primary,
       }}
     >
       <LogoIcon
-        width={size * 0.5}
-        height={size * 0.5}
+        width={size * 0.8}
+        height={size * 0.8}
         fill={theme.textInverse}
       />
     </View>

@@ -2,7 +2,7 @@
   <!--
     Medora — Icon Solo
     Escudo solido com cruz vazada (negativa)
-    Cor: Current Color (para funcionar com o Tailwind)
+    Cor: Current Color (para funcionar com o tema)
   -->
   <path
     fill-rule="evenodd"
