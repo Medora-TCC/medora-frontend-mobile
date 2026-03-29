@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!--
+    Medora — Icon Solo (Monocromatico)
+    Para impressao P&B, marcas d'agua
+  -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    fill="#1E293B"
+    d="
+      M 20,4
+      L 44,4
+      Q 56,4 56,16
+      L 56,32
+      Q 56,48 37,56
+      A 6,5 0 0 1 27,56
+      Q 8,48 8,32
+      L 8,16
+      Q 8,4 20,4
+      Z
+
+      M 27,18
+      L 37,18
+      L 37,25
+      L 44,25
+      L 44,35
+      L 37,35
+      L 37,42
+      L 27,42
+      L 27,35
+      L 20,35
+      L 20,25
+      L 27,25
+      Z
+    "
+  />
+</svg>
