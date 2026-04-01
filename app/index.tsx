@@ -1,5 +1,5 @@
-import { SplashScreen } from "@/features/splash/presentation/screens/SplashScreen";
+import { Redirect } from "expo-router";
 
 export default function Home() {
-  return <SplashScreen />;
+  return <Redirect href="/login" />;
 }
