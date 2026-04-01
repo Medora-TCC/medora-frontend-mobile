@@ -1,3 +1,4 @@
+import { SplashScreen } from "@/features/splash/presentation/screens/SplashScreen";
 import {
   Inter_400Regular,
   Inter_600SemiBold,
@@ -20,7 +21,9 @@ export default function RootLayout() {
     Inter_600SemiBold,
   });
 
-  if (!fontsLoaded) return null; 
+  if (!fontsLoaded) {
+    return <SplashScreen />;
+  }
 
   return (
     <I18nProvider>

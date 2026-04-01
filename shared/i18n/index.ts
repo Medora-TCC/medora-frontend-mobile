@@ -1,16 +1,30 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
-import en from "./locales/en/common.json";
-import es from "./locales/es/common.json";
-import pt from "./locales/pt/common.json";
+import ptAuth from "./locales/pt/auth.json";
+import ptCommon from "./locales/pt/common.json";
+
+import enAuth from "./locales/en/auth.json";
+import enCommon from "./locales/en/common.json";
+
+import esAuth from "./locales/es/auth.json";
+import esCommon from "./locales/es/common.json";
 
 import { fallbackLanguage, getDeviceLanguage } from "./config";
 
 const resources = {
-  en: { translation: en },
-  pt: { translation: pt },
-  es: { translation: es },
+  pt: {
+    common: ptCommon,
+    auth: ptAuth,
+  },
+  en: {
+    common: enCommon,
+    auth: enAuth,
+  },
+  es: {
+    common: esCommon,
+    auth: esAuth,
+  },
 };
 
 i18n
