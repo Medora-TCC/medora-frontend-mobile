@@ -1,6 +1,7 @@
 import { useTheme } from "@/app/providers/ThemeProvider";
 import { FormField } from "@/shared/components/FormField";
 import { Input } from "@/shared/components/Input";
+import { fonts } from "@/shared/theme/constants/fonts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
@@ -38,7 +39,7 @@ export const StepAccess = ({ data, onChange, errors = {} }: Props) => {
 
   return (
     <View>
-      <Text className="text-2xl mb-1" style={{ color: theme.textPrimary }}>
+      <Text className="text-2xl mb-1" style={{ color: theme.textPrimary, fontFamily: fonts.heading }}>
         {t("register.step3.title")}
       </Text>
 

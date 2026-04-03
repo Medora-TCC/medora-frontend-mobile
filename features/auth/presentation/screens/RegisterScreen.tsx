@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 
+import { fonts } from "@/shared/theme/constants/fonts";
 import { StepAccess } from "../components/steps/StepAccess";
 import { StepAddress } from "../components/steps/StepAddress";
 import { StepPersonalData } from "../components/steps/StepPersonalData";
@@ -71,7 +72,7 @@ export const RegisterScreen = () => {
       style={{ backgroundColor: theme.surfaceAlt }}
     >
       <View className="flex px-4 pt-4 pb-2" style={{ backgroundColor: theme.surface }}>
-        <Text className="text-xl text-center mb-4" style={{ color: theme.textPrimary }}>
+        <Text className="text-xl text-center mb-4" style={{ color: theme.textPrimary, fontFamily: fonts.heading }}>
           {t("register.title")}
         </Text>
 
