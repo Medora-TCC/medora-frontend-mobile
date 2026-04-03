@@ -43,8 +43,16 @@ export const validateStep1 = (data: StepPersonalData, t: (key: string) => string
     errors.cpf = t("errors.invalidCPF");
   }
 
+  if (!data.birthDate) {
+    errors.birthDate = t("errors.required");
+  } else if (!/^\d{2}\/\d{2}\/\d{4}$/.test(data.birthDate)) {
+    errors.birthDate = t("errors.invalidDate");
+  }
+
   if (!data.telephone) {
     errors.telephone = t("errors.required");
+  } else if (data.telephone.replaceAll(/\D/g, "").length < 10) {
+    errors.telephone = t("errors.invalidPhone");
   }
 
   return errors;
