@@ -1,5 +1,5 @@
-import { Redirect } from "expo-router";
+import MaintenanceScreen from "@/features/maintenance/presentation/screens/MaintenanceScreen";
 
 export default function Home() {
-  return <Redirect href="/login" />;
+  return <MaintenanceScreen />;
 }
