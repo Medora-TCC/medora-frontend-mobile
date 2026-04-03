@@ -32,9 +32,9 @@ export const RegisterScreen = () => {
   } = useRegisterForm(t);
 
   const steps = [
-    { label: t("steps.personalData") },
-    { label: t("steps.address") },
-    { label: t("steps.access") },
+    { label: t("register.steps.personalData") },
+    { label: t("register.steps.address") },
+    { label: t("register.steps.access") },
   ];
 
   const isLastStep = currentStep === steps.length - 1;
@@ -72,7 +72,7 @@ export const RegisterScreen = () => {
     >
       <View className="flex px-4 pt-4 pb-2" style={{ backgroundColor: theme.surface }}>
         <Text className="text-xl text-center mb-4" style={{ color: theme.textPrimary }}>
-          {t("title")}
+          {t("register.title")}
         </Text>
 
         <Stepper steps={steps} currentStep={currentStep} />
@@ -90,12 +90,12 @@ export const RegisterScreen = () => {
 
       <View className="px-4 pt-3 pb-6" style={{ backgroundColor: theme.surface }}>
         <Button
-          title={isLastStep ? t("actions.createAccount") : t("actions.continue")}
+          title={isLastStep ? t("register.actions.createAccount") : t("register.actions.continue")}
           onPress={handleContinue}/>
 
         <Pressable className="items-center mt-3 py-2" onPress={handleBack}>
           <Text className="text-sm" style={{ color: theme.textSecondary }}>
-            {t("actions.back")}
+            {t("register.actions.back")}
           </Text>
         </Pressable>
       </View>

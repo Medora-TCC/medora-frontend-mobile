@@ -39,14 +39,14 @@ export const StepAccess = ({ data, onChange, errors = {} }: Props) => {
   return (
     <View>
       <Text className="text-2xl mb-1" style={{ color: theme.textPrimary }}>
-        {t("step3.title")}
+        {t("register.step3.title")}
       </Text>
 
       <Text className="text-sm mb-6" style={{ color: theme.textSecondary }}>
-        {t("step3.subtitle")}
+        {t("register.step3.subtitle")}
       </Text>
 
-      <FormField label={t("step3.email")} error={errors.email}>
+      <FormField label={t("register.step3.email")} error={errors.email}>
         <Input
           value={data.email}
           onChangeText={setString("email")}
@@ -55,7 +55,7 @@ export const StepAccess = ({ data, onChange, errors = {} }: Props) => {
         />
       </FormField>
 
-      <FormField label={t("step3.password")} error={errors.password}>
+      <FormField label={t("register.step3.password")} error={errors.password}>
         <Input
           value={data.password}
           onChangeText={setString("password")}
@@ -64,7 +64,7 @@ export const StepAccess = ({ data, onChange, errors = {} }: Props) => {
         />
       </FormField>
 
-      <FormField label={t("step3.confirmPassword")} error={errors.confirmPassword}>
+      <FormField label={t("register.step3.confirmPassword")} error={errors.confirmPassword}>
         <Input
           value={data.confirmPassword}
           onChangeText={setString("confirmPassword")}
@@ -73,12 +73,12 @@ export const StepAccess = ({ data, onChange, errors = {} }: Props) => {
         />
       </FormField>
 
-      <FormField label={t("step3.healthInsurance")} error={errors.healthInsurance}>
+      <FormField label={t("register.step3.healthInsurance")} error={errors.healthInsurance}>
         <Input value={data.healthInsurance} onChangeText={setString("healthInsurance")} />
       </FormField>
 
       <TermsCheckbox checked={data.acceptedTerms} onChange={setBoolean("acceptedTerms")} error={errors.acceptedTerms}>
-        {t("step3.terms.prefix")}
+        {t("register.step3.terms.prefix")}
       </TermsCheckbox>
     </View>
   );

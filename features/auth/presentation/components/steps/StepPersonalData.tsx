@@ -31,14 +31,14 @@ export const StepPersonalData = ({ data, onChange, errors = {}, onBlurField, }: 
   return (
     <View>
       <Text className="text-2xl mb-1" style={{ color: theme.textPrimary, fontFamily: fonts.heading }}>
-        {t("step1.title")}
+        {t("register.step1.title")}
       </Text>
 
       <Text className="text-sm mb-6" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
-        {t("step1.subtitle")}
+        {t("register.step1.subtitle")}
       </Text>
 
-      <FormField label={t("step1.fullName")} error={errors.fullName}>
+      <FormField label={t("register.step1.fullName")} error={errors.fullName}>
         <Input
           value={data.fullName}
           onChangeText={set("fullName")}
@@ -46,7 +46,7 @@ export const StepPersonalData = ({ data, onChange, errors = {}, onBlurField, }: 
         />
       </FormField>
 
-      <FormField label={t("step1.cpf")} error={errors.cpf}>
+      <FormField label={t("register.step1.cpf")} error={errors.cpf}>
         <Input
           value={data.cpf}
           onChangeText={(v) => set("cpf")(maskCPF(v))}
@@ -55,7 +55,7 @@ export const StepPersonalData = ({ data, onChange, errors = {}, onBlurField, }: 
         />
       </FormField>
 
-      <FormField label={t("step1.birthDate")} error={errors.birthDate}>
+      <FormField label={t("register.step1.birthDate")} error={errors.birthDate}>
         <Input
           value={data.birthDate}
           onChangeText={(v) => set("birthDate")(maskDate(v))}
@@ -63,7 +63,7 @@ export const StepPersonalData = ({ data, onChange, errors = {}, onBlurField, }: 
         />
       </FormField>
 
-      <FormField label={t("step1.telephone")} error={errors.telephone}>
+      <FormField label={t("register.step1.telephone")} error={errors.telephone}>
         <Input
           value={data.telephone}
           onChangeText={(v) => set("telephone")(maskPhone(v))}

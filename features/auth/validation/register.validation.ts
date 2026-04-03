@@ -6,25 +6,25 @@ export const validateStep3 = (data: StepAccess, t: (key: string) => string) => {
   const errors: Record<string, string> = {};
 
   if (!data.email) {
-    errors.email = t("errors.required");
+    errors.email = t("register.errors.required");
   } else if (!/^\S+@\S+\.\S+$/.test(data.email)) {
-    errors.email = t("errors.invalidEmail");
+    errors.email = t("register.errors.invalidEmail");
   }
 
   if (!data.password) {
-    errors.password = t("errors.required");
+    errors.password = t("register.errors.required");
   } else if (data.password.length < 6) {
-    errors.password = t("errors.passwordTooShort");
+    errors.password = t("register.errors.passwordTooShort");
   }
 
   if (!data.confirmPassword) {
-    errors.confirmPassword = t("errors.required");
+    errors.confirmPassword = t("register.errors.required");
   } else if (data.password !== data.confirmPassword) {
-    errors.confirmPassword = t("errors.passwordMismatch");
+    errors.confirmPassword = t("register.errors.passwordMismatch");
   }
 
   if (!data.acceptedTerms) {
-    errors.acceptedTerms = t("errors.mustAcceptTerms");
+    errors.acceptedTerms = t("register.errors.mustAcceptTerms");
   }
 
   return errors;
@@ -34,25 +34,25 @@ export const validateStep1 = (data: StepPersonalData, t: (key: string) => string
   const errors: Record<string, string> = {};
 
   if (!data.fullName) {
-    errors.fullName = t("errors.required");
+    errors.fullName = t("register.errors.required");
   }
 
   if (!data.cpf) {
-    errors.cpf = t("errors.required");
+    errors.cpf = t("register.errors.required");
   } else if (!isValidCPF(data.cpf)) {
-    errors.cpf = t("errors.invalidCPF");
+    errors.cpf = t("register.errors.invalidCPF");
   }
 
   if (!data.birthDate) {
-    errors.birthDate = t("errors.required");
+    errors.birthDate = t("register.errors.required");
   } else if (!/^\d{2}\/\d{2}\/\d{4}$/.test(data.birthDate)) {
-    errors.birthDate = t("errors.invalidDate");
+    errors.birthDate = t("register.errors.invalidDate");
   }
 
   if (!data.telephone) {
-    errors.telephone = t("errors.required");
+    errors.telephone = t("register.errors.required");
   } else if (data.telephone.replaceAll(/\D/g, "").length < 10) {
-    errors.telephone = t("errors.invalidPhone");
+    errors.telephone = t("register.errors.invalidPhone");
   }
 
   return errors;

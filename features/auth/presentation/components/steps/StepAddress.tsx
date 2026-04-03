@@ -25,30 +25,30 @@ export const StepAddress = ({ data, onChange }: Props) => {
   return (
     <View>
       <Text className="text-2xl mb-1" style={{ color: theme.textPrimary, fontFamily: fonts.heading }}>
-        {t("step2.title")}
+        {t("register.step2.title")}
       </Text>
 
       <Text className="text-sm mb-6" style={{ color: theme.textSecondary }}>
-        {t("step2.subtitle")}
+        {t("register.step2.subtitle")}
       </Text>
 
-      <FormField label={t("step2.zipCode")}>
+      <FormField label={t("register.step2.zipCode")}>
         <Input value={data.zipCode} onChangeText={set("zipCode")} />
       </FormField>
 
-      <FormField label={t("step2.street")}>
+      <FormField label={t("register.step2.street")}>
         <Input value={data.street} onChangeText={set("street")} />
       </FormField>
 
       <View className="flex-row gap-3">
         <View className="flex-1">
-          <FormField label={t("step2.number")}>
+          <FormField label={t("register.step2.number")}>
             <Input value={data.number} onChangeText={set("number")} />
           </FormField>
         </View>
 
         <View className="flex-1">
-          <FormField label={t("step2.neighborhood")}>
+          <FormField label={t("register.step2.neighborhood")}>
             <Input value={data.neighborhood} onChangeText={set("neighborhood")} />
           </FormField>
         </View>
@@ -56,13 +56,13 @@ export const StepAddress = ({ data, onChange }: Props) => {
 
       <View className="flex-row gap-3">
         <View className="flex-[3]">
-          <FormField label={t("step2.city")}>
+          <FormField label={t("register.step2.city")}>
             <Input value={data.city} onChangeText={set("city")} />
           </FormField>
         </View>
 
         <View className="flex-1">
-          <FormField label={t("step2.state")}>
+          <FormField label={t("register.step2.state")}>
             <Input value={data.state} onChangeText={set("state")} maxLength={2} />
           </FormField>
         </View>
