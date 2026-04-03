@@ -70,16 +70,12 @@ export const RegisterScreen = () => {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={{ backgroundColor: theme.surfaceAlt }}
     >
-      <View className="px-4 pt-4 pb-2" style={{ backgroundColor: theme.surface }}>
+      <View className="flex px-4 pt-4 pb-2" style={{ backgroundColor: theme.surface }}>
         <Text className="text-xl text-center mb-4" style={{ color: theme.textPrimary }}>
           {t("title")}
         </Text>
 
         <Stepper steps={steps} currentStep={currentStep} />
-
-        <Text className="text-xs mt-2" style={{ color: theme.textSecondary }}>
-          {t("stepLabel", { current: currentStep + 1, total: steps.length, })}
-        </Text>
       </View>
 
       <ScrollView className="flex-1 px-4 pt-6" style={{ backgroundColor: theme.surface }}>

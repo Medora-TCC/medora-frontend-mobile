@@ -30,7 +30,7 @@ export const Stepper = ({ steps, currentStep }: StepperProps) => {
         }
 
         return (
-          <View key={step.label} className="flex-1 flex-row items-center">
+          <View key={step.label} className="flex-1 flex-row items-center justify-center">
             
             <View className="items-center">
               <View
@@ -67,17 +67,6 @@ export const Stepper = ({ steps, currentStep }: StepperProps) => {
               </Text>
             </View>
 
-            {index < steps.length - 1 && (
-              <View
-                className="flex-1 h-[2px] mx-2"
-                style={{
-                  backgroundColor:
-                    index < currentStep
-                      ? theme.success
-                      : theme.border,
-                }}
-              />
-            )}
           </View>
         );
       })}
