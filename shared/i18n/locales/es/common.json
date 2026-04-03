@@ -1,5 +1,9 @@
 {
   "appName": "Medora",
   "tagline": "Tu clínica digital",
-  "subtitle": "Tu salud, conectada."
+  "subtitle": "Tu salud, conectada.",
+  "maintenanceTitle": "En mantenimiento",
+  "maintenanceDescription": "Esta funcionalidad aún está en desarrollo.",
+  "maintenanceGifPlaceholder": "Espacio reservado para GIF",
+  "back": "Volver"
 }
