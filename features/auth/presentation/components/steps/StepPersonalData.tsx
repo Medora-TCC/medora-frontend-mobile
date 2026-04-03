@@ -2,6 +2,7 @@ import { useTheme } from "@/app/providers/ThemeProvider";
 import { FormField } from "@/shared/components/FormField";
 import { Input } from "@/shared/components/Input";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { maskCPF, maskDate, maskPhone } from "@/shared/utils/masks";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 
@@ -48,7 +49,7 @@ export const StepPersonalData = ({ data, onChange, errors = {}, onBlurField, }: 
       <FormField label={t("step1.cpf")} error={errors.cpf}>
         <Input
           value={data.cpf}
-          onChangeText={set("cpf")}
+          onChangeText={(v) => set("cpf")(maskCPF(v))}
           keyboardType="numeric"
           onBlur={() => onBlurField?.("cpf")}
         />
@@ -57,7 +58,7 @@ export const StepPersonalData = ({ data, onChange, errors = {}, onBlurField, }: 
       <FormField label={t("step1.birthDate")} error={errors.birthDate}>
         <Input
           value={data.birthDate}
-          onChangeText={set("birthDate")}
+          onChangeText={(v) => set("birthDate")(maskDate(v))}
           onBlur={() => onBlurField?.("birthDate")}
         />
       </FormField>
@@ -65,7 +66,7 @@ export const StepPersonalData = ({ data, onChange, errors = {}, onBlurField, }: 
       <FormField label={t("step1.telephone")} error={errors.telephone}>
         <Input
           value={data.telephone}
-          onChangeText={set("telephone")}
+          onChangeText={(v) => set("telephone")(maskPhone(v))}
           keyboardType="phone-pad"
           onBlur={() => onBlurField?.("telephone")}
         />
