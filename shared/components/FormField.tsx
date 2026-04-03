@@ -2,7 +2,19 @@ import { useTheme } from "@/app/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Text, View } from "react-native";
 
-export const FormField = ({ label, children }: { label: string; children: React.ReactNode; }) => {
+type FormFieldProps = {
+  label: string;
+  children: React.ReactNode;
+  error?: string;
+  required?: boolean;
+};
+
+export const FormField = ({
+  label,
+  children,
+  error,
+  required = false,
+}: FormFieldProps) => {
   const theme = useTheme();
 
   return (
@@ -15,9 +27,22 @@ export const FormField = ({ label, children }: { label: string; children: React.
         }}
       >
         {label}
+        {required && (<Text style={{ color: theme.danger }}> *</Text>)}
       </Text>
 
       {children}
+
+      {error && (
+        <Text
+          className="mt-1 text-xs"
+          style={{
+            color: theme.dangerText,
+            fontFamily: fonts.body,
+          }}
+        >
+          {error}
+        </Text>
+      )}
     </View>
   );
 };
