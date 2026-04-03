@@ -50,14 +50,13 @@ export const useRegisterForm = (t: (key: string) => string) => {
       }
     }
 
-    if (currentStep === 2) {
-      const validation = validateStep3(access, t);
-
-      if (Object.keys(validation).length > 0) {
-        setErrorsStep3(validation);
-        return false;
-      }
-    }
+  if (currentStep === 2) {
+    const validation = validateStep3(access, t);
+  
+    setErrorsStep3(validation);
+  
+    if (Object.keys(validation).length > 0) return false;
+  }
 
     return true;
   };
