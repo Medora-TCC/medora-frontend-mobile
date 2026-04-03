@@ -49,7 +49,7 @@ export const Input = ({
       className="flex-row items-center h-10 px-3 rounded-md border"
       style={{ backgroundColor, borderColor }}
     >
-      {leftElement && <View className="mr-2">{leftElement}</View>}
+      {leftElement ? <View className="mr-2">{leftElement}</View> : null}
 
       <TextInput
         className="flex-1 text-base"
@@ -61,7 +61,7 @@ export const Input = ({
         {...props}
       />
 
-      {rightElement && <View className="ml-2">{rightElement}</View>}
+      {rightElement ? <View className="ml-2">{rightElement}</View> : null}
     </View>
   );
 };

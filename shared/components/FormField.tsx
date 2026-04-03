@@ -19,30 +19,14 @@ export const FormField = ({
 
   return (
     <View className="mb-4">
-      <Text
-        className="mb-1 text-sm"
-        style={{
-          color: theme.textSecondary,
-          fontFamily: fonts.body,
-        }}
-      >
+      <Text className="mb-1 text-sm" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
         {label}
-        {required && (<Text style={{ color: theme.danger }}> *</Text>)}
+        {required ? <Text style={{ color: theme.danger }}> *</Text> : null}
       </Text>
 
       {children}
 
-      {error && (
-        <Text
-          className="mt-1 text-xs"
-          style={{
-            color: theme.dangerText,
-            fontFamily: fonts.body,
-          }}
-        >
-          {error}
-        </Text>
-      )}
+      {error ? <Text className="mt-1 text-xs" style={{ color: theme.dangerText, fontFamily: fonts.body }}>{error}</Text> : null}
     </View>
   );
 };
