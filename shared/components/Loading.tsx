@@ -1,4 +1,4 @@
-import { useTheme } from "@/app/providers/ThemeProvider";
+import { useTheme } from "@/providers/ThemeProvider";
 import { useEffect, useRef } from "react";
 import { Animated, View } from "react-native";
 
