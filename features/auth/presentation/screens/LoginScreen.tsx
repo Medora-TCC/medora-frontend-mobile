@@ -97,9 +97,9 @@ export const LoginScreen = () => {
         // TODO 2: E vai ter login com redes sociais? 
       }
       <View className="flex-row gap-3">
-        <SocialButton title="Google" icon={<View />} onPress={() => {}} />
-        <SocialButton title="Apple" icon={<View />} onPress={() => {}} />
-      </View>
+        <SocialButton title="Google" icon={<View />} onPress={() => {router.replace("/maintenance");}} />
+        <SocialButton title="Apple" icon={<View />} onPress={() => {router.replace("/maintenance");}} />
+      </View>  
 
       <View className="flex-row justify-center mt-6">
         <Text style={{ color: theme.textSecondary }}>
