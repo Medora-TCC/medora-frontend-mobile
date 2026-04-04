@@ -1,0 +1,206 @@
+{
+  "lastUpdated": "Última atualização: 04/04/2026",
+  "title": "Termos e Condições de Uso",
+  "sections": {
+    "acceptance": {
+      "title": "1. ACEITAÇÃO DOS TERMOS",
+      "intro": "Medora é um projeto acadêmico desenvolvido no contexto de Trabalho de Conclusão de Curso (TCC) no curso de Engenharia de Software, não constituindo, até o presente momento, uma pessoa jurídica formalmente registrada.",
+      "body": "Estes Termos e Condições de Uso (\"Termos\") constituem um acordo legal entre você (\"Usuário\") e a Medora (\"nós\", \"nosso\" ou \"plataforma\").",
+      "consent": "Ao acessar ou utilizar o aplicativo Medora (\"Aplicativo\"), você declara que leu, compreendeu e concorda com estes Termos.",
+      "refusal": "Caso não concorde, você deve interromper imediatamente o uso da plataforma.",
+      "dpo": {
+        "title": "1.1 CONTROLADOR DE DADOS E ENCARREGADO (DPO)",
+        "body": "Para fins da LGPD, a Medora atua como controladora dos dados pessoais tratados no âmbito do projeto.",
+        "contact": "Considerando tratar-se de projeto acadêmico sem constituição jurídica formal, as solicitações relacionadas a dados pessoais deverão ser encaminhadas para: contatomedora@gmail.com."
+      }
+    },
+    "about": {
+      "title": "2. SOBRE A PLATAFORMA",
+      "intro": "A Medora é uma plataforma digital que conecta pacientes e médicos, permitindo:",
+      "features": [
+        "Busca e descoberta de profissionais de saúde",
+        "Agendamento de consultas (presenciais ou teleconsultas)",
+        "Realização de teleconsultas",
+        "Registro e acesso a prontuários médicos",
+        "Avaliações de profissionais"
+      ],
+      "disclaimer": "A Medora atua exclusivamente como plataforma intermediadora tecnológica, não realizando, supervisionando ou interferindo em atos médicos.",
+      "responsibility": "Toda e qualquer decisão clínica, diagnóstico, prescrição ou conduta médica é de responsabilidade exclusiva do profissional de saúde."
+    },
+    "eligibility": {
+      "title": "3. ELEGIBILIDADE",
+      "adult": "O uso da plataforma é permitido apenas para maiores de 18 anos.",
+      "minor": "Menores de idade devem utilizar com consentimento e supervisão dos responsáveis legais."
+    },
+    "registration": {
+      "title": "4. CADASTRO E CONTA",
+      "intro": "Ao criar uma conta, você concorda que:",
+      "items": [
+        "As informações fornecidas são verdadeiras, completas e atualizadas",
+        "É responsável pela segurança de sua conta e senha",
+        "Não compartilhará suas credenciais com terceiros"
+      ],
+      "suspension": "A Medora pode suspender ou encerrar contas com informações falsas ou uso indevido."
+    },
+    "responsibilities": {
+      "title": "5. RESPONSABILIDADES DOS USUÁRIOS",
+      "patients": {
+        "title": "5.1 Pacientes",
+        "items": [
+          "Fornecer informações corretas de saúde",
+          "Comparecer às consultas agendadas",
+          "Utilizar a plataforma de forma ética e legal"
+        ]
+      },
+      "doctors": {
+        "title": "5.2 Médicos",
+        "items": [
+          "Possuir registro profissional válido (CRM/RQE)",
+          "Fornecer informações verídicas sobre credenciais",
+          "Atuar de acordo com as normas do Conselho Federal de Medicina",
+          "Garantir qualidade e responsabilidade no atendimento"
+        ]
+      }
+    },
+    "teleconsultations": {
+      "title": "6. TELECONSULTAS",
+      "intro": "As teleconsultas realizadas pela plataforma:",
+      "items": [
+        "São de responsabilidade exclusiva do médico",
+        "Podem não substituir atendimentos presenciais em determinados casos"
+      ],
+      "regulation": "As teleconsultas devem observar as normas vigentes do Conselho Federal de Medicina (CFM), incluindo resoluções aplicáveis à telemedicina.",
+      "userAcknowledgement": {
+        "intro": "O usuário reconhece que:",
+        "items": [
+          "Nem todos os casos são adequados para teleconsulta",
+          "Pode ser necessária avaliação presencial",
+          "A qualidade do atendimento depende de fatores técnicos (internet, dispositivos, etc.)"
+        ]
+      },
+      "noGuarantee": "A Medora não garante resultados clínicos."
+    },
+    "payments": {
+      "title": "7. PAGAMENTOS",
+      "intro": "A plataforma pode oferecer serviços pagos, incluindo:",
+      "items": [
+        "Consultas médicas",
+        "Taxas de intermediação"
+      ],
+      "agreement": {
+        "intro": "Ao realizar um pagamento, você concorda que:",
+        "items": [
+          "Os valores informados são devidos",
+          "Os pagamentos podem ser processados por terceiros",
+          "Políticas de cancelamento e reembolso podem se aplicar"
+        ]
+      }
+    },
+    "cancellations": {
+      "title": "8. CANCELAMENTOS E REEMBOLSOS",
+      "cancellation": "Cancelamentos devem seguir as regras definidas no momento do agendamento.",
+      "refund": "Reembolsos, quando aplicáveis, seguirão as políticas da plataforma e do profissional."
+    },
+    "medicalRecords": {
+      "title": "9. PRONTUÁRIO E DADOS DE SAÚDE",
+      "intro": "A Medora pode armazenar dados de saúde (prontuário), incluindo:",
+      "items": [
+        "Histórico de consultas",
+        "Prescrições",
+        "Exames"
+      ],
+      "sensitiveData": "Os dados de saúde são classificados como dados pessoais sensíveis, nos termos do art. 5º, II da LGPD.",
+      "protection": {
+        "intro": "A Medora adota medidas técnicas e administrativas para proteção desses dados, incluindo:",
+        "items": [
+          "Controle de acesso",
+          "Criptografia (quando aplicável)",
+          "Registro de atividades (logs)"
+        ]
+      },
+      "legalBasis": {
+        "intro": "O tratamento desses dados ocorre com base em:",
+        "items": [
+          "Execução de serviços de saúde",
+          "Cumprimento de obrigação legal/regulatória",
+          "Consentimento do titular, quando necessário"
+        ]
+      }
+    },
+    "privacy": {
+      "title": "10. PRIVACIDADE",
+      "body": "O tratamento de dados pessoais é regido pela nossa <link>Política de Privacidade</link>.",
+      "recommendation": "Recomendamos a leitura completa antes da utilização da plataforma.",
+      "consent": "Ao usar a plataforma, você concorda com o processamento de seus dados conforme essa política."
+    },
+    "legalBasis": {
+      "title": "11. BASE LEGAL PARA TRATAMENTO DE DADOS",
+      "intro": "O tratamento de dados pessoais pela Medora ocorre com base nas seguintes hipóteses legais:",
+      "items": [
+        "Execução de contrato (art. 7º, V LGPD)",
+        "Cumprimento de obrigação legal ou regulatória",
+        "Proteção da vida ou da incolumidade física",
+        "Tutela da saúde (art. 11, II, \"f\")",
+        "Consentimento do titular, quando aplicável"
+      ]
+    },
+    "prohibitedActivities": {
+      "title": "11. ATIVIDADES PROIBIDAS",
+      "intro": "É proibido:",
+      "items": [
+        "Usar a plataforma para atividades ilegais",
+        "Fornecer informações falsas",
+        "Tentar acessar contas de terceiros",
+        "Interferir no funcionamento da plataforma",
+        "Utilizar bots ou automações não autorizadas"
+      ]
+    },
+    "intellectualProperty": {
+      "title": "12. PROPRIEDADE INTELECTUAL",
+      "ownership": "Todo o conteúdo da plataforma (design, código, marca, etc.) pertence à Medora ou seus licenciadores.",
+      "prohibition": "É proibido copiar, distribuir ou modificar qualquer conteúdo sem autorização."
+    },
+    "userContent": {
+      "title": "13. CONTEÚDO DO USUÁRIO",
+      "intro": "Ao enviar conteúdo (ex: avaliações), você declara que:",
+      "items": [
+        "Possui direito sobre esse conteúdo",
+        "Ele não viola leis ou direitos de terceiros"
+      ],
+      "removal": "A Medora pode remover conteúdos que violem estes Termos."
+    },
+    "liability": {
+      "title": "14. LIMITAÇÃO DE RESPONSABILIDADE",
+      "intro": "Na máxima extensão permitida pela legislação aplicável, a Medora não será responsável por:",
+      "items": [
+        "Condutas, decisões ou omissões de profissionais de saúde",
+        "Danos decorrentes de falhas de conexão, indisponibilidade ou uso inadequado da plataforma",
+        "Expectativas de resultado clínico"
+      ],
+      "scope": "A responsabilidade da Medora limita-se à disponibilização da infraestrutura tecnológica."
+    },
+    "suspension": {
+      "title": "15. SUSPENSÃO E ENCERRAMENTO",
+      "intro": "Podemos suspender ou encerrar sua conta caso:",
+      "items": [
+        "Haja violação destes Termos",
+        "Uso indevido da plataforma",
+        "Necessidade legal ou regulatória"
+      ]
+    },
+    "modifications": {
+      "title": "16. MODIFICAÇÕES",
+      "body": "Podemos atualizar estes Termos a qualquer momento.",
+      "continuedUse": "O uso contínuo da plataforma após alterações implica aceitação dos novos termos."
+    },
+    "governingLaw": {
+      "title": "17. LEGISLAÇÃO APLICÁVEL",
+      "body": "Estes Termos são regidos pelas leis da República Federativa do Brasil."
+    },
+    "contact": {
+      "title": "18. CONTATO",
+      "intro": "Para dúvidas ou solicitações:",
+      "email": "Email: contatomedora@gmail.com"
+    }
+  }
+}

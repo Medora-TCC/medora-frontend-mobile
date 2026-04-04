@@ -1,7 +1,9 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { FormField } from "@/shared/components/FormField";
+import { InlineLink } from "@/shared/components/InlineLink";
 import { Input } from "@/shared/components/Input";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
@@ -25,6 +27,7 @@ type Props = {
 export const StepAccess = ({ data, onChange, errors = {} }: Props) => {
   const theme = useTheme();
   const { t } = useTranslation("auth");
+  const router = useRouter();
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -36,6 +39,19 @@ export const StepAccess = ({ data, onChange, errors = {} }: Props) => {
   const setBoolean =
     (field: keyof StepAccess) =>
     (value: boolean) => onChange({ ...data, [field]: value });
+
+  const renderTermsText = (text: string, onTermsPress: () => void, onPrivacyPress: () => void): React.ReactNode => {
+    const TAG_PATTERN = /(<terms>.*?<\/terms>|<privacy>.*?<\/privacy>)/g;
+
+    return text.split(TAG_PATTERN).map((part, i) => {
+      const termsMatch = new RegExp(/^<terms>(.*?)<\/terms>$/).exec(part);
+      const privacyMatch = new RegExp(/^<privacy>(.*?)<\/privacy>$/).exec(part);
+
+      if (termsMatch) return <InlineLink key={i} onPress={onTermsPress}>{termsMatch[1]}</InlineLink>;
+      if (privacyMatch) return <InlineLink key={i} onPress={onPrivacyPress}>{privacyMatch[1]}</InlineLink>;
+      return <Text key={i}>{part}</Text>;
+    });
+  };
 
   return (
     <View>
@@ -79,7 +95,11 @@ export const StepAccess = ({ data, onChange, errors = {} }: Props) => {
       </FormField>
 
       <TermsCheckbox checked={data.acceptedTerms} onChange={setBoolean("acceptedTerms")} error={errors.acceptedTerms}>
-        {t("register.step3.terms.prefix")}
+        {renderTermsText(
+          t("register.step3.terms.prefix"),
+          () => router.push("/terms"),
+          () => router.push("/privacy")
+        )}
       </TermsCheckbox>
     </View>
   );

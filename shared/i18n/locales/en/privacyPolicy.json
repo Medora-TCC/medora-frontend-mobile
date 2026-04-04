@@ -1,0 +1,130 @@
+{
+  "translationNotice": "This document is a translated version of the original Privacy Policy in Portuguese (Brazil). In case of conflict or inconsistency between versions, the Portuguese version shall prevail.",
+  "title": "Privacy Policy",
+  "sections": {
+    "generalInfo": {
+      "title": "1. GENERAL INFORMATION",
+      "academic": "Medora is an academic project developed as part of a Course Completion Project (TCC), and does not currently constitute a formally registered legal entity.",
+      "lgpd": "For the purposes of Law No. 13,709/2018 (LGPD), Medora acts as the controller of personal data processed within the platform.",
+      "contact": "Contact for privacy-related matters: contatomedora@gmail.com."
+    },
+    "dataCollected": {
+      "title": "2. DATA COLLECTED",
+      "intro": "We collect the following personal data:",
+      "registration": {
+        "title": "2.1 Registration data",
+        "items": [
+          "Full name",
+          "CPF (Brazilian tax identification number)",
+          "Email",
+          "Phone number",
+          "Date of birth",
+          "Address"
+        ]
+      },
+      "healthProfessionals": {
+        "title": "2.2 Healthcare professional data",
+        "items": [
+          "CRM and UF (medical registration)",
+          "RQE (when applicable)",
+          "Specialty"
+        ]
+      },
+      "healthData": {
+        "title": "2.3 Health data (sensitive data)",
+        "items": [
+          "Consultation history",
+          "Medical records",
+          "Prescriptions",
+          "Clinical notes"
+        ]
+      },
+      "usageData": {
+        "title": "2.4 Usage data",
+        "items": [
+          "Access information",
+          "Activity logs",
+          "Device and browser"
+        ]
+      },
+      "paymentData": {
+        "title": "2.5 Payment data",
+        "items": [
+          "Transaction information (processed by third parties)"
+        ]
+      }
+    },
+    "purpose": {
+      "title": "3. PURPOSE OF PROCESSING",
+      "intro": "Data is used to:",
+      "items": [
+        "Enable appointment scheduling",
+        "Facilitate teleconsultations",
+        "Maintain medical records",
+        "Process payments",
+        "Ensure platform security",
+        "Comply with legal and regulatory obligations"
+      ]
+    },
+    "legalBasis": {
+      "title": "4. LEGAL BASIS FOR PROCESSING",
+      "intro": "Data processing is carried out based on:",
+      "items": [
+        "Performance of a contract",
+        "Compliance with a legal obligation",
+        "Protection of life",
+        "Healthcare purposes",
+        "Consent of the data subject (where applicable)"
+      ]
+    },
+    "dataSharing": {
+      "title": "5. DATA SHARING",
+      "intro": "Your data may be shared with:",
+      "items": [
+        "Doctors registered on the platform (for the purpose of providing consultations)",
+        "Service providers (e.g., payment processing)",
+        "Legal authorities, when required"
+      ],
+      "noSale": "Medora does not sell personal data."
+    },
+    "security": {
+      "title": "6. STORAGE AND SECURITY",
+      "intro": "We adopt measures to protect data, including:",
+      "items": [
+        "Access control",
+        "Encryption (where applicable)",
+        "Monitoring and activity logs"
+      ],
+      "disclaimer": "Nevertheless, no system is completely secure."
+    },
+    "retention": {
+      "title": "7. DATA RETENTION",
+      "intro": "Data will be stored:",
+      "items": [
+        "For as long as necessary to provide the services",
+        "To comply with legal obligations",
+        "Or until deletion is requested by the user, where applicable"
+      ]
+    },
+    "userRights": {
+      "title": "8. DATA SUBJECT RIGHTS",
+      "intro": "You may request:",
+      "items": [
+        "Access to your data",
+        "Correction",
+        "Deletion",
+        "Portability",
+        "Withdrawal of consent"
+      ],
+      "contact": "Requests: contatomedora@gmail.com."
+    },
+    "cookies": {
+      "title": "9. COOKIES AND TECHNOLOGIES",
+      "body": "We may use cookies to improve the user experience."
+    },
+    "changes": {
+      "title": "10. CHANGES",
+      "body": "This Policy may be updated periodically."
+    }
+  }
+}
