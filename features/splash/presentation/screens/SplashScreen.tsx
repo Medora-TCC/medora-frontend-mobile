@@ -1,4 +1,4 @@
-import { useTheme } from "@/app/providers/ThemeProvider";
+import { useTheme } from "@/providers/ThemeProvider";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 

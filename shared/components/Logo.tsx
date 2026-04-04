@@ -1,4 +1,4 @@
-import { useTheme } from "@/app/providers/ThemeProvider";
+import { useTheme } from "@/providers/ThemeProvider";
 import LogoIcon from "@/shared/assets/icons/logo-icon.svg";
 import { View } from "react-native";
 
