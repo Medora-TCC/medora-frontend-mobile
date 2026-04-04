@@ -5,7 +5,7 @@ import { fonts } from "@/shared/theme/constants/fonts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
-import { PasswordToggle } from "../PasswordToggle";
+import { PasswordToggle } from "../../../shared/components/PasswordToggle";
 import { TermsCheckbox } from "../TermsCheckbox";
 
 export type StepAccess = {
