@@ -131,7 +131,7 @@
       },
       "privacy": {
         "title": "10. PRIVACY",
-        "body": "The processing of personal data is governed by our Privacy Policy, available at: aaaaaa",
+        "body": "The processing of personal data is governed by our <link>Privacy Policy</link>.",
         "recommendation": "We recommend reading it in full before using the platform.",
         "consent": "By using the platform, you agree to the processing of your data as described in that policy."
       },

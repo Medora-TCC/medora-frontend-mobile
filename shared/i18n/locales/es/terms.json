@@ -131,7 +131,7 @@
       },
       "privacy": {
         "title": "10. PRIVACIDAD",
-        "body": "El tratamiento de datos personales se rige por nuestra Política de Privacidad, disponible en: aaaaaa",
+        "body": "El tratamiento de datos personales se rige por nuestra <link>Política de Privacidad</link>.",
         "recommendation": "Recomendamos su lectura completa antes de utilizar la plataforma.",
         "consent": "Al utilizar la plataforma, usted acepta el tratamiento de sus datos conforme a dicha política."
       },
