@@ -105,7 +105,7 @@ export const LoginScreen = () => {
         <Text style={{ color: theme.textSecondary }}>
           {t("login.noAccount")}{" "}
         </Text>
-        <Text style={{ color: theme.primary }}>
+        <Text style={{ color: theme.primary }} onPress={() => { router.replace("/register"); }}>
           {t("login.register")}
         </Text>
       </View>
