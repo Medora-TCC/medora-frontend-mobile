@@ -1,0 +1,131 @@
+{
+  "privacyPolicy": {
+    "title": "Política de Privacidade",
+    "sections": {
+      "generalInfo": {
+        "title": "1. INFORMAÇÕES GERAIS",
+        "academic": "A Medora é um projeto acadêmico desenvolvido no contexto de Trabalho de Conclusão de Curso (TCC), não constituindo, até o presente momento, uma pessoa jurídica formalmente registrada.",
+        "lgpd": "Para fins da Lei nº 13.709/2018 (LGPD), a Medora atua como controladora dos dados pessoais tratados no âmbito da plataforma.",
+        "contact": "Contato para assuntos relacionados à privacidade: contatomedora@gmail.com."
+      },
+      "dataCollected": {
+        "title": "2. DADOS COLETADOS",
+        "intro": "Coletamos os seguintes dados pessoais:",
+        "registration": {
+          "title": "2.1 Dados de cadastro",
+          "items": [
+            "Nome completo",
+            "CPF",
+            "Email",
+            "Telefone",
+            "Data de nascimento",
+            "Endereço"
+          ]
+        },
+        "healthProfessionals": {
+          "title": "2.2 Dados de profissionais de saúde",
+          "items": [
+            "CRM e UF",
+            "RQE (quando aplicável)",
+            "Especialidade"
+          ]
+        },
+        "healthData": {
+          "title": "2.3 Dados de saúde (dados sensíveis)",
+          "items": [
+            "Histórico de consultas",
+            "Prontuário médico",
+            "Prescrições",
+            "Anotações clínicas"
+          ]
+        },
+        "usageData": {
+          "title": "2.4 Dados de uso",
+          "items": [
+            "Informações de acesso",
+            "Logs de atividade",
+            "Dispositivo e navegador"
+          ]
+        },
+        "paymentData": {
+          "title": "2.5 Dados de pagamento",
+          "items": [
+            "Informações de transação (processadas por terceiros)"
+          ]
+        }
+      },
+      "purpose": {
+        "title": "3. FINALIDADE DO TRATAMENTO",
+        "intro": "Os dados são utilizados para:",
+        "items": [
+          "Permitir agendamento de consultas",
+          "Viabilizar teleconsultas",
+          "Manter prontuário médico",
+          "Processar pagamentos",
+          "Garantir segurança da plataforma",
+          "Cumprir obrigações legais e regulatórias"
+        ]
+      },
+      "legalBasis": {
+        "title": "4. BASE LEGAL PARA TRATAMENTO",
+        "intro": "O tratamento de dados ocorre com base em:",
+        "items": [
+          "Execução de contrato",
+          "Cumprimento de obrigação legal",
+          "Proteção da vida",
+          "Tutela da saúde",
+          "Consentimento do titular (quando aplicável)"
+        ]
+      },
+      "dataSharing": {
+        "title": "5. COMPARTILHAMENTO DE DADOS",
+        "intro": "Seus dados podem ser compartilhados com:",
+        "items": [
+          "Médicos cadastrados na plataforma (para realização de consultas)",
+          "Prestadores de serviço (ex: processamento de pagamentos)",
+          "Autoridades legais, quando exigido"
+        ],
+        "noSale": "A Medora não vende dados pessoais."
+      },
+      "security": {
+        "title": "6. ARMAZENAMENTO E SEGURANÇA",
+        "intro": "Adotamos medidas para proteger os dados:",
+        "items": [
+          "Controle de acesso",
+          "Criptografia (quando aplicável)",
+          "Monitoramento e logs"
+        ],
+        "disclaimer": "Apesar disso, nenhum sistema é completamente seguro."
+      },
+      "retention": {
+        "title": "7. RETENÇÃO DE DADOS",
+        "intro": "Os dados serão armazenados:",
+        "items": [
+          "Pelo tempo necessário para prestação dos serviços",
+          "Para cumprimento de obrigações legais",
+          "Ou até solicitação de exclusão pelo usuário, quando aplicável"
+        ]
+      },
+      "userRights": {
+        "title": "8. DIREITOS DOS TITULARES",
+        "intro": "Você pode solicitar:",
+        "items": [
+          "Acesso aos dados",
+          "Correção",
+          "Exclusão",
+          "Portabilidade",
+          "Revogação de consentimento"
+        ],
+        "contact": "Solicitações: contatomedora@gmail.com."
+      },
+      "cookies": {
+        "title": "9. COOKIES E TECNOLOGIAS",
+        "body": "Podemos utilizar cookies para melhorar a experiência do usuário."
+      },
+      "changes": {
+        "title": "10. ALTERAÇÕES",
+        "body": "Esta Política pode ser atualizada periodicamente."
+      }
+    }
+  }
+}
