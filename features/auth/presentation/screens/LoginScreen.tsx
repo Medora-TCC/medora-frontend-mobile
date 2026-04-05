@@ -1,8 +1,9 @@
-import { useTheme } from "@/app/providers/ThemeProvider";
+import { useTheme } from "@/providers/ThemeProvider";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 
+import { PasswordToggle } from "@/features/auth/shared/components/PasswordToggle";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
 import { Input } from "@/shared/components/Input";
@@ -10,7 +11,6 @@ import { Logo } from "@/shared/components/Logo";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
 import { KeyRound, Mail } from "lucide-react-native";
-import { PasswordToggle } from "../components/PasswordToggle";
 import { SocialButton } from "../components/SocialButton";
 
 export const LoginScreen = () => {
@@ -97,15 +97,15 @@ export const LoginScreen = () => {
         // TODO 2: E vai ter login com redes sociais? 
       }
       <View className="flex-row gap-3">
-        <SocialButton title="Google" icon={<View />} onPress={() => {router.replace("/maintenance");}} />
-        <SocialButton title="Apple" icon={<View />} onPress={() => {router.replace("/maintenance");}} />
-      </View>  
+        <SocialButton title="Google" icon={<View />} onPress={() => {}} />
+        <SocialButton title="Apple" icon={<View />} onPress={() => {}} />
+      </View>
 
       <View className="flex-row justify-center mt-6">
         <Text style={{ color: theme.textSecondary }}>
           {t("login.noAccount")}{" "}
         </Text>
-        <Text style={{ color: theme.primary }}>
+        <Text style={{ color: theme.primary }} onPress={() => { router.replace("/register"); }}>
           {t("login.register")}
         </Text>
       </View>
