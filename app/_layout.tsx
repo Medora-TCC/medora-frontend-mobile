@@ -10,8 +10,8 @@ import {
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import "../global.css";
-import { I18nProvider } from "./providers/I18nProvider";
-import { ThemeProvider } from "./providers/ThemeProvider";
+import { I18nProvider } from "../providers/I18nProvider";
+import { ThemeProvider } from "../providers/ThemeProvider";
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({

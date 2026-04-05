@@ -1,42 +1,67 @@
-import { useTheme } from "@/app/providers/ThemeProvider";
+import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { TextInput, View } from "react-native";
+import { useState } from "react";
+import { TextInput, TextInputProps, View } from "react-native";
 
-type InputProps = {
-  value: string;
-  onChangeText: (text: string) => void;
-  placeholder?: string;
-
+type InputProps = TextInputProps & {
   leftElement?: React.ReactNode;
   rightElement?: React.ReactNode;
 
-  secureTextEntry?: boolean;
+  error?: boolean;
 };
 
-export const Input = ({ value, onChangeText, placeholder, secureTextEntry, leftElement, rightElement }: InputProps) => {
+export const Input = ({
+  leftElement,
+  rightElement,
+  error,
+  editable = true,
+  onFocus,
+  onBlur,
+  ...props
+}: InputProps) => {
   const theme = useTheme();
+  const [isFocused, setIsFocused] = useState(false);
+
+  let borderColor = theme.border;
+
+  if (error) {
+    borderColor = theme.danger;
+  } else if (isFocused) {
+    borderColor = theme.primary;
+  }
+
+  const backgroundColor = editable
+    ? theme.surface
+    : theme.surfaceAlt;
+
+  const handleFocus = (e: any) => {
+    setIsFocused(true);
+    onFocus?.(e);
+  };
+
+  const handleBlur = (e: any) => {
+    setIsFocused(false);
+    onBlur?.(e);
+  };
 
   return (
     <View
       className="flex-row items-center h-10 px-3 rounded-md border"
-      style={{
-        backgroundColor: theme.surface,
-        borderColor: theme.border,
-      }}
+      style={{ backgroundColor, borderColor }}
     >
-      {leftElement && <View className="mr-2">{leftElement}</View>}
+      {leftElement ? <View className="mr-2">{leftElement}</View> : null}
 
       <TextInput
         className="flex-1 text-base"
-        value={value}
-        onChangeText={onChangeText}
-        placeholder={placeholder}
         placeholderTextColor={theme.textMuted}
-        secureTextEntry={secureTextEntry}
         style={{ color: theme.textPrimary, fontFamily: fonts.body }}
+        editable={editable}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        {...props}
       />
 
-      {rightElement && <View className="ml-2">{rightElement}</View>}
+      {rightElement ? <View className="ml-2">{rightElement}</View> : null}
     </View>
   );
 };

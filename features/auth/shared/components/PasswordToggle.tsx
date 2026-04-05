@@ -1,4 +1,4 @@
-import { useTheme } from "@/app/providers/ThemeProvider";
+import { useTheme } from "@/providers/ThemeProvider";
 import { Eye, EyeOff } from "lucide-react-native";
 import { Pressable } from "react-native";
 
