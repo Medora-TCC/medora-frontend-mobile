@@ -1,7 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useMemo, useState } from "react";
-import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, Text, View } from "react-native";
+import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { SpecialtyCard } from "./SpecialtyCard";
 
 export type SpecialtyItem = {
@@ -23,22 +23,27 @@ export const SpecialtyCardGrid = ({
     const theme = useTheme();
     const [activePage, setActivePage] = useState(0);
     const [gridWidth, setGridWidth] = useState(0);
+    const { width: windowWidth } = useWindowDimensions();
+    const pageWidth = gridWidth || Math.max(windowWidth - 32 - 32, 0);
+    const columns = pageWidth < 300 ? 2 : 3;
+    const itemsPerPage = columns * 2;
+
     const pages = useMemo(() => {
         const chunked: SpecialtyItem[][] = [];
 
-        for (let index = 0; index < items.length; index += 6) {
-            chunked.push(items.slice(index, index + 6));
+        for (let index = 0; index < items.length; index += itemsPerPage) {
+            chunked.push(items.slice(index, index + itemsPerPage));
         }
 
         return chunked;
-    }, [items]);
+    }, [items, itemsPerPage]);
 
     const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
         if (!gridWidth) {
             return;
         }
 
-        const nextPage = Math.round(event.nativeEvent.contentOffset.x / gridWidth);
+        const nextPage = Math.round(event.nativeEvent.contentOffset.x / pageWidth);
         const boundedPage = Math.min(Math.max(nextPage, 0), pages.length - 1);
 
         if (boundedPage !== activePage) {
@@ -74,15 +79,15 @@ export const SpecialtyCardGrid = ({
                     {pages.map((pageItems, pageIndex) => {
                         const rows: SpecialtyItem[][] = [];
 
-                        for (let rowIndex = 0; rowIndex < pageItems.length; rowIndex += 3) {
-                            rows.push(pageItems.slice(rowIndex, rowIndex + 3));
+                        for (let rowIndex = 0; rowIndex < pageItems.length; rowIndex += columns) {
+                            rows.push(pageItems.slice(rowIndex, rowIndex + columns));
                         }
 
                         return (
                             <View
                                 key={`page-${pageIndex}`}
                                 className="gap-3"
-                                style={{ width: gridWidth || undefined }}
+                                style={{ width: pageWidth || undefined }}
                             >
                                 {rows.map((row, rowIndex) => (
                                     <View key={`row-${pageIndex}-${rowIndex}`} className="flex-row gap-3">
@@ -96,8 +101,8 @@ export const SpecialtyCardGrid = ({
                                             />
                                         ))}
 
-                                        {row.length < 3
-                                            ? Array.from({ length: 3 - row.length }).map((_, fillerIndex) => (
+                                        {row.length < columns
+                                            ? Array.from({ length: columns - row.length }).map((_, fillerIndex) => (
                                                 <View
                                                     key={`filler-${pageIndex}-${rowIndex}-${fillerIndex}`}
                                                     className="flex-1"

@@ -32,6 +32,10 @@ export const SpecialtyCard = ({ title, icon, onPress, testID }: SpecialtyCardPro
 
             <Text
                 className="mt-2 text-center text-sm"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.85}
+                ellipsizeMode="tail"
                 style={{ color: theme.textPrimary, fontFamily: fonts.bodySemiBold }}
             >
                 {title}
