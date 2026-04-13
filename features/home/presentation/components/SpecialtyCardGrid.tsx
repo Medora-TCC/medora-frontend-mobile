@@ -2,14 +2,8 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useMemo, useState } from "react";
 import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { SpecialtyItem } from "../../types/SpecialtyItem";
 import { SpecialtyCard } from "./SpecialtyCard";
-
-export type SpecialtyItem = {
-    key: string;
-    title: string;
-    icon: React.ReactNode | ((color: string) => React.ReactNode);
-    onPress?: () => void;
-};
 
 type SpecialtyCardGridProps = {
     title?: string;
@@ -131,6 +125,7 @@ export const SpecialtyCardGrid = ({
                         style={{
                             backgroundColor: dotIndex === activePage ? theme.primary : theme.textMuted,
                         }}
+                        
                     />
                 ))}
             </View>

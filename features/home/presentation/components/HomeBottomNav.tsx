@@ -1,4 +1,5 @@
 import { BottomNav } from "@/shared/components/BottomNav";
+import { useRouter } from "expo-router";
 import { Circle, House, User } from "lucide-react-native";
 
 type HomeBottomNavProps = {
@@ -6,6 +7,8 @@ type HomeBottomNavProps = {
 };
 
 export const HomeBottomNav = ({ activeKey = "home" }: HomeBottomNavProps) => {
+    const router = useRouter();
+
     return (
         <BottomNav
             activeKey={activeKey}
@@ -13,7 +16,7 @@ export const HomeBottomNav = ({ activeKey = "home" }: HomeBottomNavProps) => {
                 {
                     key: "home",
                     label: "Inicio",
-                    onPress: () => { },
+                    onPress: () => router.replace("/home"),
                     icon: (color) => <House size={20} color={color} />,
                     testID: "bottom-nav-home",
                 },
@@ -34,7 +37,7 @@ export const HomeBottomNav = ({ activeKey = "home" }: HomeBottomNavProps) => {
                 {
                     key: "profile",
                     label: "Perfil",
-                    onPress: () => { },
+                    onPress: () => router.replace("/profile"),
                     icon: (color) => <User size={20} color={color} />,
                     testID: "bottom-nav-profile",
                 },

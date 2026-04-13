@@ -6,6 +6,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { HomeBottomNav } from "../components/HomeBottomNav";
 import { HomeSearchBar } from "../components/HomeSearchBar";
 import { HomeSpecialtiesSection } from "../components/HomeSpecialtiesSection";
+import { router } from "expo-router";
 
 export default function HomeScreen() {
     const theme = useTheme();
@@ -43,7 +44,7 @@ export default function HomeScreen() {
                         accessibilityLabel="Abrir notificacoes"
                         className="h-10 w-10 items-center justify-center rounded-full"
                         style={{ backgroundColor: theme.primarySubtle, borderColor: theme.border, borderWidth: 1 }}
-                        onPress={() => { }}
+                        onPress={() => { router.replace("/maintenance"); }}
                     >
                         <Bell size={20} color={theme.primary} />
                     </Pressable>
