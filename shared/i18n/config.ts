@@ -1,4 +1,4 @@
-import * as RNLocalize from "react-native-localize";
+import { getLocales } from "expo-localization";
 
 export const fallbackLanguage = "pt";
 
@@ -7,9 +7,12 @@ export const supportedLanguages = ["en", "pt", "es"];
 const normalizeLanguage = (locale: string) => locale.split("-")[0];
 
 export const getDeviceLanguage = (): string => {
-  const locales = RNLocalize.getLocales();
+  const locales = getLocales();
 
-  const deviceLocale = locales[0]?.languageTag ?? fallbackLanguage;
+  const primaryLocale = locales[0];
+
+  const deviceLocale =
+    primaryLocale?.languageCode ?? primaryLocale?.languageTag ?? fallbackLanguage;
 
   const normalized = normalizeLanguage(deviceLocale);
 
