@@ -1,4 +1,4 @@
-import { PrivacyScreen } from "@/features/policy/screens/PrivacyScreen";
+import { PrivacyScreen } from "@/features/policy/presentation/screens/PrivacyScreen";
 
 export default function PrivacyTerms() {
   return <PrivacyScreen />;
