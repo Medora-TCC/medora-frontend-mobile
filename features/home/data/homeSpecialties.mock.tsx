@@ -19,7 +19,16 @@ const goToMaintenance = () => {
     router.replace("/maintenance");
 };
 
+const goToNotFound = () => {
+    router.replace("/(status)/error-404" as never);
+};
+
+const goToServerError = () => {
+    router.replace("/(status)/error-500" as never);
+};
+
 export const HOME_SPECIALTIES_MOCK: SpecialtyItem[] = [
+    // Exemplo: os 3 primeiros cards apontam para telas de status/erro.
     {
         key: "cardiologista",
         title: "Cardiologia",
@@ -30,13 +39,13 @@ export const HOME_SPECIALTIES_MOCK: SpecialtyItem[] = [
         key: "psicologo",
         title: "Psicologia",
         icon: (color) => <Brain size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: goToNotFound,
     },
     {
         key: "dermatologista",
         title: "Dermatologia",
         icon: (color) => <ShieldPlus size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: goToServerError,
     },
     {
         key: "neurologista",
