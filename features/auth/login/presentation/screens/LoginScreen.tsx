@@ -10,15 +10,15 @@ import { Input } from "@/shared/components/Input";
 import { Logo } from "@/shared/components/Logo";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
-import { KeyRound, Mail } from "lucide-react-native";
+import { ArrowLeft, KeyRound, Mail } from "lucide-react-native";
 import { SocialButton } from "../components/SocialButton";
 
 export const LoginScreen = () => {
   const router = useRouter();
-  
+
   const theme = useTheme();
   const { t } = useTranslation("auth");
-  
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -28,6 +28,15 @@ export const LoginScreen = () => {
     <View
       className="flex-1 px-4 justify-center"
       style={{ backgroundColor: theme.surfaceAlt }}>
+      <Pressable
+        accessibilityLabel="Voltar para a home"
+        className="absolute left-4 top-12 z-10 h-10 w-10 items-center justify-center rounded-full"
+        style={{ backgroundColor: theme.surface, borderColor: theme.border, borderWidth: 1 }}
+        onPress={() => { router.replace("/home"); }}
+      >
+        <ArrowLeft size={20} color={theme.textPrimary} />
+      </Pressable>
+
       <View className="items-center mb-8">
         <Logo size={50} />
 
@@ -45,7 +54,7 @@ export const LoginScreen = () => {
       </View>
 
       <FormField label={t("login.email")}>
-      <Input
+        <Input
           value={email}
           onChangeText={setEmail}
           placeholder={t("login.emailPlaceholder")}
@@ -92,13 +101,13 @@ export const LoginScreen = () => {
         {t("login.or")}
       </Text>
 
-      { 
+      {
         // TODO: Implementar lógica de Login com redes sociais?
         // TODO 2: E vai ter login com redes sociais? 
       }
       <View className="flex-row gap-3">
-        <SocialButton title="Google" icon={<View />} onPress={() => {}} />
-        <SocialButton title="Apple" icon={<View />} onPress={() => {}} />
+        <SocialButton title="Google" icon={<View />} onPress={() => { }} />
+        <SocialButton title="Apple" icon={<View />} onPress={() => { }} />
       </View>
 
       <View className="flex-row justify-center mt-6">
