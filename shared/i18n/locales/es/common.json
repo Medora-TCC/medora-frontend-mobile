@@ -7,6 +7,9 @@
   "maintenanceGifPlaceholder": "Espacio reservado para GIF",
   "back": "Volver",
   "retry": "Intentar de nuevo",
+  "goHome": "Ir al inicio",
   "serverErrorTitle": "Error del servidor",
-  "serverErrorDescription": "No se pudo completar esta acción por ahora. Inténtalo de nuevo en unos momentos."
+  "serverErrorDescription": "No se pudo completar esta acción por ahora. Inténtalo de nuevo en unos momentos.",
+  "notFoundTitle": "Pagina no encontrada",
+  "notFoundDescription": "La pagina que intentas abrir no existe o fue movida."
 }

@@ -7,6 +7,9 @@
   "maintenanceGifPlaceholder": "Espaço reservado para o GIF",
   "back": "Voltar",
   "retry": "Tentar novamente",
+  "goHome": "Ir para o inicio",
   "serverErrorTitle": "Erro do servidor",
-  "serverErrorDescription": "Não foi possível concluir a ação no momento. Tente novamente em instantes."
+  "serverErrorDescription": "Não foi possível concluir a ação no momento. Tente novamente em instantes.",
+  "notFoundTitle": "Pagina nao encontrada",
+  "notFoundDescription": "A pagina que voce tentou acessar nao existe ou foi movida."
 }
