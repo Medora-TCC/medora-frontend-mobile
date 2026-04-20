@@ -10,6 +10,8 @@
   "goHome": "Ir al inicio",
   "serverErrorTitle": "Error del servidor",
   "serverErrorDescription": "No se pudo completar esta acción por ahora. Inténtalo de nuevo en unos momentos.",
+  "offlineErrorTitle": "Sin conexion",
+  "offlineErrorDescription": "No tienes internet en este momento. Revisa tu conexion e intentalo de nuevo.",
   "notFoundTitle": "Pagina no encontrada",
   "notFoundDescription": "La pagina que intentas abrir no existe o fue movida."
 }
