@@ -27,13 +27,17 @@ const goToServerError = () => {
     router.replace("/(status)/error-500" as never);
 };
 
+const goToOfflineError = () => {
+    router.replace("/(status)/error-offline" as never);
+};
+
 export const HOME_SPECIALTIES_MOCK: SpecialtyItem[] = [
     // Exemplo: os 3 primeiros cards apontam para telas de status/erro.
     {
         key: "cardiologista",
         title: "Cardiologia",
         icon: (color) => <HeartPulse size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: goToOfflineError,
     },
     {
         key: "psicologo",
