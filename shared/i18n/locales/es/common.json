@@ -5,5 +5,8 @@
   "maintenanceTitle": "En mantenimiento",
   "maintenanceDescription": "Esta funcionalidad aún está en desarrollo.",
   "maintenanceGifPlaceholder": "Espacio reservado para GIF",
-  "back": "Volver"
+  "back": "Volver",
+  "retry": "Intentar de nuevo",
+  "serverErrorTitle": "Error del servidor",
+  "serverErrorDescription": "No se pudo completar esta acción por ahora. Inténtalo de nuevo en unos momentos."
 }
