@@ -9,6 +9,8 @@ import {
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
+import { HeroUINativeProvider } from "heroui-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
 import { I18nProvider } from "../providers/I18nProvider";
 import { ThemeProvider } from "../providers/ThemeProvider";
@@ -26,10 +28,14 @@ export default function RootLayout() {
   }
 
   return (
-    <I18nProvider>
-      <ThemeProvider>
-        <Stack screenOptions={{ headerShown: false }} />
-      </ThemeProvider>
-    </I18nProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <HeroUINativeProvider>
+        <I18nProvider>
+          <ThemeProvider>
+            <Stack screenOptions={{ headerShown: false }} />
+          </ThemeProvider>
+        </I18nProvider>
+      </HeroUINativeProvider>
+    </GestureHandlerRootView>
   );
 }
