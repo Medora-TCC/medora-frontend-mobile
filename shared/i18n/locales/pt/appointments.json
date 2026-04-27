@@ -1,0 +1,56 @@
+{
+  "appointment": {
+    "title": "Agendar Consulta",
+
+    "steps": {
+      "schedule": "Horário",
+      "payment": "Pagamento",
+      "confirmation": "Confirmação"
+    },
+
+    "actions": {
+      "continue": "Continuar",
+      "back": "Voltar",
+      "confirm": "Confirmar Agendamento"
+    },
+
+    "consultation": {
+      "inPerson": "Presencial",
+      "telemedicine": "Telemedicina"
+    },
+
+    "schedule": {
+      "title": "Escolha um horário",
+      "subtitle": "Selecione o tipo de consulta e um horário disponível.",
+      "availableSlots": "Horários disponíveis",
+      "durationInfo": "Cada consulta tem duração média de 30 minutos."
+    },
+
+    "payment": {
+      "title": "Pagamento",
+      "subtitle": "Escolha como deseja pagar pela consulta.",
+      "card": "Cartão",
+      "pix": "PIX",
+      "cardNumber": "Número do cartão",
+      "cardHolder": "Nome no cartão",
+      "expiration": "Validade",
+      "cvv": "CVV",
+      "pixInfo": "O QR Code do PIX será gerado após a confirmação."
+    },
+
+    "confirmation": {
+      "title": "Confirmar Agendamento",
+      "cancellationPolicy": "Cancelamentos podem ser feitos com até 24 horas de antecedência sem cobrança.",
+      "reminder": "Receber lembrete antes da consulta"
+    },
+
+    "errors": {
+      "required": "Campo obrigatório",
+      "selectTime": "Selecione um horário disponível",
+      "invalidCard": "Número de cartão inválido",
+      "invalidCardHolder": "Nome do titular inválido",
+      "invalidExpiration": "Validade inválida ou expirada",
+      "invalidCVV": "CVV inválido"
+    }
+  }
+}

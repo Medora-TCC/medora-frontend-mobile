@@ -1,0 +1,56 @@
+{
+  "appointment": {
+    "title": "Book Appointment",
+
+    "steps": {
+      "schedule": "Schedule",
+      "payment": "Payment",
+      "confirmation": "Confirmation"
+    },
+
+    "actions": {
+      "continue": "Continue",
+      "back": "Back",
+      "confirm": "Confirm Appointment"
+    },
+
+    "consultation": {
+      "inPerson": "In Person",
+      "telemedicine": "Telemedicine"
+    },
+
+    "schedule": {
+      "title": "Pick a time",
+      "subtitle": "Select the consultation type and an available time.",
+      "availableSlots": "Available times",
+      "durationInfo": "Each appointment lasts about 30 minutes."
+    },
+
+    "payment": {
+      "title": "Payment",
+      "subtitle": "Choose how you'd like to pay for the appointment.",
+      "card": "Card",
+      "pix": "PIX",
+      "cardNumber": "Card number",
+      "cardHolder": "Cardholder name",
+      "expiration": "Expiration",
+      "cvv": "CVV",
+      "pixInfo": "The PIX QR code will be generated after confirmation."
+    },
+
+    "confirmation": {
+      "title": "Confirm Appointment",
+      "cancellationPolicy": "Cancellations are free of charge up to 24 hours before the appointment.",
+      "reminder": "Send a reminder before the appointment"
+    },
+
+    "errors": {
+      "required": "Required field",
+      "selectTime": "Please select an available time",
+      "invalidCard": "Invalid card number",
+      "invalidCardHolder": "Invalid cardholder name",
+      "invalidExpiration": "Invalid or expired date",
+      "invalidCVV": "Invalid CVV"
+    }
+  }
+}

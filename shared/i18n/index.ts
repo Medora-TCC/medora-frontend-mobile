@@ -3,16 +3,19 @@ import { initReactI18next } from "react-i18next";
 
 import { fallbackLanguage, getDeviceLanguage } from "./config";
 
+import ptAppointments from "./locales/pt/appointments.json";
 import ptAuth from "./locales/pt/auth.json";
 import ptCommon from "./locales/pt/common.json";
 import ptPrivacy from "./locales/pt/privacyPolicy.json";
 import ptTerms from "./locales/pt/terms.json";
 
+import enAppointments from "./locales/en/appointments.json";
 import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
 import enPrivacy from "./locales/en/privacyPolicy.json";
 import enTerms from "./locales/en/terms.json";
 
+import esAppointments from "./locales/es/appointments.json";
 import esAuth from "./locales/es/auth.json";
 import esCommon from "./locales/es/common.json";
 import esPrivacy from "./locales/es/privacyPolicy.json";
@@ -23,6 +26,7 @@ const createResources = (lang: any) => ({
   auth: lang.auth,
   terms: lang.terms,
   privacyPolicy: lang.privacyPolicy,
+  appointments: lang.appointments,
 });
 
 const resources = {
@@ -31,18 +35,21 @@ const resources = {
     auth: ptAuth,
     terms: ptTerms,
     privacyPolicy: ptPrivacy,
+    appointments: ptAppointments,
   }),
   en: createResources({
     common: enCommon,
     auth: enAuth,
     terms: enTerms,
     privacyPolicy: enPrivacy,
+    appointments: enAppointments,
   }),
   es: createResources({
     common: esCommon,
     auth: esAuth,
     terms: esTerms,
     privacyPolicy: esPrivacy,
+    appointments: esAppointments,
   }),
 };
 
