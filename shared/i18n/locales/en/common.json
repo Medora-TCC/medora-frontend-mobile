@@ -5,5 +5,13 @@
   "maintenanceTitle": "Under maintenance",
   "maintenanceDescription": "This feature is still under development.",
   "maintenanceGifPlaceholder": "Reserved space for GIF",
-  "back": "Back"
+  "back": "Back",
+  "retry": "Try again",
+  "goHome": "Go to home",
+  "serverErrorTitle": "Server error",
+  "serverErrorDescription": "We could not complete this action right now. Please try again in a moment.",
+  "offlineErrorTitle": "No connection",
+  "offlineErrorDescription": "You are currently offline. Check your internet connection and try again.",
+  "notFoundTitle": "Page not found",
+  "notFoundDescription": "The page you are trying to access does not exist or has been moved."
 }

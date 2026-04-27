@@ -1,0 +1,60 @@
+import { useTheme } from "@/providers/ThemeProvider";
+import { Button } from "@/shared/components/Button";
+import { fonts } from "@/shared/theme/constants/fonts";
+import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { Text, View } from "react-native";
+
+export default function Error404Screen() {
+    const router = useRouter();
+    const theme = useTheme();
+    const { t } = useTranslation("common");
+
+    const handleBack = () => {
+        if (router.canGoBack()) {
+            router.back();
+            return;
+        }
+
+        router.replace("/");
+    };
+
+    const handleGoHome = () => {
+        router.replace("/");
+    };
+
+    return (
+        <View
+            className="flex-1 px-4 pb-6 md:px-6"
+            style={{ backgroundColor: theme.surfaceAlt }}
+        >
+            <View className="flex-1 items-center justify-center">
+                <Text
+                    className="text-7xl"
+                    style={{ color: theme.primary, fontFamily: fonts.heading }}
+                >
+                    404
+                </Text>
+
+                <Text
+                    className="mt-4 text-2xl text-center"
+                    style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
+                >
+                    {t("notFoundTitle")}
+                </Text>
+
+                <Text
+                    className="mt-2 text-sm text-center"
+                    style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+                >
+                    {t("notFoundDescription")}
+                </Text>
+            </View>
+
+            <View className="w-full gap-3">
+                <Button title={t("goHome")} onPress={handleGoHome} />
+                <Button title={t("back")} onPress={handleBack} variant="outline" />
+            </View>
+        </View>
+    );
+}

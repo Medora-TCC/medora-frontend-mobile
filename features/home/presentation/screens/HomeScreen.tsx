@@ -1,12 +1,12 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { router } from "expo-router";
 import { Bell } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { HomeBottomNav } from "../components/HomeBottomNav";
 import { HomeSearchBar } from "../components/HomeSearchBar";
 import { HomeSpecialtiesSection } from "../components/HomeSpecialtiesSection";
-import { router } from "expo-router";
 
 export default function HomeScreen() {
     const theme = useTheme();
@@ -44,7 +44,7 @@ export default function HomeScreen() {
                         accessibilityLabel="Abrir notificacoes"
                         className="h-10 w-10 items-center justify-center rounded-full"
                         style={{ backgroundColor: theme.primarySubtle, borderColor: theme.border, borderWidth: 1 }}
-                        onPress={() => { router.replace("/maintenance"); }}
+                        onPress={() => { router.replace("/(status)/error-500" as never); }}
                     >
                         <Bell size={20} color={theme.primary} />
                     </Pressable>

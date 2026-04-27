@@ -58,7 +58,7 @@ export default function MaintenanceScreen() {
             </View>
 
             <View className="w-full">
-                <Button title={t("back")} onPress={handleBack} />
+                <Button title={t("back")} onPress={handleBack} variant="outline" />
             </View>
         </View>
     );
