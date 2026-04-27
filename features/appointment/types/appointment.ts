@@ -10,7 +10,6 @@ export enum PaymentMethod {
 
 export type AppointmentScheduleData = {
   consultationType: ConsultationType;
-  selectedDate?: string;
   selectedTime?: string;
 };
 
@@ -23,8 +22,6 @@ export type AppointmentPaymentData = {
   cvv: string;
 
   installments: string;
-
-  savedCardId?: string;
 };
 
 export type AppointmentConfirmationData = {
