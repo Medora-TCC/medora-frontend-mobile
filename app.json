@@ -40,7 +40,14 @@
         }
       ],
       "expo-font",
-      "expo-localization"
+      "expo-localization",
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "Permitir que Medora acesse sua câmera para teleconsultas.",
+          "microphonePermission": "Permitir que Medora acesse seu microfone para teleconsultas."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
