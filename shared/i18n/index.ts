@@ -7,18 +7,21 @@ import ptAppointments from "./locales/pt/appointments.json";
 import ptAuth from "./locales/pt/auth.json";
 import ptCommon from "./locales/pt/common.json";
 import ptPrivacy from "./locales/pt/privacyPolicy.json";
+import ptTeleconsultation from "./locales/pt/teleconsultation.json";
 import ptTerms from "./locales/pt/terms.json";
 
 import enAppointments from "./locales/en/appointments.json";
 import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
 import enPrivacy from "./locales/en/privacyPolicy.json";
+import enTeleconsultation from "./locales/en/teleconsultation.json";
 import enTerms from "./locales/en/terms.json";
 
 import esAppointments from "./locales/es/appointments.json";
 import esAuth from "./locales/es/auth.json";
 import esCommon from "./locales/es/common.json";
 import esPrivacy from "./locales/es/privacyPolicy.json";
+import esTeleconsultation from "./locales/es/teleconsultation.json";
 import esTerms from "./locales/es/terms.json";
 
 const createResources = (lang: any) => ({
@@ -27,6 +30,7 @@ const createResources = (lang: any) => ({
   terms: lang.terms,
   privacyPolicy: lang.privacyPolicy,
   appointments: lang.appointments,
+  teleconsultation: lang.teleconsultation,
 });
 
 const resources = {
@@ -36,6 +40,7 @@ const resources = {
     terms: ptTerms,
     privacyPolicy: ptPrivacy,
     appointments: ptAppointments,
+    teleconsultation: ptTeleconsultation,
   }),
   en: createResources({
     common: enCommon,
@@ -43,6 +48,7 @@ const resources = {
     terms: enTerms,
     privacyPolicy: enPrivacy,
     appointments: enAppointments,
+    teleconsultation: enTeleconsultation,
   }),
   es: createResources({
     common: esCommon,
@@ -50,6 +56,7 @@ const resources = {
     terms: esTerms,
     privacyPolicy: esPrivacy,
     appointments: esAppointments,
+    teleconsultation: esTeleconsultation,
   }),
 };
 
