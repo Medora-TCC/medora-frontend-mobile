@@ -1,0 +1,19 @@
+{
+  "status": {
+    "inCall": "In call"
+  },
+  "waiting": {
+    "title": "Waiting for {{name}}",
+    "subtitle": "to join the room..."
+  },
+  "self": {
+    "label": "You"
+  },
+  "actions": {
+    "muteMic": "Mute microphone",
+    "unmuteMic": "Unmute microphone",
+    "stopCamera": "Turn camera off",
+    "startCamera": "Turn camera on",
+    "endCall": "End call"
+  }
+}

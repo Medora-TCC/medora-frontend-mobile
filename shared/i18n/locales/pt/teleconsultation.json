@@ -1,0 +1,19 @@
+{
+  "status": {
+    "inCall": "Em consulta"
+  },
+  "waiting": {
+    "title": "Aguardando {{name}}",
+    "subtitle": "entrar na sala..."
+  },
+  "self": {
+    "label": "Você"
+  },
+  "actions": {
+    "muteMic": "Silenciar microfone",
+    "unmuteMic": "Ativar microfone",
+    "stopCamera": "Desligar câmera",
+    "startCamera": "Ligar câmera",
+    "endCall": "Encerrar chamada"
+  }
+}
