@@ -30,9 +30,11 @@ export const Input = ({
     borderColor = theme.primary;
   }
 
-  const backgroundColor = editable
-    ? theme.surface
-    : theme.surfaceAlt;
+  let backgroundColor = editable ? theme.surface : theme.surfaceAlt;
+
+  if (error) {
+    backgroundColor = theme.dangerSubtle;
+  }
 
   const handleFocus = (e: any) => {
     setIsFocused(true);

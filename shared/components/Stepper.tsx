@@ -47,7 +47,7 @@ export const Stepper = ({ steps, currentStep }: StepperProps) => {
                   <Text
                     style={{
                       color: textColor,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontFamily: fonts.body,
                     }}
                   >
@@ -57,7 +57,7 @@ export const Stepper = ({ steps, currentStep }: StepperProps) => {
               </View>
 
               <Text
-                className="mt-1 text-xs text-center"
+                className="mt-1 text-sm text-center"
                 style={{
                   color: isActive ? theme.primary : theme.textMuted,
                   fontFamily: fonts.body,
