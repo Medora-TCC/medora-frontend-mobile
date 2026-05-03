@@ -8,18 +8,21 @@ import { Heart, MapPin, Star } from "lucide-react-native";
 type DoctorCardProps = {
     doctor: Doctor;
     onPress: () => void;
+    onSchedule: () => void;
     onToggleFavorite: (doctorId: string) => void;
 };
 
 export const DoctorCard = ({
     doctor,
     onPress,
+    onSchedule,
     onToggleFavorite,
 }: DoctorCardProps) => {
     const theme = useTheme();
 
     return (
-        <View
+        <Pressable
+            onPress={onPress}
             className="rounded-lg overflow-hidden mb-4 border"
             style={{ backgroundColor: theme.surface, borderColor: theme.border }}
         >
@@ -116,10 +119,10 @@ export const DoctorCard = ({
             <View className="px-4 pb-4">
                 <Button
                     title="Consulta"
-                    onPress={onPress}
+                    onPress={onSchedule}
                     variant="primary"
                 />
             </View>
-        </View>
+        </Pressable>
     );
 };

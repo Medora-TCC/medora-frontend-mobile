@@ -47,7 +47,7 @@ const sections: Section[] = [
       {
         title: "Encontrar Doutor",
         description: "Busca e seleção de médicos especialistas",
-        route: "/doctor/find",
+        route: "/(doctor)/find",
         icon: Stethoscope,
       },
       {
