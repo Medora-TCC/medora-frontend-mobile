@@ -15,100 +15,106 @@ import {
 } from "lucide-react-native";
 import { SpecialtyItem } from "../types/SpecialtyItem";
 
-const goToMaintenance = () => {
-    router.replace("/maintenance");
+// Mapeamento de especialidades da home para as especialidades dos doutores
+const specialtyMapping: Record<string, string> = {
+    cardiologista: "Cardiologista",
+    psicologo: "Psicólogo",
+    dermatologista: "Dermatologista",
+    oftalmologista: "Oftalmologista",
+    pediatra: "Pediatra",
+    ortopedista: "Ortopedia",
+    ginecologista: "Ginecologista",
 };
 
-const goToNotFound = () => {
-    router.replace("/(status)/error-404" as never);
-};
-
-const goToServerError = () => {
-    router.replace("/(status)/error-500" as never);
-};
-
-const goToOfflineError = () => {
-    router.replace("/(status)/error-offline" as never);
+const goToDoctorList = (specialty: string) => {
+    const mappedSpecialty = specialtyMapping[specialty];
+    if (mappedSpecialty) {
+        router.push({
+            pathname: "/doctor/find",
+            params: { specialty: mappedSpecialty },
+        });
+    } else {
+        router.push("/doctor/find");
+    }
 };
 
 export const HOME_SPECIALTIES_MOCK: SpecialtyItem[] = [
-    // Exemplo: os 3 primeiros cards apontam para telas de status/erro.
     {
         key: "cardiologista",
         title: "Cardiologia",
         icon: (color) => <HeartPulse size={20} color={color} />,
-        onPress: goToOfflineError,
+        onPress: () => goToDoctorList("cardiologista"),
     },
     {
         key: "psicologo",
         title: "Psicologia",
         icon: (color) => <Brain size={20} color={color} />,
-        onPress: goToNotFound,
+        onPress: () => goToDoctorList("psicologo"),
     },
     {
         key: "dermatologista",
         title: "Dermatologia",
         icon: (color) => <ShieldPlus size={20} color={color} />,
-        onPress: goToServerError,
+        onPress: () => goToDoctorList("dermatologista"),
     },
     {
         key: "neurologista",
         title: "Neurologia",
         icon: (color) => <Activity size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: () => goToDoctorList("neurologista"),
     },
     {
         key: "geral",
         title: "Clinica Geral",
         icon: (color) => <Cross size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: () => goToDoctorList("geral"),
     },
     {
         key: "pediatra",
         title: "Pediatria",
         icon: (color) => <Stethoscope size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: () => goToDoctorList("pediatra"),
     },
     {
         key: "ortopedista",
         title: "Ortopedia",
         icon: (color) => <Bone size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: () => goToDoctorList("ortopedista"),
     },
     {
         key: "oftalmologista",
         title: "Oftalmologia",
         icon: (color) => <Eye size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: () => goToDoctorList("oftalmologista"),
     },
     {
         key: "otorrino",
         title: "Otorrinolaringologia",
         icon: (color) => <Ear size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: () => goToDoctorList("otorrino"),
     },
     {
         key: "ginecologista",
         title: "Ginecologia",
         icon: (color) => <Heart size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: () => goToDoctorList("ginecologista"),
     },
     {
         key: "endocrinologista",
         title: "Endocrinologia",
         icon: (color) => <Thermometer size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: () => goToDoctorList("endocrinologista"),
     },
     {
         key: "urologista",
         title: "Urologia",
         icon: (color) => <ShieldPlus size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: () => goToDoctorList("urologista"),
     },
     {
         key: "cirurgiao",
         title: "Cirurgia Geral",
         icon: (color) => <Scissors size={20} color={color} />,
-        onPress: goToMaintenance,
+        onPress: () => goToDoctorList("cirurgiao"),
     },
 ];
