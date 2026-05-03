@@ -7,11 +7,11 @@
   "maintenanceGifPlaceholder": "Espaço reservado para o GIF",
   "back": "Voltar",
   "retry": "Tentar novamente",
-  "goHome": "Ir para o inicio",
+  "goHome": "Ir para o início",
   "serverErrorTitle": "Erro do servidor",
   "serverErrorDescription": "Não foi possível concluir a ação no momento. Tente novamente em instantes.",
-  "offlineErrorTitle": "Sem conexao",
-  "offlineErrorDescription": "Voce esta sem internet no momento. Verifique sua conexao e tente novamente.",
-  "notFoundTitle": "Pagina nao encontrada",
-  "notFoundDescription": "A pagina que voce tentou acessar nao existe ou foi movida."
+  "offlineErrorTitle": "Sem conexão",
+  "offlineErrorDescription": "Você está sem internet no momento. Verifique sua conexão e tente novamente.",
+  "notFoundTitle": "Página não encontrada",
+  "notFoundDescription": "A página que você tentou acessar não existe ou foi movida."
 }
