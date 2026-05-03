@@ -52,7 +52,15 @@ export const FindDoctorScreen = () => {
     };
 
     const handleSelectDoctor = (doctor: Doctor) => {
-        // Navigate to appointment registration with selected doctor
+        // Navigate to doctor detail screen
+        router.push({
+            pathname: "/(doctor)/[id]",
+            params: { id: doctor.id },
+        } as any);
+    };
+
+    const handleScheduleConsultation = (doctor: Doctor) => {
+        // Navigate directly to appointment booking
         router.push({
             pathname: "/(appointment)/book",
             params: { doctorId: doctor.id, doctorName: doctor.name },
@@ -181,6 +189,7 @@ export const FindDoctorScreen = () => {
                                 key={doctor.id}
                                 doctor={doctor}
                                 onPress={() => handleSelectDoctor(doctor)}
+                                onSchedule={() => handleScheduleConsultation(doctor)}
                                 onToggleFavorite={handleToggleFavorite}
                             />
                         ))}

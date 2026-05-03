@@ -23,7 +23,7 @@ export const HomeBottomNav = ({ activeKey = "home" }: HomeBottomNavProps) => {
                 {
                     key: "doctor",
                     label: "Doutores",
-                    onPress: () => router.push("/doctor/find"),
+                    onPress: () => router.push("/(doctor)/find"),
                     icon: (color) => <Stethoscope size={20} color={color} />,
                     testID: "bottom-nav-doctor",
                 },

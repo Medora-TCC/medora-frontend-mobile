@@ -30,11 +30,11 @@ const goToDoctorList = (specialty: string) => {
     const mappedSpecialty = specialtyMapping[specialty];
     if (mappedSpecialty) {
         router.push({
-            pathname: "/doctor/find",
+            pathname: "/(doctor)/find",
             params: { specialty: mappedSpecialty },
         });
     } else {
-        router.push("/doctor/find");
+        router.push("/(doctor)/find");
     }
 };
 

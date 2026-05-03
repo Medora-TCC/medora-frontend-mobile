@@ -52,7 +52,7 @@ export default function HomeScreen() {
 
                 <View className="mt-4">
                     <Pressable
-                        onPress={() => router.push("/doctor/find")}
+                        onPress={() => router.push("/(doctor)/find")}
                     >
                         <HomeSearchBar
                             value={search}
