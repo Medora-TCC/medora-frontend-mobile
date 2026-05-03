@@ -80,7 +80,10 @@ export const LoginScreen = () => {
         />
       </FormField>
 
-      <Pressable className="items-end mb-4">
+      <Pressable
+        className="items-end mb-4"
+        onPress={() => router.push("/forgot-password")}
+      >
         <Text
           className="text-sm"
           style={{ color: theme.primary, fontFamily: fonts.body }}
