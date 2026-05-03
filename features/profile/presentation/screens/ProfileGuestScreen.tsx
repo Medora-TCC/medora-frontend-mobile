@@ -39,7 +39,7 @@ export const ProfileGuestScreen = () => {
         </View>
       </View>
 
-      <View className="px-4 pb-4">
+      <View className="px-4 pb-4 pt-4" style={{ paddingBottom: 8 }}>
         <HomeBottomNav activeKey="profile" />
       </View>
     </View>

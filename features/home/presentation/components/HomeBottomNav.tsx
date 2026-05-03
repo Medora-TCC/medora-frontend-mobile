@@ -1,6 +1,6 @@
 import { BottomNav } from "@/shared/components/BottomNav";
 import { useRouter } from "expo-router";
-import { Circle, House, User } from "lucide-react-native";
+import { House, Stethoscope, User } from "lucide-react-native";
 
 type HomeBottomNavProps = {
     activeKey?: string;
@@ -16,28 +16,21 @@ export const HomeBottomNav = ({ activeKey = "home" }: HomeBottomNavProps) => {
                 {
                     key: "home",
                     label: "Inicio",
-                    onPress: () => router.replace("/home"),
+                    onPress: () => router.push("/(home)/home"),
                     icon: (color) => <House size={20} color={color} />,
                     testID: "bottom-nav-home",
                 },
                 {
-                    key: "generic-1",
-                    label: "Item",
-                    onPress: () => { },
-                    icon: (color) => <Circle size={20} color={color} />,
-                    testID: "bottom-nav-generic-1",
-                },
-                {
-                    key: "generic-2",
-                    label: "Item",
-                    onPress: () => { },
-                    icon: (color) => <Circle size={20} color={color} />,
-                    testID: "bottom-nav-generic-2",
+                    key: "doctor",
+                    label: "Doutores",
+                    onPress: () => router.push("/(doctor)/find"),
+                    icon: (color) => <Stethoscope size={20} color={color} />,
+                    testID: "bottom-nav-doctor",
                 },
                 {
                     key: "profile",
                     label: "Perfil",
-                    onPress: () => router.replace("/profile"),
+                    onPress: () => router.push("/(home)/profile"),
                     icon: (color) => <User size={20} color={color} />,
                     testID: "bottom-nav-profile",
                 },

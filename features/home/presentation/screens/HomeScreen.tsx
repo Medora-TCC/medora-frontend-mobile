@@ -51,10 +51,15 @@ export default function HomeScreen() {
                 </View>
 
                 <View className="mt-4">
-                    <HomeSearchBar
-                        value={search}
-                        onChangeText={setSearch}
-                    />
+                    <Pressable
+                        onPress={() => router.push("/(doctor)/find")}
+                    >
+                        <HomeSearchBar
+                            value={search}
+                            onChangeText={setSearch}
+                            editable={false}
+                        />
+                    </Pressable>
                 </View>
             </View>
 
@@ -67,7 +72,7 @@ export default function HomeScreen() {
                 <View className="h-4" />
             </ScrollView>
 
-            <View className="px-4 pb-4">
+            <View className="px-4 pb-4 pt-4" style={{ paddingBottom: 8 }}>
                 <HomeBottomNav activeKey="home" />
             </View>
         </View>

@@ -14,6 +14,7 @@ import {
   ServerCrash,
   Shield,
   SearchX,
+  Stethoscope,
   UserPlus,
   User,
   Video,
@@ -42,6 +43,12 @@ const sections: Section[] = [
         description: "Tela inicial com busca e especialidades",
         route: "/(home)/home",
         icon: Home,
+      },
+      {
+        title: "Encontrar Doutor",
+        description: "Busca e seleção de médicos especialistas",
+        route: "/(doctor)/find",
+        icon: Stethoscope,
       },
       {
         title: "Perfil",
