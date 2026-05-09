@@ -3,7 +3,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Button } from "@/shared/components/Button";
 import { Image, Pressable, Text, View } from "react-native";
-import { Heart, MapPin, Star } from "lucide-react-native";
+import { Heart, MapPin } from "lucide-react-native";
 
 type DoctorCardProps = {
     doctor: Doctor;
@@ -70,25 +70,12 @@ export const DoctorCard = ({
                         {doctor.specialty}
                     </Text>
 
-                    {/* Rating and Experience */}
+                    {/* Experience */}
                     <View className="flex-row items-center gap-3 mb-2">
-                        <View className="flex-row items-center gap-1">
-                            <Star size={14} color={theme.primary} fill={theme.primary} />
+                        <View className="px-2 py-1 rounded" style={{ backgroundColor: theme.successSubtle }}>
                             <Text
                                 style={{
-                                    color: theme.textPrimary,
-                                    fontFamily: fonts.body,
-                                    fontSize: 12,
-                                }}
-                            >
-                                {doctor.rating} ({doctor.reviewCount})
-                            </Text>
-                        </View>
-
-                        <View className="bg-green-100 px-2 py-1 rounded">
-                            <Text
-                                style={{
-                                    color: "#16a34a",
+                                    color: theme.success,
                                     fontFamily: fonts.body,
                                     fontSize: 11,
                                 }}

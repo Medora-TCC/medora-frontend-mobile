@@ -2,7 +2,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Doctor } from "../types/doctor";
 import { View, Text, ScrollView, Pressable, Image } from "react-native";
-import { Star } from "lucide-react-native";
+
 
 type SuggestedDoctorsProps = {
     currentDoctor: Doctor;
@@ -73,30 +73,7 @@ export const SuggestedDoctors = ({
                             {doctor.name.split(" ").slice(0, 2).join(" ")}
                         </Text>
 
-                        {/* Rating */}
-                        <View className="flex-row items-center gap-1 mt-2">
-                            <Star size={12} color={theme.primary} fill={theme.primary} />
-                            <Text
-                                className="text-xs"
-                                style={{
-                                    color: theme.textPrimary,
-                                    fontFamily: fonts.body,
-                                }}
-                            >
-                                {doctor.rating.toFixed(1)}
-                            </Text>
-                        </View>
 
-                        {/* Reviews */}
-                        <Text
-                            className="text-xs mt-1"
-                            style={{
-                                color: theme.textMuted,
-                                fontFamily: fonts.body,
-                            }}
-                        >
-                            ({doctor.reviewCount})
-                        </Text>
                     </Pressable>
                 ))}
             </ScrollView>

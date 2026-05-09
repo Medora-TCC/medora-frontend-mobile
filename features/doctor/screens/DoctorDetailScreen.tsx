@@ -7,7 +7,7 @@ import { Doctor } from "../types/doctor";
 import { DoctorHeroSection } from "../components/DoctorHeroSection";
 import { DoctorInfoCard } from "../components/DoctorInfoCard";
 import { DoctorStatsSection } from "../components/DoctorStatsSection";
-import { DoctorRatingsChart } from "../components/DoctorRatingsChart";
+
 import { SuggestedDoctors } from "../components/SuggestedDoctors";
 import { Button } from "@/shared/components/Button";
 import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
@@ -81,16 +81,6 @@ export const DoctorDetailScreen = () => {
                 {/* Stats */}
                 <DoctorStatsSection doctor={doctor} />
 
-                {/* Ratings Chart */}
-                <DoctorRatingsChart doctor={doctor} />
-
-                {/* Suggested Doctors */}
-                <SuggestedDoctors
-                    currentDoctor={doctor}
-                    allDoctors={doctors}
-                    onSelectDoctor={handleSelectDoctor}
-                />
-
                 {/* Schedule Button */}
                 <View className="px-4 mb-6">
                     <Button
@@ -98,6 +88,13 @@ export const DoctorDetailScreen = () => {
                         onPress={handleScheduleConsultation}
                     />
                 </View>
+
+                {/* Suggested Doctors */}
+                <SuggestedDoctors
+                    currentDoctor={doctor}
+                    allDoctors={doctors}
+                    onSelectDoctor={handleSelectDoctor}
+                />
             </ScrollView>
 
             {/* Navbar (hidden on detail screen, optional) */}
