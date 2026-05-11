@@ -1,0 +1,305 @@
+import { useTheme } from "@/providers/ThemeProvider";
+import { Avatar } from "@/shared/components/Avatar";
+import { Button } from "@/shared/components/Button";
+import { fonts } from "@/shared/theme/constants/fonts";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import {
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  FileText,
+  MapPin,
+  Video,
+} from "lucide-react-native";
+import { ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
+import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
+import { AppointmentStatusBadge } from "../components/list/AppointmentStatusBadge";
+import { APPOINTMENTS_MOCK } from "../data/appointments.mock";
+import { ConsultationType } from "../types/appointment";
+import {
+  AppointmentStatus,
+  MyAppointment,
+  isScheduledStatus,
+} from "../types/myAppointment";
+
+export const AppointmentDetailScreen = () => {
+  const theme = useTheme();
+  const router = useRouter();
+  const { t } = useTranslation("appointments");
+  const params = useLocalSearchParams<{ id?: string }>();
+
+  const [appointments, setAppointments] = useState<MyAppointment[]>(APPOINTMENTS_MOCK);
+  const [cancelOpen, setCancelOpen] = useState(false);
+  const [rateOpen, setRateOpen] = useState(false);
+
+  const appointment = appointments.find((a) => a.id === params.id);
+
+  if (!appointment) {
+    return (
+      <View
+        className="flex-1 items-center justify-center px-6"
+        style={{ backgroundColor: theme.surfaceAlt }}
+      >
+        <Text
+          className="text-lg"
+          style={{ color: theme.textPrimary, fontFamily: fonts.headingSemiBold }}
+        >
+          {t("myAppointments.detail.notFound")}
+        </Text>
+        <View className="mt-4 w-full max-w-xs">
+          <Button
+            title={t("myAppointments.detail.back")}
+            onPress={() => router.back()}
+            variant="secondary"
+          />
+        </View>
+      </View>
+    );
+  }
+
+  const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
+  const canCancel = isScheduledStatus(appointment.status);
+  const canJoinRoom = canCancel && isOnline;
+  const canRate = appointment.status === AppointmentStatus.COMPLETED;
+
+  const handleConfirmCancel = (id: string) => {
+    setAppointments((prev) =>
+      prev.map((a) =>
+        a.id === id ? { ...a, status: AppointmentStatus.CANCELLED_BY_PATIENT } : a
+      )
+    );
+    setCancelOpen(false);
+  };
+
+  const handleSubmitRating = (id: string, rating: number) => {
+    setAppointments((prev) =>
+      prev.map((a) => (a.id === id ? { ...a, userRating: rating } : a))
+    );
+    setRateOpen(false);
+  };
+
+  return (
+    <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
+      <View
+        className="flex-row items-center gap-2 px-4 pb-4 pt-12"
+        style={{
+          backgroundColor: theme.surface,
+          borderBottomColor: theme.border,
+          borderBottomWidth: 1,
+        }}
+      >
+        <Pressable
+          onPress={() => router.back()}
+          accessibilityLabel="Voltar"
+          className="h-11 w-11 items-center justify-center rounded-full -ml-2"
+        >
+          <ChevronLeft size={24} color={theme.textPrimary} />
+        </Pressable>
+        <Text
+          className="text-xl flex-1"
+          style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
+        >
+          {t("myAppointments.detail.title")}
+        </Text>
+      </View>
+
+      <ScrollView
+        className="flex-1 px-4 pt-4"
+        contentContainerStyle={{ paddingBottom: 24 }}
+      >
+        <View className="mb-4">
+          <AppointmentStatusBadge status={appointment.status} />
+        </View>
+
+        <Pressable
+          onPress={() =>
+            router.push({
+              pathname: "/(doctor)/[id]",
+              params: { id: appointment.doctorId },
+            } as never)
+          }
+          className="flex-row items-center gap-3 rounded-xl border p-4 mb-3"
+          style={{ backgroundColor: theme.surface, borderColor: theme.border }}
+        >
+          <Avatar
+            name={appointment.doctorName}
+            uri={appointment.doctorImage}
+            size="lg"
+          />
+          <View className="flex-1">
+            <Text
+              style={{
+                color: theme.textPrimary,
+                fontFamily: fonts.headingSemiBold,
+                fontSize: 16,
+              }}
+              numberOfLines={1}
+            >
+              {appointment.doctorName}
+            </Text>
+            <Text
+              className="text-sm mt-0.5"
+              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+            >
+              {appointment.doctorSpecialty}
+            </Text>
+            <Text
+              className="text-xs mt-1"
+              style={{ color: theme.primaryText, fontFamily: fonts.bodySemiBold }}
+            >
+              {t("myAppointments.detail.viewProfile")}
+            </Text>
+          </View>
+          <ChevronRight size={20} color={theme.textMuted} />
+        </Pressable>
+
+        <View
+          className="rounded-xl border p-4 mb-3"
+          style={{ backgroundColor: theme.surface, borderColor: theme.border }}
+        >
+          <DetailRow
+            icon={<CalendarDays size={18} color={theme.primary} />}
+            label={t("myAppointments.detail.fields.date")}
+            value={appointment.date}
+          />
+          <DetailRow
+            icon={<Clock size={18} color={theme.primary} />}
+            label={t("myAppointments.detail.fields.time")}
+            value={appointment.time}
+          />
+          <DetailRow
+            icon={
+              isOnline ? (
+                <Video size={18} color={theme.primary} />
+              ) : (
+                <MapPin size={18} color={theme.primary} />
+              )
+            }
+            label={t("myAppointments.detail.fields.type")}
+            value={t(
+              isOnline
+                ? "appointment.consultation.telemedicine"
+                : "appointment.consultation.inPerson"
+            )}
+          />
+          {!!(appointment.location) && !isOnline && (
+            <DetailRow
+              icon={<MapPin size={18} color={theme.primary} />}
+              label={t("myAppointments.detail.fields.location")}
+              value={appointment.location}
+              last
+            />
+          )}
+        </View>
+
+        {!!(appointment.reason) && (
+          <View
+            className="rounded-xl border p-4 mb-3"
+            style={{ backgroundColor: theme.surface, borderColor: theme.border }}
+          >
+            <View className="flex-row items-center gap-2 mb-2">
+              <FileText size={18} color={theme.textSecondary} />
+              <Text
+                className="text-sm"
+                style={{ color: theme.textSecondary, fontFamily: fonts.bodySemiBold }}
+              >
+                {t("myAppointments.detail.fields.reason")}
+              </Text>
+            </View>
+            <Text
+              className="text-base"
+              style={{
+                color: theme.textPrimary,
+                fontFamily: fonts.body,
+                lineHeight: 22,
+              }}
+            >
+              {appointment.reason}
+            </Text>
+          </View>
+        )}
+
+        <View className="gap-3 mt-2">
+          {canJoinRoom && (
+            <Button
+              title={t("myAppointments.detail.actions.joinRoom")}
+              onPress={() => router.push("/(appointment)/teleconsultation" as never)}
+              variant="primary"
+            />
+          )}
+          {canRate && (
+            <Button
+              title={t(
+                appointment.userRating
+                  ? "myAppointments.detail.actions.editRating"
+                  : "myAppointments.detail.actions.rate"
+              )}
+              onPress={() => setRateOpen(true)}
+              variant="primary"
+            />
+          )}
+          {canCancel && (
+            <Button
+              title={t("myAppointments.detail.actions.cancel")}
+              onPress={() => setCancelOpen(true)}
+              variant="outline"
+            />
+          )}
+        </View>
+      </ScrollView>
+
+      <CancelAppointmentDialog
+        visible={cancelOpen}
+        appointment={appointment}
+        onClose={() => setCancelOpen(false)}
+        onConfirm={handleConfirmCancel}
+      />
+
+      <RateAppointmentDialog
+        visible={rateOpen}
+        appointment={appointment}
+        onClose={() => setRateOpen(false)}
+        onSubmit={handleSubmitRating}
+      />
+    </View>
+  );
+};
+
+type DetailRowProps = {
+  icon: ReactNode;
+  label: string;
+  value: string;
+  last?: boolean;
+};
+
+const DetailRow = ({ icon, label, value, last }: DetailRowProps) => {
+  const theme = useTheme();
+  return (
+    <View
+      className="flex-row items-center gap-3 py-2"
+      style={
+        last
+          ? undefined
+          : { borderBottomWidth: 1, borderBottomColor: theme.border }
+      }
+    >
+      <View className="w-6 items-center">{icon}</View>
+      <Text
+        className="text-sm w-20"
+        style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+      >
+        {label}
+      </Text>
+      <Text
+        className="flex-1 text-base"
+        style={{ color: theme.textPrimary, fontFamily: fonts.bodySemiBold }}
+      >
+        {value}
+      </Text>
+    </View>
+  );
+};

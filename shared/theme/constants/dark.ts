@@ -3,6 +3,7 @@ export const darkTheme = {
   surfaceAlt: "#1E293B",
   surfaceRaised: "#334155",
   surfaceOverlay: "#475569",
+  overlayBackdrop: "#0F172A99",
   textPrimary: "#F1F5F9",
   textSecondary: "#CBD5E1",
   textMuted: "#64748B",

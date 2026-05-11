@@ -1,0 +1,132 @@
+import { useTheme } from "@/providers/ThemeProvider";
+import { Avatar } from "@/shared/components/Avatar";
+import { Button } from "@/shared/components/Button";
+import { fonts } from "@/shared/theme/constants/fonts";
+import { CalendarDays, Clock, Video } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
+import { Pressable, Text, View } from "react-native";
+import { ConsultationType } from "../../types/appointment";
+import {
+  AppointmentStatus,
+  MyAppointment,
+  isScheduledStatus,
+} from "../../types/myAppointment";
+import { AppointmentStatusBadge } from "./AppointmentStatusBadge";
+
+type Props = {
+  appointment: MyAppointment;
+  onPress: () => void;
+  onJoinRoom?: () => void;
+  onRate?: () => void;
+};
+
+export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate }: Props) => {
+  const theme = useTheme();
+  const { t } = useTranslation("appointments");
+  const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
+  const isUpcoming = isScheduledStatus(appointment.status);
+  const isCompleted = appointment.status === AppointmentStatus.COMPLETED;
+  const canJoinRoom = isUpcoming && isOnline && onJoinRoom;
+
+  return (
+    <Pressable
+      onPress={onPress}
+      className="rounded-xl border p-4 mb-3"
+      style={{ backgroundColor: theme.surface, borderColor: theme.border }}
+    >
+      <View className="flex-row gap-3">
+        <Avatar name={appointment.doctorName} uri={appointment.doctorImage} size="md" />
+
+        <View className="flex-1">
+          <View className="flex-row items-start justify-between gap-2">
+            <Text
+              className="flex-1"
+              style={{
+                color: theme.textPrimary,
+                fontFamily: fonts.headingSemiBold,
+                fontSize: 16,
+              }}
+              numberOfLines={1}
+            >
+              {appointment.doctorName}
+            </Text>
+            {isOnline && (
+              <View
+                className="flex-row items-center gap-1 px-2 rounded-sm"
+                style={{ backgroundColor: theme.accentSubtle, height: 24 }}
+              >
+                <Video size={12} color={theme.accentText} />
+                <Text
+                  className="text-xs"
+                  style={{ color: theme.accentText, fontFamily: fonts.bodySemiBold }}
+                >
+                  {t("myAppointments.card.online")}
+                </Text>
+              </View>
+            )}
+          </View>
+
+          <Text
+            className="text-sm mt-0.5"
+            style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+          >
+            {appointment.doctorSpecialty}
+          </Text>
+
+          <View className="flex-row items-center gap-4 mt-2">
+            <View className="flex-row items-center gap-1.5">
+              <CalendarDays size={14} color={theme.textMuted} />
+              <Text
+                className="text-xs"
+                style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+              >
+                {appointment.date}
+              </Text>
+            </View>
+            <View className="flex-row items-center gap-1.5">
+              <Clock size={14} color={theme.textMuted} />
+              <Text
+                className="text-xs"
+                style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+              >
+                {appointment.time}
+              </Text>
+            </View>
+          </View>
+
+          {!isUpcoming && (
+            <View className="mt-2">
+              <AppointmentStatusBadge status={appointment.status} />
+            </View>
+          )}
+        </View>
+      </View>
+
+      <View className="mt-4">
+        {canJoinRoom ? (
+          <Button
+            title={t("myAppointments.card.joinRoom")}
+            onPress={onJoinRoom}
+            variant="primary"
+          />
+        ) : isCompleted && onRate ? (
+          <Button
+            title={t(
+              appointment.userRating
+                ? "myAppointments.card.editRating"
+                : "myAppointments.card.rate"
+            )}
+            onPress={onRate}
+            variant="outline"
+          />
+        ) : (
+          <Button
+            title={t("myAppointments.card.details")}
+            onPress={onPress}
+            variant="secondary"
+          />
+        )}
+      </View>
+    </Pressable>
+  );
+};

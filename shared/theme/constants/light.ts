@@ -3,6 +3,7 @@ export const lightTheme = {
   surfaceAlt: "#F8FAFC",
   surfaceRaised: "#F1F5F9",
   surfaceOverlay: "#E2E8F0",
+  overlayBackdrop: "#0F172A99",
   textPrimary: "#1E293B",
   textSecondary: "#475569",
   textMuted: "#94A3B8",

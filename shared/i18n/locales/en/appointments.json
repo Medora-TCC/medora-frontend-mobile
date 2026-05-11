@@ -52,5 +52,80 @@
       "invalidExpiration": "Invalid or expired date",
       "invalidCVV": "Invalid CVV"
     }
+  },
+
+  "myAppointments": {
+    "navLabel": "Appointments",
+
+    "list": {
+      "title": "My Appointments",
+      "tabs": {
+        "upcoming": "Upcoming",
+        "history": "History"
+      },
+      "empty": {
+        "upcomingTitle": "No upcoming appointments",
+        "upcomingDescription": "Search for a doctor to book one.",
+        "historyTitle": "No past appointments",
+        "historyDescription": "Your past appointments will appear here."
+      }
+    },
+
+    "card": {
+      "online": "Online",
+      "joinRoom": "Join room",
+      "rate": "Rate appointment",
+      "editRating": "Edit rating",
+      "details": "Details"
+    },
+
+    "detail": {
+      "title": "Appointment details",
+      "viewProfile": "View profile",
+      "notFound": "Appointment not found",
+      "back": "Back",
+      "fields": {
+        "date": "Date",
+        "time": "Time",
+        "type": "Type",
+        "location": "Location",
+        "reason": "Reason"
+      },
+      "actions": {
+        "joinRoom": "Join room",
+        "rate": "Rate appointment",
+        "editRating": "Edit rating",
+        "cancel": "Cancel appointment"
+      }
+    },
+
+    "status": {
+      "scheduled": "Scheduled",
+      "confirmed": "Confirmed",
+      "inProgress": "In progress",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "cancelledByDoctor": "Cancelled by doctor",
+      "noShow": "No show"
+    },
+
+    "cancelDialog": {
+      "title": "Cancel appointment?",
+      "policy": "Cancellations are free of charge up to 24 hours before the appointment.",
+      "bodyBefore": "You are cancelling the appointment with ",
+      "bodyAfter": " on {{date}} at {{time}}.",
+      "keep": "Keep",
+      "confirm": "Cancel appointment"
+    },
+
+    "rateDialog": {
+      "title": "Rate appointment",
+      "promptBefore": "How was your experience with ",
+      "promptAfter": "?",
+      "commentLabel": "Comment (optional)",
+      "commentPlaceholder": "Tell us how the appointment went...",
+      "cancel": "Cancel",
+      "submit": "Submit rating"
+    }
   }
 }
