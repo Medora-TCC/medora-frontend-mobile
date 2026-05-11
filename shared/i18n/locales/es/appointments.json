@@ -52,5 +52,80 @@
       "invalidExpiration": "Fecha inválida o vencida",
       "invalidCVV": "CVV inválido"
     }
+  },
+
+  "myAppointments": {
+    "navLabel": "Citas",
+
+    "list": {
+      "title": "Mis Citas",
+      "tabs": {
+        "upcoming": "Programadas",
+        "history": "Historial"
+      },
+      "empty": {
+        "upcomingTitle": "Ninguna cita programada",
+        "upcomingDescription": "Busca un médico para agendar.",
+        "historyTitle": "Sin citas en el historial",
+        "historyDescription": "Tus citas pasadas aparecerán aquí."
+      }
+    },
+
+    "card": {
+      "online": "En línea",
+      "joinRoom": "Entrar a la sala",
+      "rate": "Evaluar consulta",
+      "editRating": "Editar evaluación",
+      "details": "Detalles"
+    },
+
+    "detail": {
+      "title": "Detalles de la cita",
+      "viewProfile": "Ver perfil",
+      "notFound": "Cita no encontrada",
+      "back": "Volver",
+      "fields": {
+        "date": "Fecha",
+        "time": "Hora",
+        "type": "Tipo",
+        "location": "Ubicación",
+        "reason": "Motivo"
+      },
+      "actions": {
+        "joinRoom": "Entrar a la sala",
+        "rate": "Evaluar consulta",
+        "editRating": "Editar evaluación",
+        "cancel": "Cancelar cita"
+      }
+    },
+
+    "status": {
+      "scheduled": "Programada",
+      "confirmed": "Confirmada",
+      "inProgress": "En curso",
+      "completed": "Realizada",
+      "cancelled": "Cancelada",
+      "cancelledByDoctor": "Cancelada por el médico",
+      "noShow": "No asistió"
+    },
+
+    "cancelDialog": {
+      "title": "¿Cancelar cita?",
+      "policy": "Las cancelaciones son gratuitas hasta 24 horas antes de la cita.",
+      "bodyBefore": "Estás cancelando la cita con ",
+      "bodyAfter": " el {{date}} a las {{time}}.",
+      "keep": "Mantener",
+      "confirm": "Cancelar cita"
+    },
+
+    "rateDialog": {
+      "title": "Evaluar consulta",
+      "promptBefore": "¿Cómo fue tu experiencia con ",
+      "promptAfter": "?",
+      "commentLabel": "Comentario (opcional)",
+      "commentPlaceholder": "Cuéntanos cómo fue la consulta...",
+      "cancel": "Cancelar",
+      "submit": "Enviar evaluación"
+    }
   }
 }

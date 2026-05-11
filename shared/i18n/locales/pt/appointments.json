@@ -52,5 +52,80 @@
       "invalidExpiration": "Validade inválida ou expirada",
       "invalidCVV": "CVV inválido"
     }
+  },
+
+  "myAppointments": {
+    "navLabel": "Consultas",
+
+    "list": {
+      "title": "Minhas Consultas",
+      "tabs": {
+        "upcoming": "Agendadas",
+        "history": "Histórico"
+      },
+      "empty": {
+        "upcomingTitle": "Nenhuma consulta agendada",
+        "upcomingDescription": "Busque um médico para agendar.",
+        "historyTitle": "Nenhuma consulta no histórico",
+        "historyDescription": "Suas consultas passadas aparecerão aqui."
+      }
+    },
+
+    "card": {
+      "online": "Online",
+      "joinRoom": "Entrar na sala",
+      "rate": "Avaliar consulta",
+      "editRating": "Editar avaliação",
+      "details": "Detalhes"
+    },
+
+    "detail": {
+      "title": "Detalhes da consulta",
+      "viewProfile": "Ver perfil",
+      "notFound": "Consulta não encontrada",
+      "back": "Voltar",
+      "fields": {
+        "date": "Data",
+        "time": "Horário",
+        "type": "Tipo",
+        "location": "Local",
+        "reason": "Motivo"
+      },
+      "actions": {
+        "joinRoom": "Entrar na sala",
+        "rate": "Avaliar consulta",
+        "editRating": "Editar avaliação",
+        "cancel": "Cancelar consulta"
+      }
+    },
+
+    "status": {
+      "scheduled": "Agendada",
+      "confirmed": "Confirmada",
+      "inProgress": "Em andamento",
+      "completed": "Realizada",
+      "cancelled": "Cancelada",
+      "cancelledByDoctor": "Cancelada pelo médico",
+      "noShow": "Não compareceu"
+    },
+
+    "cancelDialog": {
+      "title": "Cancelar consulta?",
+      "policy": "Cancelamentos podem ser feitos com até 24 horas de antecedência sem cobrança.",
+      "bodyBefore": "Você está cancelando a consulta com ",
+      "bodyAfter": " em {{date}} às {{time}}.",
+      "keep": "Manter",
+      "confirm": "Cancelar consulta"
+    },
+
+    "rateDialog": {
+      "title": "Avaliar consulta",
+      "promptBefore": "Como foi sua experiência com ",
+      "promptAfter": "?",
+      "commentLabel": "Comentário (opcional)",
+      "commentPlaceholder": "Conte como foi a consulta...",
+      "cancel": "Cancelar",
+      "submit": "Enviar avaliação"
+    }
   }
 }
