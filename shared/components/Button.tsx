@@ -39,7 +39,7 @@ export const Button = ({ title, onPress, variant = "primary" }: ButtonProps) => 
   return (
     <Pressable
       onPress={onPress}
-      className="h-12 items-center justify-center rounded-lg border"
+      className="h-12 items-center justify-center rounded-lg border px-6"
       style={{ backgroundColor: styles.backgroundColor, borderColor: styles.borderColor }}
     >
       <Text
