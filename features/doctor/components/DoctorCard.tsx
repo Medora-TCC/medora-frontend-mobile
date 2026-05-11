@@ -3,13 +3,14 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Button } from "@/shared/components/Button";
 import { Image, Pressable, Text, View } from "react-native";
-import { Heart, MapPin, Star } from "lucide-react-native";
+import { Heart, MapPin, Video } from "lucide-react-native";
 
 type DoctorCardProps = {
     doctor: Doctor;
     onPress: () => void;
     onSchedule: () => void;
     onToggleFavorite: (doctorId: string) => void;
+    showDistance?: boolean;
 };
 
 export const DoctorCard = ({
@@ -17,6 +18,7 @@ export const DoctorCard = ({
     onPress,
     onSchedule,
     onToggleFavorite,
+    showDistance = false,
 }: DoctorCardProps) => {
     const theme = useTheme();
 
@@ -70,25 +72,12 @@ export const DoctorCard = ({
                         {doctor.specialty}
                     </Text>
 
-                    {/* Rating and Experience */}
+                    {/* Experience */}
                     <View className="flex-row items-center gap-3 mb-2">
-                        <View className="flex-row items-center gap-1">
-                            <Star size={14} color={theme.primary} fill={theme.primary} />
+                        <View className="px-2 py-1 rounded" style={{ backgroundColor: theme.successSubtle }}>
                             <Text
                                 style={{
-                                    color: theme.textPrimary,
-                                    fontFamily: fonts.body,
-                                    fontSize: 12,
-                                }}
-                            >
-                                {doctor.rating} ({doctor.reviewCount})
-                            </Text>
-                        </View>
-
-                        <View className="bg-green-100 px-2 py-1 rounded">
-                            <Text
-                                style={{
-                                    color: "#16a34a",
+                                    color: theme.success,
                                     fontFamily: fonts.body,
                                     fontSize: 11,
                                 }}
@@ -98,8 +87,8 @@ export const DoctorCard = ({
                         </View>
                     </View>
 
-                    {/* Location */}
-                    <View className="flex-row items-center gap-1">
+                    {/* Location or Distance */}
+                    <View className="flex-row items-center gap-1 mb-3">
                         <MapPin size={12} color={theme.textSecondary} />
                         <Text
                             style={{
@@ -109,8 +98,40 @@ export const DoctorCard = ({
                             }}
                             numberOfLines={1}
                         >
-                            {doctor.location}
+                            {showDistance && doctor.distance != null ? `${doctor.distance} km` : doctor.location}
                         </Text>
+                    </View>
+
+                    {/* Consultation Types Icons */}
+                    <View className="flex-row items-center gap-2">
+                        {doctor.presentialConsultation && (
+                            <View className="flex-row items-center gap-1 px-2 py-1 rounded" style={{ backgroundColor: theme.successSubtle }}>
+                                <MapPin size={12} color={theme.success} />
+                                <Text
+                                    style={{
+                                        color: theme.success,
+                                        fontFamily: fonts.body,
+                                        fontSize: 10,
+                                    }}
+                                >
+                                    Presencial
+                                </Text>
+                            </View>
+                        )}
+                        {doctor.teleconsultation && (
+                            <View className="flex-row items-center gap-1 px-2 py-1 rounded" style={{ backgroundColor: theme.accentSubtle }}>
+                                <Video size={12} color={theme.accent} />
+                                <Text
+                                    style={{
+                                        color: theme.accent,
+                                        fontFamily: fonts.body,
+                                        fontSize: 10,
+                                    }}
+                                >
+                                    Tele
+                                </Text>
+                            </View>
+                        )}
                     </View>
                 </View>
             </View>

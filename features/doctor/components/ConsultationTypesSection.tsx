@@ -1,0 +1,95 @@
+import { useTheme } from "@/providers/ThemeProvider";
+import { fonts } from "@/shared/theme/constants/fonts";
+import { Doctor } from "../types/doctor";
+import { View, Text } from "react-native";
+import { Video, MapPin } from "lucide-react-native";
+
+type ConsultationTypesSectionProps = {
+    doctor: Doctor;
+};
+
+export const ConsultationTypesSection = ({ doctor }: ConsultationTypesSectionProps) => {
+    const theme = useTheme();
+
+    const hasPresential = doctor.presentialConsultation;
+    const hasTeleconsultation = doctor.teleconsultation;
+
+    return (
+        <View className="px-4 mb-6">
+            <Text
+                className="text-lg mb-4"
+                style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
+            >
+                Tipos de Consulta
+            </Text>
+
+            <View className="gap-3">
+                {hasPresential && (
+                    <View
+                        className="flex-row items-center gap-3 p-3 rounded-lg border"
+                        style={{
+                            backgroundColor: theme.surfaceRaised,
+                            borderColor: theme.border,
+                        }}
+                    >
+                        <MapPin size={20} color={theme.primary} />
+                        <View className="flex-1">
+                            <Text
+                                style={{
+                                    color: theme.textPrimary,
+                                    fontFamily: fonts.heading,
+                                    fontSize: 14,
+                                }}
+                            >
+                                Presencial
+                            </Text>
+                            <Text
+                                style={{
+                                    color: theme.textSecondary,
+                                    fontFamily: fonts.body,
+                                    fontSize: 12,
+                                }}
+                                className="mt-1"
+                            >
+                                {doctor.location}
+                            </Text>
+                        </View>
+                    </View>
+                )}
+
+                {hasTeleconsultation && (
+                    <View
+                        className="flex-row items-center gap-3 p-3 rounded-lg border"
+                        style={{
+                            backgroundColor: theme.surfaceRaised,
+                            borderColor: theme.border,
+                        }}
+                    >
+                        <Video size={20} color={theme.accent} />
+                        <View className="flex-1">
+                            <Text
+                                style={{
+                                    color: theme.textPrimary,
+                                    fontFamily: fonts.heading,
+                                    fontSize: 14,
+                                }}
+                            >
+                                Teleconsultação
+                            </Text>
+                            <Text
+                                style={{
+                                    color: theme.textSecondary,
+                                    fontFamily: fonts.body,
+                                    fontSize: 12,
+                                }}
+                                className="mt-1"
+                            >
+                                Consulta por vídeo chamada
+                            </Text>
+                        </View>
+                    </View>
+                )}
+            </View>
+        </View>
+    );
+};
