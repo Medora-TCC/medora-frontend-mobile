@@ -1,6 +1,7 @@
 import { BottomNav } from "@/shared/components/BottomNav";
 import { useRouter } from "expo-router";
-import { House, Stethoscope, User } from "lucide-react-native";
+import { CalendarDays, House, Stethoscope, User } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
 
 type HomeBottomNavProps = {
     activeKey?: string;
@@ -8,6 +9,7 @@ type HomeBottomNavProps = {
 
 export const HomeBottomNav = ({ activeKey = "home" }: HomeBottomNavProps) => {
     const router = useRouter();
+    const { t } = useTranslation("appointments");
 
     return (
         <BottomNav
@@ -26,6 +28,13 @@ export const HomeBottomNav = ({ activeKey = "home" }: HomeBottomNavProps) => {
                     onPress: () => router.push("/(doctor)/find"),
                     icon: (color) => <Stethoscope size={20} color={color} />,
                     testID: "bottom-nav-doctor",
+                },
+                {
+                    key: "appointments",
+                    label: t("myAppointments.navLabel"),
+                    onPress: () => router.push("/(appointment)/list" as never),
+                    icon: (color) => <CalendarDays size={20} color={color} />,
+                    testID: "bottom-nav-appointments",
                 },
                 {
                     key: "profile",
