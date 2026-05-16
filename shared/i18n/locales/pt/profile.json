@@ -1,0 +1,165 @@
+{
+  "profile": {
+    "title": "Meu perfil",
+    "memberSince": "Paciente desde {{date}}",
+    "edit": "Editar",
+    "sections": {
+      "personalData": {
+        "title": "Dados pessoais",
+        "cpf": "CPF",
+        "birthDate": "Data de nascimento",
+        "phone": "Telefone",
+        "insurance": "Convênio"
+      },
+      "address": {
+        "title": "Endereço",
+        "street": "Logradouro",
+        "neighborhood": "Bairro",
+        "city": "Cidade"
+      }
+    },
+    "menu": {
+      "notifications": "Notificações",
+      "privacy": "Privacidade",
+      "support": "Ajuda e suporte",
+      "payments": "Histórico de pagamentos",
+      "settings": "Configurações"
+    },
+    "logout": "Sair da conta",
+    "navLabel": "Perfil"
+  },
+  "settings": {
+    "title": "Configurações",
+    "sections": {
+      "notifications": {
+        "title": "Notificações",
+        "push": "Notificações push",
+        "email": "E-mail",
+        "reminders": "Lembretes de consulta"
+      },
+      "appearance": {
+        "title": "Aparência",
+        "theme": "Tema",
+        "language": "Idioma",
+        "themeOptions": {
+          "system": "Sistema",
+          "light": "Claro",
+          "dark": "Escuro"
+        }
+      },
+      "account": {
+        "title": "Conta",
+        "changePassword": "Alterar senha",
+        "deleteAccount": "Excluir conta"
+      }
+    }
+  },
+  "privacy": {
+    "title": "Privacidade",
+    "consents": {
+      "title": "Consentimentos",
+      "marketing": "Receber comunicações de marketing",
+      "analytics": "Permitir analytics e melhorias de uso"
+    },
+    "documents": {
+      "title": "Documentos legais",
+      "privacy": "Política de Privacidade",
+      "terms": "Termos de Uso"
+    },
+    "actions": {
+      "title": "Minha conta",
+      "download": "Baixar meus dados",
+      "delete": "Excluir minha conta"
+    },
+    "download": {
+      "alertTitle": "Solicitação enviada",
+      "alertMessage": "Você receberá um e-mail com seus dados em até 7 dias."
+    }
+  },
+  "support": {
+    "title": "Ajuda e suporte",
+    "faq": {
+      "title": "Perguntas frequentes",
+      "items": {
+        "schedule": {
+          "question": "Como agendar uma consulta?",
+          "answer": "Na tela inicial, toque em \"Agendar consulta\", escolha a especialidade, o médico e o horário disponível."
+        },
+        "cancel": {
+          "question": "Como cancelar ou reagendar uma consulta?",
+          "answer": "Acesse \"Consultas\" no menu inferior, abra a consulta desejada e toque em \"Cancelar\" ou \"Reagendar\". Cancelamentos com mais de 24h de antecedência são gratuitos."
+        },
+        "telemedicine": {
+          "question": "Como funciona a telemedicina?",
+          "answer": "No horário marcado, abra a consulta e toque em \"Entrar na sala\". A chamada acontece pelo próprio app, com vídeo e áudio."
+        },
+        "payments": {
+          "question": "Quais formas de pagamento são aceitas?",
+          "answer": "Aceitamos cartão de crédito e PIX. Você pode ver todos os seus pagamentos no Histórico de pagamentos."
+        },
+        "records": {
+          "question": "Onde encontro meus exames e prescrições?",
+          "answer": "Os documentos enviados pelos médicos ficam disponíveis dentro de cada consulta, na seção \"Documentos\"."
+        }
+      }
+    },
+    "contact": {
+      "title": "Fale com a gente",
+      "email": "E-mail",
+      "subject": "Suporte Medora"
+    },
+    "version": "Versão {{version}}"
+  },
+  "photoDialog": {
+    "title": "Foto de perfil",
+    "library": "Escolher da galeria",
+    "camera": "Tirar uma foto",
+    "remove": "Remover foto atual",
+    "permissionDenied": "Permissão negada",
+    "permissionLibrary": "Habilite o acesso à galeria nas configurações do dispositivo.",
+    "permissionCamera": "Habilite o acesso à câmera nas configurações do dispositivo."
+  },
+  "edit": {
+    "title": "Editar perfil",
+    "name": "Nome completo",
+    "email": "E-mail",
+    "state": "UF",
+    "save": "Salvar alterações",
+    "cancel": "Cancelar"
+  },
+  "logoutDialog": {
+    "title": "Sair da conta",
+    "message": "Tem certeza de que deseja sair? Você precisará entrar novamente para usar o app.",
+    "confirm": "Sair",
+    "cancel": "Cancelar"
+  },
+  "deleteDialog": {
+    "title": "Excluir conta",
+    "message": "Esta ação é permanente e não pode ser desfeita. Todos os seus dados serão removidos.",
+    "confirm": "Excluir",
+    "cancel": "Cancelar"
+  },
+  "payments": {
+    "title": "Histórico de pagamentos",
+    "empty": {
+      "title": "Sem pagamentos",
+      "description": "Você ainda não realizou nenhum pagamento."
+    },
+    "filters": {
+      "all": "Todos",
+      "last30": "Últimos 30 dias",
+      "last90": "Últimos 90 dias",
+      "year": "Este ano"
+    },
+    "method": {
+      "card": "Cartão",
+      "pix": "PIX"
+    },
+    "status": {
+      "paid": "Pago",
+      "pending": "Pendente",
+      "refunded": "Reembolsado",
+      "failed": "Falhou"
+    }
+  }
+}
