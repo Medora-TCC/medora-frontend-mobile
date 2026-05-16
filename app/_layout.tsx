@@ -1,3 +1,4 @@
+import { PatientProvider } from "@/features/profile/state/PatientProvider";
 import { SplashScreen } from "@/features/splash/presentation/screens/SplashScreen";
 import {
   Inter_400Regular,
@@ -32,7 +33,9 @@ export default function RootLayout() {
       <HeroUINativeProvider>
         <I18nProvider>
           <ThemeProvider>
-            <Stack screenOptions={{ headerShown: false }} />
+            <PatientProvider>
+              <Stack screenOptions={{ headerShown: false }} />
+            </PatientProvider>
           </ThemeProvider>
         </I18nProvider>
       </HeroUINativeProvider>
