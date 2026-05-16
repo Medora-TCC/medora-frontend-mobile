@@ -1,7 +1,7 @@
 import { SegmentedSelector } from "@/shared/components/SegmentedSelector";
 import { useTranslation } from "react-i18next";
 
-import { PaymentMethod } from "../types/appointment";
+import { PaymentMethod } from "@/shared/types/payment";
 
 type Props = {
   value: PaymentMethod;

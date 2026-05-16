@@ -5,12 +5,13 @@ import {
   validateSchedule,
 } from "../validation/appointment.validation";
 
+import { PaymentMethod } from "@/shared/types/payment";
+
 import {
   AppointmentConfirmationData,
   AppointmentPaymentData,
   AppointmentScheduleData,
   ConsultationType,
-  PaymentMethod,
 } from "../types/appointment";
 
 const AVAILABLE_TIME_SLOTS = ["08:00", "09:20", "10:40", "14:00"];
