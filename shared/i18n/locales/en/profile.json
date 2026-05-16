@@ -1,0 +1,165 @@
+{
+  "profile": {
+    "title": "My profile",
+    "memberSince": "Patient since {{date}}",
+    "edit": "Edit",
+    "sections": {
+      "personalData": {
+        "title": "Personal data",
+        "cpf": "CPF",
+        "birthDate": "Date of birth",
+        "phone": "Phone",
+        "insurance": "Insurance"
+      },
+      "address": {
+        "title": "Address",
+        "street": "Street",
+        "neighborhood": "Neighborhood",
+        "city": "City"
+      }
+    },
+    "menu": {
+      "notifications": "Notifications",
+      "privacy": "Privacy",
+      "support": "Help and support",
+      "payments": "Payment history",
+      "settings": "Settings"
+    },
+    "logout": "Sign out",
+    "navLabel": "Profile"
+  },
+  "settings": {
+    "title": "Settings",
+    "sections": {
+      "notifications": {
+        "title": "Notifications",
+        "push": "Push notifications",
+        "email": "Email",
+        "reminders": "Appointment reminders"
+      },
+      "appearance": {
+        "title": "Appearance",
+        "theme": "Theme",
+        "language": "Language",
+        "themeOptions": {
+          "system": "System",
+          "light": "Light",
+          "dark": "Dark"
+        }
+      },
+      "account": {
+        "title": "Account",
+        "changePassword": "Change password",
+        "deleteAccount": "Delete account"
+      }
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "consents": {
+      "title": "Consents",
+      "marketing": "Receive marketing communications",
+      "analytics": "Allow analytics and usage improvements"
+    },
+    "documents": {
+      "title": "Legal documents",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use"
+    },
+    "actions": {
+      "title": "My account",
+      "download": "Download my data",
+      "delete": "Delete my account"
+    },
+    "download": {
+      "alertTitle": "Request submitted",
+      "alertMessage": "You will receive an email with your data within 7 days."
+    }
+  },
+  "support": {
+    "title": "Help and support",
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "schedule": {
+          "question": "How do I schedule an appointment?",
+          "answer": "On the home screen, tap \"Schedule appointment\", choose a specialty, doctor and an available time slot."
+        },
+        "cancel": {
+          "question": "How do I cancel or reschedule an appointment?",
+          "answer": "Go to \"Appointments\" in the bottom menu, open the appointment and tap \"Cancel\" or \"Reschedule\". Cancellations made more than 24h in advance are free."
+        },
+        "telemedicine": {
+          "question": "How does telemedicine work?",
+          "answer": "At the scheduled time, open the appointment and tap \"Join room\". The call happens inside the app, with video and audio."
+        },
+        "payments": {
+          "question": "Which payment methods are accepted?",
+          "answer": "We accept credit card and PIX. You can review every transaction in your Payment history."
+        },
+        "records": {
+          "question": "Where do I find my exams and prescriptions?",
+          "answer": "Documents shared by your doctors are available inside each appointment, in the \"Documents\" section."
+        }
+      }
+    },
+    "contact": {
+      "title": "Get in touch",
+      "email": "Email",
+      "subject": "Medora support"
+    },
+    "version": "Version {{version}}"
+  },
+  "photoDialog": {
+    "title": "Profile photo",
+    "library": "Choose from gallery",
+    "camera": "Take a photo",
+    "remove": "Remove current photo",
+    "permissionDenied": "Permission denied",
+    "permissionLibrary": "Enable gallery access in your device settings.",
+    "permissionCamera": "Enable camera access in your device settings."
+  },
+  "edit": {
+    "title": "Edit profile",
+    "name": "Full name",
+    "email": "Email",
+    "state": "State",
+    "save": "Save changes",
+    "cancel": "Cancel"
+  },
+  "logoutDialog": {
+    "title": "Sign out",
+    "message": "Are you sure you want to sign out? You'll need to sign in again to use the app.",
+    "confirm": "Sign out",
+    "cancel": "Cancel"
+  },
+  "deleteDialog": {
+    "title": "Delete account",
+    "message": "This action is permanent and cannot be undone. All your data will be removed.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "payments": {
+    "title": "Payment history",
+    "empty": {
+      "title": "No payments",
+      "description": "You haven't made any payments yet."
+    },
+    "filters": {
+      "all": "All",
+      "last30": "Last 30 days",
+      "last90": "Last 90 days",
+      "year": "This year"
+    },
+    "method": {
+      "card": "Card",
+      "pix": "PIX"
+    },
+    "status": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "refunded": "Refunded",
+      "failed": "Failed"
+    }
+  }
+}

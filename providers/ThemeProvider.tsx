@@ -1,19 +1,33 @@
 import { darkTheme } from "@/shared/theme/constants/dark";
 import { lightTheme } from "@/shared/theme/constants/light";
-import { createContext, PropsWithChildren, useContext } from "react";
+import { createContext, PropsWithChildren, useContext, useMemo, useState } from "react";
 import { useColorScheme } from "react-native";
 
-const ThemeContext = createContext(lightTheme);
+export type ThemeMode = "system" | "light" | "dark";
+
+type ThemeContextValue = typeof lightTheme & {
+  mode: ThemeMode;
+  setMode: (mode: ThemeMode) => void;
+};
+
+const ThemeContext = createContext<ThemeContextValue>({
+  ...lightTheme,
+  mode: "system",
+  setMode: () => {},
+});
 
 export const ThemeProvider = ({ children }: PropsWithChildren) => {
   const scheme = useColorScheme();
-  const theme = scheme === "dark" ? darkTheme : lightTheme;
+  const [mode, setMode] = useState<ThemeMode>("system");
 
-  return (
-    <ThemeContext.Provider value={theme}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  const value = useMemo<ThemeContextValue>(() => {
+    const effective =
+      mode === "system" ? (scheme === "dark" ? "dark" : "light") : mode;
+    const palette = effective === "dark" ? darkTheme : lightTheme;
+    return { ...palette, mode, setMode };
+  }, [mode, scheme]);
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
 
 export const useTheme = () => useContext(ThemeContext);

@@ -1,11 +1,8 @@
+import { PaymentMethod } from "@/shared/types/payment";
+
 export enum ConsultationType {
   IN_PERSON = "IN_PERSON",
   TELEMEDICINE = "TELEMEDICINE",
-}
-
-export enum PaymentMethod {
-  CARD = "CARD",
-  PIX = "PIX",
 }
 
 export type AppointmentScheduleData = {

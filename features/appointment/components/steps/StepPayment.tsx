@@ -12,7 +12,8 @@ import {
   maskExpiration,
 } from "@/shared/utils/masks";
 
-import { AppointmentPaymentData, PaymentMethod } from "../../types/appointment";
+import { PaymentMethod } from "@/shared/types/payment";
+import { AppointmentPaymentData } from "../../types/appointment";
 import { PaymentMethodSelector } from "../PaymentMethodSelector";
 
 type Props = {

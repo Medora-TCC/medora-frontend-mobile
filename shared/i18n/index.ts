@@ -7,6 +7,7 @@ import ptAppointments from "./locales/pt/appointments.json";
 import ptAuth from "./locales/pt/auth.json";
 import ptCommon from "./locales/pt/common.json";
 import ptPrivacy from "./locales/pt/privacyPolicy.json";
+import ptProfile from "./locales/pt/profile.json";
 import ptTeleconsultation from "./locales/pt/teleconsultation.json";
 import ptTerms from "./locales/pt/terms.json";
 
@@ -14,6 +15,7 @@ import enAppointments from "./locales/en/appointments.json";
 import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
 import enPrivacy from "./locales/en/privacyPolicy.json";
+import enProfile from "./locales/en/profile.json";
 import enTeleconsultation from "./locales/en/teleconsultation.json";
 import enTerms from "./locales/en/terms.json";
 
@@ -21,6 +23,7 @@ import esAppointments from "./locales/es/appointments.json";
 import esAuth from "./locales/es/auth.json";
 import esCommon from "./locales/es/common.json";
 import esPrivacy from "./locales/es/privacyPolicy.json";
+import esProfile from "./locales/es/profile.json";
 import esTeleconsultation from "./locales/es/teleconsultation.json";
 import esTerms from "./locales/es/terms.json";
 
@@ -31,6 +34,7 @@ const createResources = (lang: any) => ({
   privacyPolicy: lang.privacyPolicy,
   appointments: lang.appointments,
   teleconsultation: lang.teleconsultation,
+  profile: lang.profile,
 });
 
 const resources = {
@@ -41,6 +45,7 @@ const resources = {
     privacyPolicy: ptPrivacy,
     appointments: ptAppointments,
     teleconsultation: ptTeleconsultation,
+    profile: ptProfile,
   }),
   en: createResources({
     common: enCommon,
@@ -49,6 +54,7 @@ const resources = {
     privacyPolicy: enPrivacy,
     appointments: enAppointments,
     teleconsultation: enTeleconsultation,
+    profile: enProfile,
   }),
   es: createResources({
     common: esCommon,
@@ -57,6 +63,7 @@ const resources = {
     privacyPolicy: esPrivacy,
     appointments: esAppointments,
     teleconsultation: esTeleconsultation,
+    profile: esProfile,
   }),
 };
 

@@ -42,6 +42,13 @@
       "expo-font",
       "expo-localization",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permitir que Medora acesse suas fotos para definir sua foto de perfil.",
+          "cameraPermission": "Permitir que Medora acesse sua câmera para tirar uma foto de perfil."
+        }
+      ],
+      [
         "@config-plugins/react-native-webrtc",
         {
           "cameraPermission": "Permitir que Medora acesse sua câmera para teleconsultas.",

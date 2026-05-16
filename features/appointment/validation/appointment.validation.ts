@@ -4,10 +4,11 @@ import {
   isValidExpiration,
 } from "@/shared/validators/isValidCard";
 
+import { PaymentMethod } from "@/shared/types/payment";
+
 import {
   AppointmentPaymentData,
   AppointmentScheduleData,
-  PaymentMethod,
 } from "../types/appointment";
 
 export const validateSchedule = (
