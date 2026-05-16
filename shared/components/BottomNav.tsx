@@ -1,5 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { withBlur } from "@/shared/utils/blurOnPress";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -40,7 +41,7 @@ export const BottomNav = ({ items, activeKey }: BottomNavProps) => {
                     <Pressable
                         key={item.key}
                         testID={item.testID}
-                        onPress={item.onPress}
+                        onPress={withBlur(item.onPress)}
                         className="flex-1 min-h-11 items-center justify-center rounded-xl px-1 py-2"
                         style={{
                             backgroundColor: isActive ? theme.primarySubtle : "transparent",
