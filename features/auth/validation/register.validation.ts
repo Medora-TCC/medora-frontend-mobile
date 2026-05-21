@@ -13,7 +13,7 @@ export const validateStep3 = (data: StepAccess, t: (key: string) => string) => {
 
   if (!data.password) {
     errors.password = t("register.errors.required");
-  } else if (data.password.length < 6) {
+  } else if (data.password.length < 8) {
     errors.password = t("register.errors.passwordTooShort");
   }
 

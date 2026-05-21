@@ -23,7 +23,7 @@ export const ResetPasswordScreen = () => {
   const [error, setError] = useState<string | undefined>();
 
   const validate = () => {
-    if (password.length < 6) {
+    if (password.length < 8) {
       return t("register.errors.passwordTooShort");
     }
     if (password !== confirmPassword) {
