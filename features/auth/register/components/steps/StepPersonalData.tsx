@@ -60,6 +60,7 @@ export const StepPersonalData = ({ data, onChange, errors = {}, onBlurField, }: 
           value={data.birthDate}
           onChangeText={(v) => set("birthDate")(maskDate(v))}
           onBlur={() => onBlurField?.("birthDate")}
+          keyboardType="number-pad"
         />
       </FormField>
 
