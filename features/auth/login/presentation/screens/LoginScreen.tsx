@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 
-import { PasswordToggle } from "@/features/auth/shared/components/PasswordToggle";
+import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
 import { Input } from "@/shared/components/Input";

@@ -1,4 +1,4 @@
-import { PasswordToggle } from "@/features/auth/shared/components/PasswordToggle";
+import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
