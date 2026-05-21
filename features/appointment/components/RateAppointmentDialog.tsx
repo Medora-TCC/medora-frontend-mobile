@@ -4,7 +4,7 @@ import { Dialog } from "@/shared/components/Dialog";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Text, TextInput, View } from "react-native";
+import { Text, View } from "react-native";
 import { MyAppointment } from "../types/myAppointment";
 import { StarRatingInput } from "./StarRatingInput";
 
@@ -66,30 +66,6 @@ export const RateAppointmentDialog = ({ visible, appointment, onClose, onSubmit 
       <View className="my-4">
         <StarRatingInput value={rating} onChange={setRating} />
       </View>
-
-      <Text
-        className="text-sm mb-2"
-        style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-      >
-        {t("myAppointments.rateDialog.commentLabel")}
-      </Text>
-      <TextInput
-        value={comment}
-        onChangeText={setComment}
-        multiline
-        numberOfLines={4}
-        placeholder={t("myAppointments.rateDialog.commentPlaceholder")}
-        placeholderTextColor={theme.textMuted}
-        className="rounded-md border px-3 py-2 text-base"
-        style={{
-          borderColor: theme.border,
-          backgroundColor: theme.surface,
-          color: theme.textPrimary,
-          fontFamily: fonts.body,
-          minHeight: 96,
-          textAlignVertical: "top",
-        }}
-      />
     </Dialog>
   );
 };

@@ -122,8 +122,6 @@
       "title": "Rate appointment",
       "promptBefore": "How was your experience with ",
       "promptAfter": "?",
-      "commentLabel": "Comment (optional)",
-      "commentPlaceholder": "Tell us how the appointment went...",
       "cancel": "Cancel",
       "submit": "Submit rating"
     }
