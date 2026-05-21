@@ -136,6 +136,7 @@
   "deleteDialog": {
     "title": "Delete account",
     "message": "This action is permanent and cannot be undone. All your data will be removed.",
+    "passwordPlaceholder": "Enter your password to confirm",
     "confirm": "Delete",
     "cancel": "Cancel"
   },

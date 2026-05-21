@@ -19,6 +19,9 @@ import { StepPayment } from "../components/steps/StepPayment";
 import { StepSchedule } from "../components/steps/StepSchedule";
 
 import { useRegisterAppointmentForm } from "../hooks/useRegisterAppointmentForm";
+import { ConsultationType } from "../types/appointment";
+
+type StepKey = "schedule" | "payment" | "confirmation";
 
 export const RegisterAppointmentScreen = () => {
   const theme = useTheme();
@@ -41,16 +44,22 @@ export const RegisterAppointmentScreen = () => {
     validateCurrentStep,
   } = useRegisterAppointmentForm(t);
 
-  const steps = [
-    { label: t("appointment.steps.schedule") },
-    { label: t("appointment.steps.payment") },
-    { label: t("appointment.steps.confirmation") },
+  const isTelemedicine = schedule.consultationType === ConsultationType.TELEMEDICINE;
+
+  const steps: { key: StepKey; label: string }[] = [
+    { key: "schedule", label: t("appointment.steps.schedule") },
+    ...(isTelemedicine
+      ? [{ key: "payment" as StepKey, label: t("appointment.steps.payment") }]
+      : []),
+    { key: "confirmation", label: t("appointment.steps.confirmation") },
   ];
 
-  const isLastStep = currentStep === steps.length - 1;
+  const safeStep = Math.min(currentStep, steps.length - 1);
+  const currentStepKey = steps[safeStep].key;
+  const isLastStep = safeStep === steps.length - 1;
 
   const handleContinue = () => {
-    if (!validateCurrentStep()) return;
+    if (!validateCurrentStep(currentStepKey)) return;
 
     if (isLastStep) {
       handleSubmit();
@@ -86,11 +95,11 @@ export const RegisterAppointmentScreen = () => {
           {t("appointment.title")}
         </Text>
 
-        <Stepper steps={steps} currentStep={currentStep} />
+        <Stepper steps={steps} currentStep={safeStep} />
       </View>
 
       <ScrollView className="flex-1 px-4 pt-6" style={{ backgroundColor: theme.surface }}>
-        {currentStep === 0 && (
+        {currentStepKey === "schedule" && (
           <StepSchedule
             data={schedule}
             onChange={setSchedule}
@@ -99,7 +108,7 @@ export const RegisterAppointmentScreen = () => {
           />
         )}
 
-        {currentStep === 1 && (
+        {currentStepKey === "payment" && (
           <StepPayment
             data={payment}
             onChange={setPayment}
@@ -107,7 +116,7 @@ export const RegisterAppointmentScreen = () => {
           />
         )}
 
-        {currentStep === 2 && (
+        {currentStepKey === "confirmation" && (
           <StepConfirmation data={confirmation} onChange={setConfirmation} />
         )}
 

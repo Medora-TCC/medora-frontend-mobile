@@ -122,8 +122,6 @@
       "title": "Evaluar consulta",
       "promptBefore": "¿Cómo fue tu experiencia con ",
       "promptAfter": "?",
-      "commentLabel": "Comentario (opcional)",
-      "commentPlaceholder": "Cuéntanos cómo fue la consulta...",
       "cancel": "Cancelar",
       "submit": "Enviar evaluación"
     }

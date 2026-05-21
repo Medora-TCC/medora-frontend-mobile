@@ -7,7 +7,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
-import { PasswordToggle } from "../../../shared/components/PasswordToggle";
+import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { TermsCheckbox } from "../TermsCheckbox";
 
 export type StepAccess = {

@@ -1,4 +1,4 @@
-import { PasswordToggle } from "@/features/auth/shared/components/PasswordToggle";
+import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
@@ -23,7 +23,7 @@ export const ResetPasswordScreen = () => {
   const [error, setError] = useState<string | undefined>();
 
   const validate = () => {
-    if (password.length < 6) {
+    if (password.length < 8) {
       return t("register.errors.passwordTooShort");
     }
     if (password !== confirmPassword) {

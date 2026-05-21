@@ -136,6 +136,7 @@
   "deleteDialog": {
     "title": "Excluir conta",
     "message": "Esta ação é permanente e não pode ser desfeita. Todos os seus dados serão removidos.",
+    "passwordPlaceholder": "Digite sua senha para confirmar",
     "confirm": "Excluir",
     "cancel": "Cancelar"
   },

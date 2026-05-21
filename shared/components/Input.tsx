@@ -48,7 +48,7 @@ export const Input = ({
 
   return (
     <View
-      className="flex-row items-center h-10 px-3 rounded-md border"
+      className="flex-row items-center h-12 px-3 rounded-md border"
       style={{ backgroundColor, borderColor }}
     >
       {leftElement ? <View className="mr-2">{leftElement}</View> : null}
