@@ -40,14 +40,14 @@ export const useRegisterAppointmentForm = (t: (key: string) => string) => {
   const [errorsSchedule, setErrorsSchedule] = useState<Record<string, string>>({});
   const [errorsPayment, setErrorsPayment] = useState<Record<string, string>>({});
 
-  const validateCurrentStep = () => {
-    if (currentStep === 0) {
+  const validateCurrentStep = (stepKey: "schedule" | "payment" | "confirmation") => {
+    if (stepKey === "schedule") {
       const errors = validateSchedule(schedule, t);
       setErrorsSchedule(errors);
       if (Object.keys(errors).length > 0) return false;
     }
 
-    if (currentStep === 1) {
+    if (stepKey === "payment") {
       const errors = validatePayment(payment, t);
       setErrorsPayment(errors);
       if (Object.keys(errors).length > 0) return false;
