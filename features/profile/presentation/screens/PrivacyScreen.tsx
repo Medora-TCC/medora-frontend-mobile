@@ -1,12 +1,14 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Dialog } from "@/shared/components/Dialog";
+import { Input } from "@/shared/components/Input";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, ScrollView, Text, View } from "react-native";
+import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { usePatient } from "../../state/PatientProvider";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
 import { ScreenHeader } from "../components/ScreenHeader";
@@ -21,15 +23,24 @@ export const PrivacyScreen = () => {
   const [marketing, setMarketing] = useState(false);
   const [analytics, setAnalytics] = useState(true);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [showDeletePassword, setShowDeletePassword] = useState(false);
 
   const handleDownloadData = () => {
     // TODO: chamar API para exportar dados do usuário (LGPD)
     Alert.alert(t("privacy.download.alertTitle"), t("privacy.download.alertMessage"));
   };
 
-  const handleDeleteConfirm = () => {
-    // TODO: chamar API para excluir conta
+  const closeDeleteDialog = () => {
     setDeleteOpen(false);
+    setDeletePassword("");
+    setShowDeletePassword(false);
+  };
+
+  const handleDeleteConfirm = () => {
+    if (deletePassword.length === 0) return;
+    // TODO: chamar API para excluir conta (enviar deletePassword)
+    closeDeleteDialog();
     resetPatient();
     router.replace("/(auth)/register" as never);
   };
@@ -88,16 +99,19 @@ export const PrivacyScreen = () => {
 
       <Dialog
         visible={deleteOpen}
-        onClose={() => setDeleteOpen(false)}
+        onClose={closeDeleteDialog}
         title={t("deleteDialog.title")}
         footer={
           <>
             <Button
               title={t("deleteDialog.cancel")}
               variant="secondary"
-              onPress={() => setDeleteOpen(false)}
+              onPress={closeDeleteDialog}
             />
-            <Button title={t("deleteDialog.confirm")} onPress={handleDeleteConfirm} />
+            <Button
+              title={t("deleteDialog.confirm")}
+              onPress={handleDeleteConfirm}
+            />
           </>
         }
       >
@@ -107,6 +121,21 @@ export const PrivacyScreen = () => {
         >
           {t("deleteDialog.message")}
         </Text>
+        <View className="mt-3">
+          <Input
+            value={deletePassword}
+            onChangeText={setDeletePassword}
+            placeholder={t("deleteDialog.passwordPlaceholder")}
+            secureTextEntry={!showDeletePassword}
+            autoCapitalize="none"
+            rightElement={
+              <PasswordToggle
+                isVisible={showDeletePassword}
+                onToggle={() => setShowDeletePassword((v) => !v)}
+              />
+            }
+          />
+        </View>
       </Dialog>
     </View>
   );
