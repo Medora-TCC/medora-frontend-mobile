@@ -28,4 +28,7 @@ export const darkTheme = {
   danger: "#F87171",
   dangerSubtle: "#DC262620",
   dangerText: "#FCA5A5",
+  error: "#F87171",
+  errorSubtle: "#DC262620",
+  errorText: "#FCA5A5",
 };

@@ -1,3 +1,5 @@
+import { notificationsMock } from "@/features/home/data/notifications.mock";
+import { NotificationModal } from "@/features/home/presentation/components/NotificationModal";
 import { usePatient } from "@/features/profile/state/PatientProvider";
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
@@ -12,7 +14,9 @@ import { HomeSpecialtiesSection } from "../components/HomeSpecialtiesSection";
 export default function HomeScreen() {
     const theme = useTheme();
     const [search, setSearch] = useState("");
+    const [showNotifications, setShowNotifications] = useState(false);
     const { patient } = usePatient();
+    const hasNewNotifications = notificationsMock.some((notification) => notification.unread);
 
     return (
         <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
@@ -46,9 +50,15 @@ export default function HomeScreen() {
                         accessibilityLabel="Abrir notificacoes"
                         className="h-10 w-10 items-center justify-center rounded-full"
                         style={{ backgroundColor: theme.primarySubtle, borderColor: theme.border, borderWidth: 1 }}
-                        onPress={() => { router.replace("/(status)/error-500" as never); }}
+                        onPress={() => setShowNotifications(true)}
                     >
                         <Bell size={20} color={theme.primary} />
+                        {hasNewNotifications && (
+                            <View
+                                className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full"
+                                style={{ backgroundColor: theme.error }}
+                            />
+                        )}
                     </Pressable>
                 </View>
 
@@ -77,6 +87,11 @@ export default function HomeScreen() {
             <View className="px-4 pb-4 pt-4" style={{ paddingBottom: 8 }}>
                 <HomeBottomNav activeKey="home" />
             </View>
+
+            <NotificationModal
+                visible={showNotifications}
+                onClose={() => setShowNotifications(false)}
+            />
         </View>
     );
 }

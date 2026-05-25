@@ -28,4 +28,7 @@ export const lightTheme = {
   danger: "#DC2626",
   dangerSubtle: "#FEF2F2",
   dangerText: "#991B1B",
+  error: "#DC2626",
+  errorSubtle: "#FEF2F2",
+  errorText: "#991B1B",
 };
