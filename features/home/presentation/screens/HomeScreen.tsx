@@ -1,3 +1,4 @@
+import { usePatient } from "@/features/profile/state/PatientProvider";
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { router } from "expo-router";
@@ -11,6 +12,7 @@ import { HomeSpecialtiesSection } from "../components/HomeSpecialtiesSection";
 export default function HomeScreen() {
     const theme = useTheme();
     const [search, setSearch] = useState("");
+    const { patient } = usePatient();
 
     return (
         <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
@@ -26,10 +28,10 @@ export default function HomeScreen() {
                 <View className="flex-row items-start justify-between">
                     <View className="flex-1 pr-3">
                         <Text
-                            className="text-3xl"
+                            className="text-2xl"
                             style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
                         >
-                            Olá, convidado
+                            Olá, {patient.name}
                         </Text>
 
                         <Text
