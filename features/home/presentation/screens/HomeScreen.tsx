@@ -1,27 +1,31 @@
+import { APPOINTMENTS_MOCK } from "@/features/appointment/data/appointments.mock";
+import { isScheduledStatus, MyAppointment } from "@/features/appointment/types/myAppointment";
 import { notificationsMock } from "@/features/home/data/notifications.mock";
+import { HomeUpcomingAppointmentCard } from "@/features/home/presentation/components/HomeUpcomingAppointmentCard";
 import { NotificationModal } from "@/features/home/presentation/components/NotificationModal";
 import { usePatient } from "@/features/profile/state/PatientProvider";
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { router } from "expo-router";
 import { Bell } from "lucide-react-native";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { HomeBottomNav } from "../components/HomeBottomNav";
-import { HomeSearchBar } from "../components/HomeSearchBar";
 import { HomeSpecialtiesSection } from "../components/HomeSpecialtiesSection";
 
 export default function HomeScreen() {
     const theme = useTheme();
-    const [search, setSearch] = useState("");
     const [showNotifications, setShowNotifications] = useState(false);
     const { patient } = usePatient();
     const hasNewNotifications = notificationsMock.some((notification) => notification.unread);
+    const upcomingAppointment = useMemo<MyAppointment | undefined>(
+        () => APPOINTMENTS_MOCK.find((appointment) => isScheduledStatus(appointment.status)),
+        []
+    );
 
     return (
         <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
             <View
-                className="relative px-4 pb-5 pt-12"
+                className="relative px-4 pb-6 pt-16"
                 style={{ backgroundColor: theme.surface, borderBottomColor: theme.border, borderBottomWidth: 1 }}
             >
                 <View
@@ -62,17 +66,6 @@ export default function HomeScreen() {
                     </Pressable>
                 </View>
 
-                <View className="mt-4">
-                    <Pressable
-                        onPress={() => router.push("/(doctor)/find")}
-                    >
-                        <HomeSearchBar
-                            value={search}
-                            onChangeText={setSearch}
-                            editable={false}
-                        />
-                    </Pressable>
-                </View>
             </View>
 
             <ScrollView
@@ -81,6 +74,9 @@ export default function HomeScreen() {
                 contentContainerStyle={{ paddingBottom: 24 }}
             >
                 <HomeSpecialtiesSection />
+                {upcomingAppointment && (
+                    <HomeUpcomingAppointmentCard appointment={upcomingAppointment} />
+                )}
                 <View className="h-4" />
             </ScrollView>
 
