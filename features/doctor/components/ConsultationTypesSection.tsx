@@ -74,7 +74,7 @@ export const ConsultationTypesSection = ({ doctor }: ConsultationTypesSectionPro
                                     fontSize: 14,
                                 }}
                             >
-                                Teleconsultação
+                                Teleconsulta
                             </Text>
                             <Text
                                 style={{

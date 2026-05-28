@@ -126,7 +126,7 @@ export const FilterModal = ({
                                             fontSize: 14,
                                         }}
                                     >
-                                        Teleconsultação
+                                        Teleconsulta
                                     </Text>
                                 </Pressable>
                             </View>
