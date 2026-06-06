@@ -2,6 +2,7 @@ import { HomeBottomNav } from "@/features/home/presentation/components/HomeBotto
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Dialog } from "@/shared/components/Dialog";
+import { TopBar } from "@/shared/components/TopBar";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
 import { Bell, CreditCard, HelpCircle, Lock, LogOut, Settings } from "lucide-react-native";
@@ -36,21 +37,7 @@ export const ProfilePatientScreen = () => {
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
-      <View
-        className="px-4 pb-4 pt-12"
-        style={{
-          backgroundColor: theme.surface,
-          borderBottomColor: theme.border,
-          borderBottomWidth: 1,
-        }}
-      >
-        <Text
-          className="text-2xl"
-          style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
-        >
-          {t("profile.title")}
-        </Text>
-      </View>
+      <TopBar title={t("profile.title")} />
 
       <ScrollView
         className="flex-1 px-4 pt-4"

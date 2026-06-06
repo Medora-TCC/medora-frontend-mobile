@@ -1,7 +1,7 @@
 import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
 import { useTheme } from "@/providers/ThemeProvider";
 import { PillTabs } from "@/shared/components/PillTabs";
-import { fonts } from "@/shared/theme/constants/fonts";
+import { TopBar } from "@/shared/components/TopBar";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -66,39 +66,25 @@ export const AppointmentListScreen = () => {
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
-      <View
-        className="px-4 pb-4 pt-12"
-        style={{
-          backgroundColor: theme.surface,
-          borderBottomColor: theme.border,
-          borderBottomWidth: 1,
-        }}
-      >
-        <Text
-          className="text-2xl"
-          style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
-        >
-          {t("myAppointments.list.title")}
-        </Text>
+      <TopBar title={t("myAppointments.list.title")} />
 
-        <View className="mt-3">
-          <PillTabs<TabKey>
-            value={activeTab}
-            onChange={setActiveTab}
-            tabs={[
-              {
-                key: "upcoming",
-                label: t("myAppointments.list.tabs.upcoming"),
-                count: upcoming.length,
-              },
-              {
-                key: "history",
-                label: t("myAppointments.list.tabs.history"),
-                count: history.length,
-              },
-            ]}
-          />
-        </View>
+      <View className="px-4 pb-4 pt-4" style={{ backgroundColor: theme.surface }}>
+        <PillTabs<TabKey>
+          value={activeTab}
+          onChange={setActiveTab}
+          tabs={[
+            {
+              key: "upcoming",
+              label: t("myAppointments.list.tabs.upcoming"),
+              count: upcoming.length,
+            },
+            {
+              key: "history",
+              label: t("myAppointments.list.tabs.history"),
+              count: history.length,
+            },
+          ]}
+        />
       </View>
 
       <ScrollView
