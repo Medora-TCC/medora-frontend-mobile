@@ -1,15 +1,15 @@
+import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Input } from "@/shared/components/Input";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
+import { DoctorListSection } from "../components/DoctorListSection";
+import { FilterModal } from "../components/FilterModal";
 import { FindDoctorHeader } from "../components/FindDoctorHeader";
 import { SpecialtyFilterSection } from "../components/SpecialtyFilterSection";
-import { FilterModal } from "../components/FilterModal";
-import { DoctorListSection } from "../components/DoctorListSection";
 import { DOCTORS_MOCK } from "../data/doctors.mock";
 import { Doctor } from "../types/doctor";
-import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
 import { calculateDistance } from "../utils/distance";
 
 export const FindDoctorScreen = () => {
@@ -37,10 +37,10 @@ export const FindDoctorScreen = () => {
     const [selectedSpecialty, setSelectedSpecialty] = useState<string>(params.specialty || "");
     const [filterPresential, setFilterPresential] = useState(false);
     const [filterTeleconsultation, setFilterTeleconsultation] = useState(false);
+    const [filterFavorites, setFilterFavorites] = useState(false);
     const [sortBy, setSortBy] = useState<"distance" | "name">("name");
     const [showFilterModal, setShowFilterModal] = useState(false);
 
-    // Filter and sort doctors
     const filteredDoctors = useMemo(() => {
         let result = doctors.filter((doctor) => {
             const matchesSearch =
@@ -49,7 +49,6 @@ export const FindDoctorScreen = () => {
 
             const matchesSpecialty = !selectedSpecialty || doctor.specialty === selectedSpecialty;
 
-            // Filter by consultation type
             let matchesConsultationType = true;
             if (filterPresential || filterTeleconsultation) {
                 matchesConsultationType =
@@ -57,7 +56,9 @@ export const FindDoctorScreen = () => {
                     (filterTeleconsultation && doctor.teleconsultation);
             }
 
-            return matchesSearch && matchesSpecialty && matchesConsultationType;
+            const matchesFavorites = !filterFavorites || doctor.isFavorite;
+
+            return matchesSearch && matchesSpecialty && matchesConsultationType && matchesFavorites;
         });
 
         // Sort
@@ -68,7 +69,7 @@ export const FindDoctorScreen = () => {
         }
 
         return result;
-    }, [doctors, searchText, selectedSpecialty, filterPresential, filterTeleconsultation, sortBy]);
+    }, [doctors, searchText, selectedSpecialty, filterPresential, filterTeleconsultation, filterFavorites, sortBy]);
 
     const handleToggleFavorite = (doctorId: string) => {
         setDoctors(
@@ -97,16 +98,17 @@ export const FindDoctorScreen = () => {
         setSelectedSpecialty("");
         setFilterPresential(false);
         setFilterTeleconsultation(false);
+        setFilterFavorites(false);
     };
 
-    // Count active filters
     const activeFiltersCount = useMemo(() => {
         let count = 0;
         if (filterPresential) count++;
         if (filterTeleconsultation) count++;
+        if (filterFavorites) count++;
         if (sortBy !== "name") count++;
         return count;
-    }, [filterPresential, filterTeleconsultation, sortBy]);
+    }, [filterPresential, filterTeleconsultation, filterFavorites, sortBy]);
 
     return (
         <KeyboardAvoidingView
@@ -141,7 +143,7 @@ export const FindDoctorScreen = () => {
                 <DoctorListSection
                     doctors={filteredDoctors}
                     sortBy={sortBy}
-                    showActiveFilters={!!(searchText || selectedSpecialty || filterPresential || filterTeleconsultation)}
+                    showActiveFilters={!!(searchText || selectedSpecialty || filterPresential || filterTeleconsultation || filterFavorites)}
                     onClearFilters={handleClearSearch}
                     onSelectDoctor={handleSelectDoctor}
                     onScheduleConsultation={handleScheduleConsultation}
@@ -162,11 +164,14 @@ export const FindDoctorScreen = () => {
                 onFilterPresentialChange={setFilterPresential}
                 filterTeleconsultation={filterTeleconsultation}
                 onFilterTeleconsultationChange={setFilterTeleconsultation}
+                filterFavorites={filterFavorites}
+                onFilterFavoritesChange={setFilterFavorites}
                 sortBy={sortBy}
                 onSortByChange={setSortBy}
                 onClearFilters={() => {
                     setFilterPresential(false);
                     setFilterTeleconsultation(false);
+                    setFilterFavorites(false);
                     setSortBy("name");
                 }}
             />

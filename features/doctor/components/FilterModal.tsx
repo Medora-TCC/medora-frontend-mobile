@@ -1,8 +1,8 @@
 import { useTheme } from "@/providers/ThemeProvider";
-import { fonts } from "@/shared/theme/constants/fonts";
 import { Button } from "@/shared/components/Button";
+import { fonts } from "@/shared/theme/constants/fonts";
+import { Check, X } from "lucide-react-native";
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
-import { X, Check } from "lucide-react-native";
 
 type FilterModalProps = {
     visible: boolean;
@@ -11,6 +11,8 @@ type FilterModalProps = {
     onFilterPresentialChange: (value: boolean) => void;
     filterTeleconsultation: boolean;
     onFilterTeleconsultationChange: (value: boolean) => void;
+    filterFavorites?: boolean;
+    onFilterFavoritesChange?: (value: boolean) => void;
     sortBy: "distance" | "name";
     onSortByChange: (value: "distance" | "name") => void;
     onClearFilters: () => void;
@@ -23,13 +25,13 @@ export const FilterModal = ({
     onFilterPresentialChange,
     filterTeleconsultation,
     onFilterTeleconsultationChange,
+    filterFavorites,
+    onFilterFavoritesChange,
     sortBy,
     onSortByChange,
     onClearFilters,
 }: FilterModalProps) => {
     const theme = useTheme();
-
-    const hasActiveFilters = filterPresential || filterTeleconsultation || sortBy !== "name";
 
     return (
         <Modal
@@ -132,6 +134,45 @@ export const FilterModal = ({
                             </View>
                         </View>
 
+                        {/* Favorites Filter */}
+                        <View className="mb-8">
+                            <Text
+                                className="text-sm mb-3"
+                                style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+                            >
+                                Mostrar
+                            </Text>
+                            <View>
+                                <Pressable
+                                    onPress={() => onFilterFavoritesChange && onFilterFavoritesChange(!filterFavorites)}
+                                    className="flex-row items-center gap-3 p-4 rounded-lg border"
+                                    style={{
+                                        backgroundColor: filterFavorites ? theme.primarySubtle : theme.surfaceRaised,
+                                        borderColor: filterFavorites ? theme.primary : theme.border,
+                                    }}
+                                >
+                                    <View
+                                        className="w-6 h-6 rounded border-2 items-center justify-center"
+                                        style={{
+                                            borderColor: filterFavorites ? theme.primary : theme.border,
+                                            backgroundColor: filterFavorites ? theme.primary : "transparent",
+                                        }}
+                                    >
+                                        {filterFavorites && <Check size={16} color={theme.textInverse} />}
+                                    </View>
+                                    <Text
+                                        style={{
+                                            color: theme.textPrimary,
+                                            fontFamily: fonts.body,
+                                            fontSize: 14,
+                                        }}
+                                    >
+                                        Apenas Favoritos
+                                    </Text>
+                                </Pressable>
+                            </View>
+                        </View>
+
                         {/* Sort Options */}
                         <View className="mb-8">
                             <Text
@@ -186,24 +227,22 @@ export const FilterModal = ({
                         {/* Action Buttons */}
                         <View className="gap-3 pb-6">
                             <Button title="Aplicar" onPress={onClose} />
-                            {hasActiveFilters && (
-                                <Pressable
-                                    onPress={onClearFilters}
-                                    className="py-3 rounded-lg border"
-                                    style={{ borderColor: theme.border }}
+                            <Pressable
+                                onPress={onClearFilters}
+                                className="py-3 rounded-lg border"
+                                style={{ borderColor: theme.border }}
+                            >
+                                <Text
+                                    className="text-center"
+                                    style={{
+                                        color: theme.primary,
+                                        fontFamily: fonts.body,
+                                        fontSize: 14,
+                                    }}
                                 >
-                                    <Text
-                                        className="text-center"
-                                        style={{
-                                            color: theme.primary,
-                                            fontFamily: fonts.body,
-                                            fontSize: 14,
-                                        }}
-                                    >
-                                        Limpar Filtros
-                                    </Text>
-                                </Pressable>
-                            )}
+                                    Limpar Filtros
+                                </Text>
+                            </Pressable>
                         </View>
                     </ScrollView>
                 </View>
