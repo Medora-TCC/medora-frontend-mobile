@@ -2,9 +2,10 @@ import { HomeBottomNav } from "@/features/home/presentation/components/HomeBotto
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Dialog } from "@/shared/components/Dialog";
+import { TopBar } from "@/shared/components/TopBar";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
-import { Bell, CreditCard, HelpCircle, Lock, LogOut, Settings } from "lucide-react-native";
+import { CreditCard, HelpCircle, Lock, LogOut, Settings } from "lucide-react-native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -15,7 +16,6 @@ import { ProfileField } from "../components/ProfileField";
 import { ProfileHeroCard } from "../components/ProfileHeroCard";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
 
-const noop = (label: string) => () => console.log(`AINDA NÃO FOI IMPLEMENTADO. LEMBRAR DE IMPLEMENTAR: ${label}`);
 
 export const ProfilePatientScreen = () => {
   const theme = useTheme();
@@ -36,21 +36,7 @@ export const ProfilePatientScreen = () => {
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
-      <View
-        className="px-4 pb-4 pt-12"
-        style={{
-          backgroundColor: theme.surface,
-          borderBottomColor: theme.border,
-          borderBottomWidth: 1,
-        }}
-      >
-        <Text
-          className="text-2xl"
-          style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
-        >
-          {t("profile.title")}
-        </Text>
-      </View>
+      <TopBar title={t("profile.title")} />
 
       <ScrollView
         className="flex-1 px-4 pt-4"
@@ -105,11 +91,6 @@ export const ProfilePatientScreen = () => {
         </ProfileSectionCard>
 
         <View className="gap-3 mt-2">
-          <MenuRow
-            icon={<Bell size={20} color={theme.textSecondary} />}
-            label={t("profile.menu.notifications")}
-            onPress={noop("notifications")}
-          />
           <MenuRow
             icon={<Lock size={20} color={theme.textSecondary} />}
             label={t("profile.menu.privacy")}

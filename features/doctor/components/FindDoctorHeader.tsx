@@ -1,4 +1,5 @@
 import { useTheme } from "@/providers/ThemeProvider";
+import { TopBar } from "@/shared/components/TopBar";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Sliders } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
@@ -12,39 +13,33 @@ export const FindDoctorHeader = ({ onFilterPress, activeFiltersCount }: FindDoct
     const theme = useTheme();
 
     return (
-        <View
-            className="px-4 pt-12 pb-4 border-b flex-row items-center justify-between"
-            style={{ backgroundColor: theme.surface, borderColor: theme.border }}
-        >
-            <Text
-                className="flex-1 text-left text-2xl"
-                style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
-            >
-                Encontre o Doutor
-            </Text>
-            <Pressable
-                onPress={onFilterPress}
-                className="relative h-11 w-11 items-center justify-center rounded-full"
-            >
-                <Sliders size={24} color={theme.primary} />
-                {activeFiltersCount > 0 && (
-                    <View
-                        className="absolute -top-2 -right-2 w-5 h-5 rounded-full items-center justify-center"
-                        style={{ backgroundColor: theme.primary }}
-                    >
-                        <Text
-                            style={{
-                                color: theme.textInverse,
-                                fontFamily: fonts.body,
-                                fontSize: 10,
-                                fontWeight: "bold",
-                            }}
+        <TopBar
+            title="Encontre o Doutor"
+            trailing={
+                <Pressable
+                    onPress={onFilterPress}
+                    className="relative h-11 w-11 items-center justify-center rounded-full"
+                >
+                    <Sliders size={24} color={theme.primary} />
+                    {activeFiltersCount > 0 && (
+                        <View
+                            className="absolute -right-2 -top-2 h-5 w-5 items-center justify-center rounded-full"
+                            style={{ backgroundColor: theme.primary }}
                         >
-                            {activeFiltersCount}
-                        </Text>
-                    </View>
-                )}
-            </Pressable>
-        </View>
+                            <Text
+                                style={{
+                                    color: theme.textInverse,
+                                    fontFamily: fonts.body,
+                                    fontSize: 10,
+                                    fontWeight: "bold",
+                                }}
+                            >
+                                {activeFiltersCount}
+                            </Text>
+                        </View>
+                    )}
+                </Pressable>
+            }
+        />
     );
 };
