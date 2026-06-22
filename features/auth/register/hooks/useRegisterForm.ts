@@ -1,32 +1,16 @@
 import { useState } from "react";
 import { validateStep1, validateStep3 } from "../../validation/register.validation";
+import { DEMO_REGISTER } from "@/shared/demo/seed"; // DEMO: pré-preenchido p/ vídeo — reverter/gate depois
 
 export const useRegisterForm = (t: (key: string) => string) => {
   const [currentStep, setCurrentStep] = useState(0);
 
-  const [personalData, setPersonalData] = useState({
-    fullName: "",
-    cpf: "",
-    birthDate: "",
-    telephone: "",
-  });
+  // DEMO: states iniciam com os dados-semente (reverter p/ "" depois do vídeo)
+  const [personalData, setPersonalData] = useState({ ...DEMO_REGISTER.personalData });
 
-  const [address, setAddress] = useState({
-    zipCode: "",
-    street: "",
-    number: "",
-    neighborhood: "",
-    city: "",
-    state: "",
-  });
+  const [address, setAddress] = useState({ ...DEMO_REGISTER.address });
 
-  const [access, setAccess] = useState({
-    email: "",
-    password: "",
-    confirmPassword: "",
-    healthInsurance: "",
-    acceptedTerms: false,
-  });
+  const [access, setAccess] = useState({ ...DEMO_REGISTER.access });
 
   const [errorsStep1, setErrorsStep1] = useState<Record<string, string>>({});
   const [errorsStep3, setErrorsStep3] = useState<Record<string, string>>({});

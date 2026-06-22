@@ -6,7 +6,7 @@ export const lightTheme = {
   overlayBackdrop: "#0F172A99",
   textPrimary: "#1E293B",
   textSecondary: "#475569",
-  textMuted: "#94A3B8",
+  textMuted: "#64748B",
   textInverse: "#FFFFFF",
   border: "#E2E8F0",
   borderHover: "#CBD5E1",

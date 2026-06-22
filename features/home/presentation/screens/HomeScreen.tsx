@@ -5,15 +5,18 @@ import { HomeUpcomingAppointmentCard } from "@/features/home/presentation/compon
 import { NotificationModal } from "@/features/home/presentation/components/NotificationModal";
 import { usePatient } from "@/features/profile/state/PatientProvider";
 import { useTheme } from "@/providers/ThemeProvider";
+import { ensureHitSlop } from "@/shared/a11y/touchTarget";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Bell } from "lucide-react-native";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { HomeBottomNav } from "../components/HomeBottomNav";
 import { HomeSpecialtiesSection } from "../components/HomeSpecialtiesSection";
 
 export default function HomeScreen() {
     const theme = useTheme();
+    const { t } = useTranslation("common");
     const [showNotifications, setShowNotifications] = useState(false);
     const { patient } = usePatient();
     const hasNewNotifications = notificationsMock.some((notification) => notification.unread);
@@ -51,9 +54,11 @@ export default function HomeScreen() {
                     </View>
 
                     <Pressable
-                        accessibilityLabel="Abrir notificacoes"
+                        accessibilityRole="button"
+                        accessibilityLabel={t("a11y.notifications")}
                         className="h-10 w-10 items-center justify-center rounded-full"
                         style={{ backgroundColor: theme.primarySubtle, borderColor: theme.border, borderWidth: 1 }}
+                        hitSlop={ensureHitSlop(40, 40)}
                         onPress={() => setShowNotifications(true)}
                     >
                         <Bell size={20} color={theme.primary} />

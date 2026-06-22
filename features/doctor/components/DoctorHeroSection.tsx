@@ -1,5 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
+import { ensureHitSlop } from "@/shared/a11y/touchTarget";
 import { Doctor } from "../types/doctor";
+import { useTranslation } from "react-i18next";
 import { Image, Pressable, View } from "react-native";
 import { ArrowLeft, Heart } from "lucide-react-native";
 
@@ -15,6 +17,7 @@ export const DoctorHeroSection = ({
     onToggleFavorite,
 }: DoctorHeroSectionProps) => {
     const theme = useTheme();
+    const { t } = useTranslation("common");
 
     return (
         <View className="relative">
@@ -28,8 +31,11 @@ export const DoctorHeroSection = ({
             {/* Back Button */}
             <Pressable
                 onPress={onBack}
+                accessibilityRole="button"
+                accessibilityLabel={t("a11y.back")}
                 className="absolute left-4 top-6 h-10 w-10 items-center justify-center rounded-full"
                 style={{ backgroundColor: theme.surface }}
+                hitSlop={ensureHitSlop(40, 40)}
             >
                 <ArrowLeft size={20} color={theme.textPrimary} />
             </Pressable>
@@ -37,8 +43,11 @@ export const DoctorHeroSection = ({
             {/* Favorite Button */}
             <Pressable
                 onPress={() => onToggleFavorite(doctor.id)}
+                accessibilityRole="button"
+                accessibilityLabel={t(doctor.isFavorite ? "a11y.unfavorite" : "a11y.favorite")}
                 className="absolute right-4 top-6 h-10 w-10 items-center justify-center rounded-full"
                 style={{ backgroundColor: theme.surface }}
+                hitSlop={ensureHitSlop(40, 40)}
             >
                 <Heart
                     size={20}

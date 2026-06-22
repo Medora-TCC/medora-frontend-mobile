@@ -2,6 +2,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Check, X } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
 
 type FilterModalProps = {
@@ -32,6 +33,7 @@ export const FilterModal = ({
     onClearFilters,
 }: FilterModalProps) => {
     const theme = useTheme();
+    const { t } = useTranslation("common");
 
     return (
         <Modal
@@ -62,7 +64,11 @@ export const FilterModal = ({
                             >
                                 Filtros
                             </Text>
-                            <Pressable onPress={onClose}>
+                            <Pressable
+                                onPress={onClose}
+                                accessibilityRole="button"
+                                accessibilityLabel={t("a11y.close")}
+                            >
                                 <X size={24} color={theme.textPrimary} />
                             </Pressable>
                         </View>

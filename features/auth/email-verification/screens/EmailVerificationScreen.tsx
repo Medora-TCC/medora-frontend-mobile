@@ -1,4 +1,5 @@
 import { useTheme } from "@/providers/ThemeProvider";
+import { ensureHitSlop } from "@/shared/a11y/touchTarget";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
 import { OtpInput } from "@/shared/components/OtpInput";
@@ -22,7 +23,7 @@ export const EmailVerificationScreen = () => {
   const { t } = useTranslation("auth");
   const { email, context = "register" } = useLocalSearchParams<Params>();
 
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState("123456"); // DEMO: código pré-preenchido p/ vídeo — reverter p/ "" depois
   const [error, setError] = useState<string | undefined>();
 
   const titleKey =
@@ -48,7 +49,8 @@ export const EmailVerificationScreen = () => {
       return;
     }
 
-    router.replace("/login");
+    // DEMO: registro cai logado na home (reverter p/ "/login" depois do vídeo)
+    router.replace("/(home)/home");
   };
 
   const handleResend = () => {
@@ -61,9 +63,11 @@ export const EmailVerificationScreen = () => {
       style={{ backgroundColor: theme.surfaceAlt }}
     >
       <Pressable
+        accessibilityRole="button"
         accessibilityLabel={t("emailVerification.backLabel")}
         className="absolute left-4 top-12 z-10 h-10 w-10 items-center justify-center rounded-full"
         style={{ backgroundColor: theme.surface, borderColor: theme.border, borderWidth: 1 }}
+        hitSlop={ensureHitSlop(40, 40)}
         onPress={() => router.back()}
       >
         <ArrowLeft size={20} color={theme.textPrimary} />

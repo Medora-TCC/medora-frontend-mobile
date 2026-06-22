@@ -1,6 +1,8 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { TopBar } from "@/shared/components/TopBar";
+import { ensureHitSlop } from "@/shared/a11y/touchTarget";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useTranslation } from "react-i18next";
 import { Sliders } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 
@@ -11,6 +13,7 @@ type FindDoctorHeaderProps = {
 
 export const FindDoctorHeader = ({ onFilterPress, activeFiltersCount }: FindDoctorHeaderProps) => {
     const theme = useTheme();
+    const { t } = useTranslation("common");
 
     return (
         <TopBar
@@ -18,7 +21,10 @@ export const FindDoctorHeader = ({ onFilterPress, activeFiltersCount }: FindDoct
             trailing={
                 <Pressable
                     onPress={onFilterPress}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("a11y.openFilters")}
                     className="relative h-11 w-11 items-center justify-center rounded-full"
+                    hitSlop={ensureHitSlop(24, 24)}
                 >
                     <Sliders size={24} color={theme.primary} />
                     {activeFiltersCount > 0 && (

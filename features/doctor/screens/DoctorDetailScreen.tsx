@@ -1,6 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { measure } from "@/shared/perf/measure";
 import { View, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
 import { DOCTORS_MOCK } from "../data/doctors.mock";
 import { Doctor } from "../types/doctor";
@@ -23,6 +24,14 @@ export const DoctorDetailScreen = () => {
     const doctor = useMemo(() => {
         return doctors.find((d) => d.id === params.id);
     }, [params.id, doctors]);
+
+    // RNF06: baseline measurement for doctor detail open. Wraps the (currently
+    // synchronous) mock lookup so it yields real numbers once a backend fetch
+    // replaces the mock.
+    useEffect(() => {
+        void measure("doctors.detail.open", async () => doctor);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [params.id]);
 
     const handleToggleFavorite = (doctorId: string) => {
         setDoctors(

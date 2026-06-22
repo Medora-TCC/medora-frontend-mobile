@@ -1,5 +1,7 @@
 import { PatientProvider } from "@/features/profile/state/PatientProvider";
 import { SplashScreen } from "@/features/splash/presentation/screens/SplashScreen";
+import { clearToken } from "@/shared/auth/secureTokenStorage";
+import { useSessionTimeout } from "@/shared/auth/useSessionTimeout";
 import {
   Inter_400Regular,
   Inter_600SemiBold,
@@ -9,12 +11,25 @@ import {
   PlusJakartaSans_700Bold,
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import { HeroUINativeProvider } from "heroui-native";
+import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
 import { I18nProvider } from "../providers/I18nProvider";
 import { ThemeProvider } from "../providers/ThemeProvider";
+
+function SessionTimeoutShell({ children }: { children: React.ReactNode }) {
+  const { touch } = useSessionTimeout(async () => {
+    await clearToken();
+    router.replace("/(auth)/login");
+  });
+  return (
+    <View style={{ flex: 1 }} onTouchStart={touch}>
+      {children}
+    </View>
+  );
+}
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -34,7 +49,9 @@ export default function RootLayout() {
         <I18nProvider>
           <ThemeProvider>
             <PatientProvider>
-              <Stack screenOptions={{ headerShown: false }} />
+              <SessionTimeoutShell>
+                <Stack screenOptions={{ headerShown: false }} />
+              </SessionTimeoutShell>
             </PatientProvider>
           </ThemeProvider>
         </I18nProvider>

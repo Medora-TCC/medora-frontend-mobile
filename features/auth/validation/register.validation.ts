@@ -1,3 +1,4 @@
+import { evaluatePassword } from "@/shared/auth/passwordPolicy";
 import { isValidCPF } from "@/shared/validators/isValidCPF";
 import { StepAccess } from "../presentation/components/steps/StepAccess";
 import { StepPersonalData } from "../presentation/components/steps/StepPersonalData";
@@ -13,8 +14,15 @@ export const validateStep3 = (data: StepAccess, t: (key: string) => string) => {
 
   if (!data.password) {
     errors.password = t("register.errors.required");
-  } else if (data.password.length < 8) {
-    errors.password = t("register.errors.passwordTooShort");
+  } else {
+    const result = evaluatePassword(data.password);
+    if (result.errors.includes("too_short")) {
+      errors.password = t("register.errors.passwordTooShort");
+    } else if (result.errors.includes("too_long")) {
+      errors.password = t("register.errors.passwordTooLong");
+    } else if (result.errors.includes("control_chars")) {
+      errors.password = t("register.errors.passwordInvalidChars");
+    }
   }
 
   if (!data.confirmPassword) {

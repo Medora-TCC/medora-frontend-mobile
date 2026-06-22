@@ -2,7 +2,8 @@ import { HomeBottomNav } from "@/features/home/presentation/components/HomeBotto
 import { useTheme } from "@/providers/ThemeProvider";
 import { Input } from "@/shared/components/Input";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useMemo, useState } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { measure } from "@/shared/perf/measure";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { DoctorListSection } from "../components/DoctorListSection";
 import { FilterModal } from "../components/FilterModal";
@@ -32,6 +33,14 @@ export const FindDoctorScreen = () => {
             ),
         }));
     });
+
+    // RNF06: baseline measurement for doctor list load. Wraps the (currently
+    // synchronous) mock load so it yields real numbers once a backend fetch
+    // replaces the mock.
+    useEffect(() => {
+        void measure("doctors.list.load", async () => doctors);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const [searchText, setSearchText] = useState("");
     const [selectedSpecialty, setSelectedSpecialty] = useState<string>(params.specialty || "");

@@ -14,24 +14,17 @@ import {
   ConsultationType,
 } from "../types/appointment";
 
+import { DEMO_SCHEDULE, DEMO_PAYMENT } from "@/shared/demo/seed"; // DEMO: pré-preenchido p/ vídeo — reverter/gate depois
+
 const AVAILABLE_TIME_SLOTS = ["08:00", "09:20", "10:40", "14:00"];
 
 export const useRegisterAppointmentForm = (t: (key: string) => string) => {
   const [currentStep, setCurrentStep] = useState(0);
 
-  const [schedule, setSchedule] = useState<AppointmentScheduleData>({
-    consultationType: ConsultationType.IN_PERSON,
-    selectedTime: undefined,
-  });
+  // DEMO: states iniciam com os dados-semente (reverter depois do vídeo)
+  const [schedule, setSchedule] = useState<AppointmentScheduleData>({ ...DEMO_SCHEDULE });
 
-  const [payment, setPayment] = useState<AppointmentPaymentData>({
-    paymentMethod: PaymentMethod.CARD,
-    cardNumber: "",
-    cardHolder: "",
-    expirationDate: "",
-    cvv: "",
-    installments: "1",
-  });
+  const [payment, setPayment] = useState<AppointmentPaymentData>({ ...DEMO_PAYMENT });
 
   const [confirmation, setConfirmation] = useState<AppointmentConfirmationData>({
     enableReminder: true,

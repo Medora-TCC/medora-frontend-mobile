@@ -1,12 +1,18 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Eye, EyeOff } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
 import { Pressable } from "react-native";
 
  export const PasswordToggle = ({ isVisible, onToggle }: { isVisible: boolean; onToggle: () => void; }) => {
     const theme = useTheme();
+    const { t } = useTranslation("common");
 
     return (
-        <Pressable onPress={onToggle}>
+        <Pressable
+            onPress={onToggle}
+            accessibilityRole="button"
+            accessibilityLabel={t("a11y.togglePasswordVisibility")}
+        >
             {isVisible ? (
                 <EyeOff size={20} color={theme.textMuted} />
             ) : (

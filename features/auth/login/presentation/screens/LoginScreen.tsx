@@ -1,8 +1,10 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, Text, View } from "react-native";
+import { Alert, Pressable, Text, View } from "react-native";
 
+import { ensureHitSlop } from "@/shared/a11y/touchTarget";
+import { useLoginAttempts } from "@/shared/auth/useLoginAttempts";
 import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
@@ -18,20 +20,41 @@ export const LoginScreen = () => {
 
   const theme = useTheme();
   const { t } = useTranslation("auth");
+  const { t: tCommon } = useTranslation("common");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
+  const { locked, registerFailure, registerSuccess } = useLoginAttempts();
+
+  const handleSubmit = async () => {
+    if (locked) {
+      Alert.alert(t("login.locked.title"), t("login.locked.message"));
+      return;
+    }
+
+    try {
+      // TODO: integrar com o serviço de login real
+      // const result = await loginService({ email, password });
+      // if (!result.ok) throw new Error("invalid credentials");
+      registerSuccess();
+      // router.replace("/home");
+    } catch {
+      registerFailure();
+    }
+  };
 
   return (
     <View
       className="flex-1 px-4 justify-center"
       style={{ backgroundColor: theme.surfaceAlt }}>
       <Pressable
-        accessibilityLabel="Voltar para a home"
+        accessibilityRole="button"
+        accessibilityLabel={tCommon("a11y.back")}
         className="absolute left-4 top-12 z-10 h-10 w-10 items-center justify-center rounded-full"
         style={{ backgroundColor: theme.surface, borderColor: theme.border, borderWidth: 1 }}
+        hitSlop={ensureHitSlop(40, 40)}
         onPress={() => { router.replace("/home"); }}
       >
         <ArrowLeft size={20} color={theme.textPrimary} />
@@ -95,7 +118,7 @@ export const LoginScreen = () => {
       {
         // TODO: Depois de adicionar a home, descomentar
       }
-      <Button title={t("login.submit")} onPress={() => { /*router.replace("/home");*/ }} />
+      <Button title={t("login.submit")} onPress={handleSubmit} />
 
       <Text
         className="text-center my-4 text-sm"
