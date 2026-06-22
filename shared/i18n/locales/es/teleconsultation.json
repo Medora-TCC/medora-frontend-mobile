@@ -15,5 +15,33 @@
     "stopCamera": "Apagar cámara",
     "startCamera": "Encender cámara",
     "endCall": "Finalizar llamada"
+  },
+  "consent": {
+    "title": "Antes de entrar a la consulta",
+    "intro": "Para tu seguridad, lee y acepta los términos a continuación antes de iniciar la teleconsulta:",
+    "points": {
+      "telemedicine": "Esta es una consulta médica a distancia, por video. No sustituye la atención presencial y no debe usarse en emergencias — en ese caso, acude al servicio de urgencias más cercano.",
+      "privacy": "Tus datos de salud se tratarán de forma confidencial, conforme a la Política de Privacidad de Medora.",
+      "confidentiality": "La sesión no será grabada y tanto tú como el profesional deben mantener la confidencialidad del contenido de la consulta.",
+      "noPrescription": "Las recetas no se emiten por el chat. El profesional utilizará el módulo adecuado para ello."
+    },
+    "accept": "Aceptar y entrar",
+    "decline": "Rechazar"
+  },
+  "chat": {
+    "title": "Chat",
+    "placeholder": "Enviar mensaje…",
+    "send": "Enviar",
+    "empty": "Aún no hay mensajes",
+    "you": "Tú",
+    "systemAuthor": "Sistema",
+    "system": {
+      "welcome": "Consulta iniciada. Bienvenido(a) a la teleconsulta.",
+      "noPrescription": "Está prohibido enviar recetas por este chat. Si tienes dudas, habla con el profesional durante la consulta."
+    },
+    "a11y": {
+      "open": "Abrir chat",
+      "close": "Cerrar chat"
+    }
   }
 }
