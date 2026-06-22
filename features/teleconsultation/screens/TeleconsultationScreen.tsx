@@ -1,13 +1,17 @@
 import { darkTheme } from "@/shared/theme/constants/dark";
 import { useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useState } from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { CallControls } from "../components/CallControls";
+import { ChatPanel } from "../components/ChatPanel";
+import { ConsentDialog } from "../components/ConsentDialog";
 import { LocalVideoPiP } from "../components/LocalVideoPiP";
 import { RemoteVideoView } from "../components/RemoteVideoView";
 import { TeleconsultationHeader } from "../components/TeleconsultationHeader";
+import { useChat } from "../hooks/useChat";
 import { useTeleconsultation } from "../hooks/useTeleconsultation";
 import type { Doctor } from "../types";
 
@@ -29,6 +33,10 @@ export const TeleconsultationScreen = () => {
     toggleCamera,
     endCall,
   } = useTeleconsultation();
+
+  const [consented, setConsented] = useState(false);
+  const [showChat, setShowChat] = useState(false);
+  const { messages, sendMessage } = useChat();
 
   const handleEndCall = () => {
     endCall();
@@ -64,8 +72,22 @@ export const TeleconsultationScreen = () => {
           onToggleMic={toggleMic}
           onToggleCamera={toggleCamera}
           onEndCall={handleEndCall}
+          onToggleChat={() => setShowChat(true)}
         />
       </SafeAreaView>
+
+      <ChatPanel
+        visible={showChat}
+        onClose={() => setShowChat(false)}
+        messages={messages}
+        onSend={sendMessage}
+      />
+
+      <ConsentDialog
+        visible={!consented}
+        onAccept={() => setConsented(true)}
+        onDecline={() => router.back()}
+      />
     </View>
   );
 };
