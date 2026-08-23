@@ -6,9 +6,10 @@ type ButtonProps = {
   title: string;
   onPress: () => void;
   variant?: "primary" | "secondary" | "outline";
+  disabled?: boolean;
 };
 
-export const Button = ({ title, onPress, variant = "primary" }: ButtonProps) => {
+export const Button = ({ title, onPress, variant = "primary", disabled = false }: ButtonProps) => {
   const theme = useTheme();
 
   const getStyles = () => {
@@ -39,8 +40,15 @@ export const Button = ({ title, onPress, variant = "primary" }: ButtonProps) => 
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
       className="h-12 items-center justify-center rounded-lg border px-6"
-      style={{ backgroundColor: styles.backgroundColor, borderColor: styles.borderColor }}
+      style={{
+        backgroundColor: styles.backgroundColor,
+        borderColor: styles.borderColor,
+        opacity: disabled ? 0.5 : 1,
+      }}
     >
       <Text
         className="text-base"
