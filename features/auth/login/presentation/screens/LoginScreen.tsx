@@ -1,19 +1,21 @@
 import { useTheme } from "@/providers/ThemeProvider";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, Text, View } from "react-native";
 
+import { login } from "@/features/auth/api/auth";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { ensureHitSlop } from "@/shared/a11y/touchTarget";
+import { ApiError } from "@/shared/api/http";
 import { useLoginAttempts } from "@/shared/auth/useLoginAttempts";
-import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
 import { Input } from "@/shared/components/Input";
 import { Logo } from "@/shared/components/Logo";
+import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { ArrowLeft, KeyRound, Mail } from "lucide-react-native";
-import { SocialButton } from "../components/SocialButton";
 
 export const LoginScreen = () => {
   const router = useRouter();
@@ -22,11 +24,31 @@ export const LoginScreen = () => {
   const { t } = useTranslation("auth");
   const { t: tCommon } = useTranslation("common");
 
+  const { signIn } = useAuth();
+
+  const { authError } = useLocalSearchParams<{ authError?: string }>();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const { locked, registerFailure, registerSuccess } = useLoginAttempts();
+
+  useEffect(() => {
+    if (authError === "mfaExpired") setErrorMessage(t("mfa.errors.expired"));
+  }, [authError, t]);
+
+  const messageForError = (error: unknown) => {
+    if (error instanceof ApiError) {
+      if (error.status === 401) return t("login.errors.invalidCredentials");
+      if (error.status === 429) return t("login.errors.rateLimited");
+      return t("login.errors.generic");
+    }
+
+    return t("login.errors.network");
+  };
 
   const handleSubmit = async () => {
     if (locked) {
@@ -34,14 +56,28 @@ export const LoginScreen = () => {
       return;
     }
 
+    if (isSubmitting) return;
+
+    setErrorMessage("");
+    setIsSubmitting(true);
+
     try {
-      // TODO: integrar com o serviço de login real
-      // const result = await loginService({ email, password });
-      // if (!result.ok) throw new Error("invalid credentials");
+      const result = await login({ email: email.trim(), password });
+
+      if (result.kind === "mfaRequired") {
+        registerSuccess();
+        router.push("/(auth)/mfa");
+        return;
+      }
+
       registerSuccess();
-      // router.replace("/home");
-    } catch {
+      signIn();
+      router.replace("/home");
+    } catch (error) {
       registerFailure();
+      setErrorMessage(messageForError(error));
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -76,11 +112,28 @@ export const LoginScreen = () => {
         </Text>
       </View>
 
+      {errorMessage !== "" && (
+        <View
+          accessibilityRole="alert"
+          className="mb-4 rounded-lg border p-3"
+          style={{ backgroundColor: theme.dangerSubtle, borderColor: theme.danger }}
+        >
+          <Text
+            className="text-sm text-center"
+            style={{ color: theme.dangerText, fontFamily: fonts.body }}
+          >
+            {errorMessage}
+          </Text>
+        </View>
+      )}
+
       <FormField label={t("login.email")}>
         <Input
           value={email}
           onChangeText={setEmail}
           placeholder={t("login.emailPlaceholder")}
+          autoCapitalize="none"
+          keyboardType="email-address"
           leftElement={<Mail size={20} color={theme.textMuted} />}
         />
       </FormField>
@@ -91,6 +144,7 @@ export const LoginScreen = () => {
           onChangeText={setPassword}
           placeholder={t("login.passwordPlaceholder")}
           secureTextEntry={!showPassword}
+          autoCapitalize="none"
           leftElement={
             <KeyRound size={20} color={theme.textMuted} />
           }
@@ -115,26 +169,11 @@ export const LoginScreen = () => {
         </Text>
       </Pressable>
 
-      {
-        // TODO: Depois de adicionar a home, descomentar
-      }
-      <Button title={t("login.submit")} onPress={handleSubmit} />
-
-      <Text
-        className="text-center my-4 text-sm"
-        style={{ color: theme.textMuted }}
-      >
-        {t("login.or")}
-      </Text>
-
-      {
-        // TODO: Implementar lógica de Login com redes sociais?
-        // TODO 2: E vai ter login com redes sociais? 
-      }
-      <View className="flex-row gap-3">
-        <SocialButton title="Google" icon={<View />} onPress={() => { }} />
-        <SocialButton title="Apple" icon={<View />} onPress={() => { }} />
-      </View>
+      <Button
+        title={t("login.submit")}
+        onPress={handleSubmit}
+        disabled={isSubmitting || locked}
+      />
 
       <View className="flex-row justify-center mt-6">
         <Text style={{ color: theme.textSecondary }}>

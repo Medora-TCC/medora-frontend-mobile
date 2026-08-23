@@ -1,6 +1,7 @@
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import { AuthProvider } from "@/features/auth/state/AuthProvider";
 import { PatientProvider } from "@/features/profile/state/PatientProvider";
 import { SplashScreen } from "@/features/splash/presentation/screens/SplashScreen";
-import { clearToken } from "@/shared/auth/secureTokenStorage";
 import { useSessionTimeout } from "@/shared/auth/useSessionTimeout";
 import {
   Inter_400Regular,
@@ -19,11 +20,16 @@ import "../global.css";
 import { I18nProvider } from "../providers/I18nProvider";
 import { ThemeProvider } from "../providers/ThemeProvider";
 
-function SessionTimeoutShell({ children }: { children: React.ReactNode }) {
+function SessionTimeoutShell({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { isAuthenticated, signOut } = useAuth();
+
   const { touch } = useSessionTimeout(async () => {
-    await clearToken();
+    if (!isAuthenticated) return;
+
+    await signOut();
     router.replace("/(auth)/login");
   });
+
   return (
     <View style={{ flex: 1 }} onTouchStart={touch}>
       {children}
@@ -48,11 +54,13 @@ export default function RootLayout() {
       <HeroUINativeProvider>
         <I18nProvider>
           <ThemeProvider>
-            <PatientProvider>
-              <SessionTimeoutShell>
-                <Stack screenOptions={{ headerShown: false }} />
-              </SessionTimeoutShell>
-            </PatientProvider>
+            <AuthProvider>
+              <PatientProvider>
+                <SessionTimeoutShell>
+                  <Stack screenOptions={{ headerShown: false }} />
+                </SessionTimeoutShell>
+              </PatientProvider>
+            </AuthProvider>
           </ThemeProvider>
         </I18nProvider>
       </HeroUINativeProvider>

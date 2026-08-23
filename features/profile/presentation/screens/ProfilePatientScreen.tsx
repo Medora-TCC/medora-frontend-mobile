@@ -1,3 +1,4 @@
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
@@ -22,16 +23,27 @@ export const ProfilePatientScreen = () => {
   const router = useRouter();
   const { t } = useTranslation("profile");
   const { patient, setPhoto, resetPatient } = usePatient();
+  const { signOut } = useAuth();
 
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [photoOpen, setPhotoOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleEdit = () => router.push("/(profile)/edit");
 
-  const handleLogoutConfirm = () => {
-    setLogoutOpen(false);
-    resetPatient();
-    router.replace("/(auth)/register");
+  const handleLogoutConfirm = async () => {
+    if (isLoggingOut) return;
+
+    setIsLoggingOut(true);
+
+    try {
+      await signOut();
+    } finally {
+      setIsLoggingOut(false);
+      setLogoutOpen(false);
+      resetPatient();
+      router.replace("/(auth)/login");
+    }
   };
 
   return (
@@ -151,7 +163,11 @@ export const ProfilePatientScreen = () => {
               variant="secondary"
               onPress={() => setLogoutOpen(false)}
             />
-            <Button title={t("logoutDialog.confirm")} onPress={handleLogoutConfirm} />
+            <Button
+              title={t("logoutDialog.confirm")}
+              onPress={handleLogoutConfirm}
+              disabled={isLoggingOut}
+            />
           </>
         }
       >

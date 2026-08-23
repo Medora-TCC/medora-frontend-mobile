@@ -1,0 +1,60 @@
+import { refreshSession, setSessionExpiredHandler } from "@/shared/api/http";
+import { readRefreshToken } from "@/shared/auth/secureTokenStorage";
+import { createContext, PropsWithChildren, useCallback, useEffect, useState } from "react";
+import { logout as logoutRequest } from "../api/auth";
+
+export type AuthStatus = "loading" | "authenticated" | "unauthenticated";
+
+export type AuthContextValue = {
+  status: AuthStatus;
+  isAuthenticated: boolean;
+  signIn: () => void;
+  signOut: () => Promise<void>;
+};
+
+export const AuthContext = createContext<AuthContextValue | null>(null);
+
+export const AuthProvider = ({ children }: PropsWithChildren) => {
+  const [status, setStatus] = useState<AuthStatus>("loading");
+
+  useEffect(() => {
+    let active = true;
+
+    (async () => {
+      try {
+        if (!(await readRefreshToken())) throw new Error("no session");
+        await refreshSession();
+        if (active) setStatus("authenticated");
+      } catch {
+        if (active) setStatus("unauthenticated");
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    setSessionExpiredHandler(() => setStatus("unauthenticated"));
+    return () => setSessionExpiredHandler(null);
+  }, []);
+
+  const signIn = useCallback(() => setStatus("authenticated"), []);
+
+  const signOut = useCallback(async () => {
+    try {
+      await logoutRequest();
+    } finally {
+      setStatus("unauthenticated");
+    }
+  }, []);
+
+  return (
+    <AuthContext.Provider
+      value={{ status, isAuthenticated: status === "authenticated", signIn, signOut }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+};
