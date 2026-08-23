@@ -1,0 +1,121 @@
+import { clearRefreshToken, readRefreshToken, saveRefreshToken, } from "@/shared/auth/secureTokenStorage";
+import { getAccessToken, setAccessToken } from "@/shared/auth/tokenStore";
+
+const BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL ?? "https://localhost:7069";
+
+export const REFRESH_PATH = "/api/auth/refresh";
+
+const OMIT_COOKIES = "omit" as const;
+
+export class ApiError extends Error {
+  readonly status: number;
+  readonly body: unknown;
+
+  constructor(status: number, body: unknown) {
+    super(`HTTP ${status}`);
+    this.name = "ApiError";
+    this.status = status;
+    this.body = body;
+  }
+}
+
+type RequestOptions = {
+  method?: "GET" | "POST" | "PUT" | "DELETE";
+  body?: unknown;
+  query?: Record<string, string | number | undefined>;
+  auth?: boolean;
+  token?: string;
+};
+
+type SessionTokens = { accessToken: string; refreshToken: string };
+
+let onSessionExpired: (() => void) | null = null;
+
+export function setSessionExpiredHandler(handler: (() => void) | null): void {
+  onSessionExpired = handler;
+}
+
+export async function persistSession(tokens: SessionTokens): Promise<void> {
+  setAccessToken(tokens.accessToken);
+  await saveRefreshToken(tokens.refreshToken);
+}
+
+export async function clearSession(): Promise<void> {
+  setAccessToken(null);
+  await clearRefreshToken();
+}
+
+let refreshInFlight: Promise<string> | null = null;
+
+export function refreshSession(): Promise<string> {
+  if (refreshInFlight) return refreshInFlight;
+
+  refreshInFlight = (async () => {
+    const refreshToken = await readRefreshToken();
+
+    if (!refreshToken) throw new ApiError(401, null);
+
+    const response = await fetch(`${BASE_URL}${REFRESH_PATH}`, {
+      method: "POST",
+      credentials: OMIT_COOKIES,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refreshToken }),
+    });
+
+    if (!response.ok) {
+      throw new ApiError(response.status, await response.json().catch(() => null));
+    }
+
+    const tokens = (await response.json()) as SessionTokens;
+
+    await persistSession(tokens);
+
+    return tokens.accessToken;
+  })();
+
+  return refreshInFlight.finally(() => {
+    refreshInFlight = null;
+  });
+}
+
+export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const { method = "GET", body, query, auth = true, token } = options;
+
+  const params = Object.entries(query ?? {})
+    .filter(([, value]) => value !== undefined)
+    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`)
+    .join("&");
+
+  const url = `${BASE_URL}${path}${params ? `?${params}` : ""}`;
+
+  const send = (bearer: string | null) =>
+    fetch(url, {
+      method,
+      credentials: OMIT_COOKIES,
+      headers: {
+        "Content-Type": "application/json",
+        ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}),
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+
+  let response = await send(token ?? (auth ? getAccessToken() : null));
+
+  if (response.status === 401 && auth && !token && path !== REFRESH_PATH) {
+    try {
+      response = await send(await refreshSession());
+    } catch {
+      await clearSession();
+      onSessionExpired?.();
+      throw new ApiError(401, null);
+    }
+  }
+
+  if (!response.ok) {
+    throw new ApiError(response.status, await response.json().catch(() => null));
+  }
+
+  if (response.status === 204) return undefined as T;
+
+  return (await response.json()) as T;
+}

@@ -30,6 +30,7 @@ export const AppointmentDetailScreen = () => {
   const theme = useTheme();
   const router = useRouter();
   const { t } = useTranslation("appointments");
+  const { t: tCommon } = useTranslation("common");
   const params = useLocalSearchParams<{ id?: string }>();
 
   const [appointments, setAppointments] = useState<MyAppointment[]>(APPOINTMENTS_MOCK);
@@ -94,7 +95,8 @@ export const AppointmentDetailScreen = () => {
       >
         <Pressable
           onPress={() => router.back()}
-          accessibilityLabel="Voltar"
+          accessibilityRole="button"
+          accessibilityLabel={tCommon("a11y.back")}
           className="h-11 w-11 items-center justify-center rounded-full -ml-2"
         >
           <ChevronLeft size={24} color={theme.textPrimary} />

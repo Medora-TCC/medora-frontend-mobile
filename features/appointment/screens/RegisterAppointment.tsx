@@ -12,6 +12,7 @@ import {
   View,
 } from "react-native";
 
+import { measure } from "@/shared/perf/measure";
 import { fonts } from "@/shared/theme/constants/fonts";
 
 import { StepConfirmation } from "../components/steps/StepConfirmation";
@@ -77,8 +78,12 @@ export const RegisterAppointmentScreen = () => {
   };
 
   // TODO: API BACKEND
-  const handleSubmit = () => {
-    console.log({ schedule, payment, confirmation });
+  const handleSubmit = async () => {
+    await measure("appointments.confirm", async () => {
+      console.log({ schedule, payment, confirmation });
+    });
+    // DEMO: segue p/ a lista de consultas (reverter/gate depois do vídeo)
+    router.replace("/(appointment)/list");
   };
 
   return (

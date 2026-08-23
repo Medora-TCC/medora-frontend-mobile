@@ -63,6 +63,11 @@ export const RegisterScreen = () => {
   // TODO: API BACKEND
   const handleSubmit = () => {
     console.log({ personalData, address, access });
+    // DEMO: segue p/ verificação de email (reverter/gate depois do vídeo)
+    router.push({
+      pathname: "/(auth)/email-verification",
+      params: { email: access.email, context: "register" },
+    });
   };
 
   return (

@@ -2,6 +2,7 @@ import { Doctor } from "../types/doctor";
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Button } from "@/shared/components/Button";
+import { useTranslation } from "react-i18next";
 import { Image, Pressable, Text, View } from "react-native";
 import { Heart, MapPin, Video } from "lucide-react-native";
 
@@ -21,6 +22,7 @@ export const DoctorCard = ({
     showDistance = false,
 }: DoctorCardProps) => {
     const theme = useTheme();
+    const { t } = useTranslation("common");
 
     return (
         <Pressable
@@ -51,6 +53,8 @@ export const DoctorCard = ({
                         </Text>
                         <Pressable
                             onPress={() => onToggleFavorite(doctor.id)}
+                            accessibilityRole="button"
+                            accessibilityLabel={t(doctor.isFavorite ? "a11y.unfavorite" : "a11y.favorite")}
                             className="ml-2"
                         >
                             <Heart

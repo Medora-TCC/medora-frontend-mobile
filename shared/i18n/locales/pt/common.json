@@ -13,5 +13,14 @@
   "offlineErrorTitle": "Sem conexão",
   "offlineErrorDescription": "Você está sem internet no momento. Verifique sua conexão e tente novamente.",
   "notFoundTitle": "Página não encontrada",
-  "notFoundDescription": "A página que você tentou acessar não existe ou foi movida."
+  "notFoundDescription": "A página que você tentou acessar não existe ou foi movida.",
+  "a11y": {
+    "back": "Voltar",
+    "close": "Fechar",
+    "favorite": "Favoritar",
+    "unfavorite": "Desfavoritar",
+    "notifications": "Notificações",
+    "togglePasswordVisibility": "Mostrar ou ocultar senha",
+    "openFilters": "Abrir filtros"
+  }
 }
