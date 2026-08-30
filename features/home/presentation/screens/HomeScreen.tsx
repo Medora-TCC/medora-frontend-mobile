@@ -5,7 +5,6 @@ import { HomeUpcomingAppointmentCard } from "@/features/home/presentation/compon
 import { NotificationModal } from "@/features/home/presentation/components/NotificationModal";
 import { usePatient } from "@/features/profile/state/PatientProvider";
 import { useTheme } from "@/providers/ThemeProvider";
-import { ensureHitSlop } from "@/shared/a11y/touchTarget";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Bell } from "lucide-react-native";
 import { useMemo, useState } from "react";
@@ -58,7 +57,6 @@ export default function HomeScreen() {
                         accessibilityLabel={t("a11y.notifications")}
                         className="h-10 w-10 items-center justify-center rounded-full"
                         style={{ backgroundColor: theme.primarySubtle, borderColor: theme.border, borderWidth: 1 }}
-                        hitSlop={ensureHitSlop(40, 40)}
                         onPress={() => setShowNotifications(true)}
                     >
                         <Bell size={20} color={theme.primary} />

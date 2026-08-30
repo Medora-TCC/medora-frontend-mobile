@@ -1,5 +1,4 @@
 import { useTheme } from "@/providers/ThemeProvider";
-import { ensureHitSlop } from "@/shared/a11y/touchTarget";
 import { Input } from "@/shared/components/Input";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Send, X } from "lucide-react-native";
@@ -60,7 +59,6 @@ export const ChatPanel = ({ visible, onClose, messages, onSend }: Props) => {
               onPress={onClose}
               accessibilityRole="button"
               accessibilityLabel={t("chat.a11y.close")}
-              hitSlop={ensureHitSlop(22, 22)}
             >
               <X size={22} color={theme.textSecondary} />
             </Pressable>
@@ -94,7 +92,6 @@ export const ChatPanel = ({ visible, onClose, messages, onSend }: Props) => {
               onPress={handleSend}
               accessibilityRole="button"
               accessibilityLabel={t("chat.send")}
-              hitSlop={ensureHitSlop(48, 48)}
               className="h-12 w-12 items-center justify-center rounded-full"
               style={{ backgroundColor: theme.primary }}
             >

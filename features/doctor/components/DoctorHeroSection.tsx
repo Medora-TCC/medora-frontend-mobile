@@ -1,5 +1,4 @@
 import { useTheme } from "@/providers/ThemeProvider";
-import { ensureHitSlop } from "@/shared/a11y/touchTarget";
 import { Doctor } from "../types/doctor";
 import { useTranslation } from "react-i18next";
 import { Image, Pressable, View } from "react-native";
@@ -35,7 +34,6 @@ export const DoctorHeroSection = ({
                 accessibilityLabel={t("a11y.back")}
                 className="absolute left-4 top-6 h-10 w-10 items-center justify-center rounded-full"
                 style={{ backgroundColor: theme.surface }}
-                hitSlop={ensureHitSlop(40, 40)}
             >
                 <ArrowLeft size={20} color={theme.textPrimary} />
             </Pressable>
@@ -47,7 +45,6 @@ export const DoctorHeroSection = ({
                 accessibilityLabel={t(doctor.isFavorite ? "a11y.unfavorite" : "a11y.favorite")}
                 className="absolute right-4 top-6 h-10 w-10 items-center justify-center rounded-full"
                 style={{ backgroundColor: theme.surface }}
-                hitSlop={ensureHitSlop(40, 40)}
             >
                 <Heart
                     size={20}
