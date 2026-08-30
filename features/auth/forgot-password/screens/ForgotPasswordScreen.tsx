@@ -1,5 +1,4 @@
 import { useTheme } from "@/providers/ThemeProvider";
-import { ensureHitSlop } from "@/shared/a11y/touchTarget";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
 import { Input } from "@/shared/components/Input";
@@ -35,7 +34,6 @@ export const ForgotPasswordScreen = () => {
         accessibilityLabel={t("forgotPassword.backLabel")}
         className="absolute left-4 top-12 z-10 h-10 w-10 items-center justify-center rounded-full"
         style={{ backgroundColor: theme.surface, borderColor: theme.border, borderWidth: 1 }}
-        hitSlop={ensureHitSlop(40, 40)}
         onPress={() => router.back()}
       >
         <ArrowLeft size={20} color={theme.textPrimary} />

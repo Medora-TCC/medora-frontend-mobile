@@ -5,7 +5,6 @@ import { Alert, Pressable, Text, View } from "react-native";
 
 import { login } from "@/features/auth/api/auth";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { ensureHitSlop } from "@/shared/a11y/touchTarget";
 import { ApiError } from "@/shared/api/http";
 import { useLoginAttempts } from "@/shared/auth/useLoginAttempts";
 import { Button } from "@/shared/components/Button";
@@ -90,7 +89,6 @@ export const LoginScreen = () => {
         accessibilityLabel={tCommon("a11y.back")}
         className="absolute left-4 top-12 z-10 h-10 w-10 items-center justify-center rounded-full"
         style={{ backgroundColor: theme.surface, borderColor: theme.border, borderWidth: 1 }}
-        hitSlop={ensureHitSlop(40, 40)}
         onPress={() => { router.replace("/home"); }}
       >
         <ArrowLeft size={20} color={theme.textPrimary} />
