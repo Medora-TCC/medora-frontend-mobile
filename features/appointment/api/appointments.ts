@@ -1,6 +1,7 @@
-import { toAvailabilityType } from "@/features/doctor/api/availability";
+import { AvailabilityType, toAvailabilityType } from "@/features/doctor/api/availability";
 import { ApiError, request } from "@/shared/api/http";
 import { ConsultationType } from "../types/appointment";
+import { AppointmentStatus, CANCELLABLE_STATUSES, MyAppointment } from "../types/myAppointment";
 
 export interface ScheduleAppointmentInput {
   doctorId: string;
@@ -13,8 +14,8 @@ export interface ScheduleAppointmentOutput {
   appointmentId: number;
   startDateTime: string;
   endDateTime: string;
-  status: string;
-  type: string;
+  status: AppointmentStatus;
+  type: AvailabilityType;
 }
 
 export async function scheduleAppointment(input: ScheduleAppointmentInput): Promise<ScheduleAppointmentOutput> {
@@ -30,3 +31,64 @@ export async function scheduleAppointment(input: ScheduleAppointmentInput): Prom
 }
 
 export const isSlotTaken = (error: unknown): boolean => error instanceof ApiError && error.status === 409;
+
+interface PatientAppointmentOutput {
+  appointmentId: number;
+  startDateTime: string;
+  endDateTime: string;
+  // "dd/MM/yyyy HH:mm" no fuso do médico
+  localStartDateTime: string;
+  status: AppointmentStatus;
+  type: AvailabilityType;
+  doctorId: string;
+  doctorName: string;
+}
+
+interface GetPatientAppointmentsOutput {
+  items: PatientAppointmentOutput[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+}
+
+// o backend recusa cancelamento do paciente com menos de 24h de antecedência
+export const PATIENT_CANCEL_NOTICE_MS = 24 * 60 * 60 * 1000;
+
+const PAGE_SIZE = 100;
+
+const toMyAppointment = (item: PatientAppointmentOutput, now: number): MyAppointment => {
+  const [date, time] = item.localStartDateTime.split(" ");
+
+  return {
+    id: String(item.appointmentId),
+    doctorId: item.doctorId,
+    doctorName: item.doctorName,
+    date,
+    time,
+    startDateTime: item.startDateTime,
+    consultationType: item.type === "Online" ? ConsultationType.TELEMEDICINE : ConsultationType.IN_PERSON,
+    status: item.status,
+    cancellable:
+      CANCELLABLE_STATUSES.includes(item.status) &&
+      Date.parse(item.startDateTime) - now >= PATIENT_CANCEL_NOTICE_MS,
+  };
+};
+
+export async function getMyAppointments(): Promise<MyAppointment[]> {
+  const output = await request<GetPatientAppointmentsOutput>("/api/appointments/me", {
+    query: { filter: "All", pageSize: PAGE_SIZE },
+  });
+
+  const now = Date.now();
+
+  return output.items.map((item) => toMyAppointment(item, now));
+}
+
+export async function cancelAppointment(appointmentId: string): Promise<void> {
+  await request<void>(`/api/appointments/${appointmentId}/status`, {
+    method: "PATCH",
+    body: { status: "Canceled" },
+  });
+}
+
+export const isCancelTooLate = (error: unknown): boolean => error instanceof ApiError && error.status === 409;

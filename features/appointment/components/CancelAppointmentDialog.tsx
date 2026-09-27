@@ -12,9 +12,18 @@ type Props = {
   appointment: MyAppointment | null;
   onClose: () => void;
   onConfirm: (appointmentId: string) => void;
+  submitting?: boolean;
+  error?: string;
 };
 
-export const CancelAppointmentDialog = ({ visible, appointment, onClose, onConfirm }: Props) => {
+export const CancelAppointmentDialog = ({
+  visible,
+  appointment,
+  onClose,
+  onConfirm,
+  submitting = false,
+  error,
+}: Props) => {
   const theme = useTheme();
   const { t } = useTranslation("appointments");
 
@@ -31,11 +40,13 @@ export const CancelAppointmentDialog = ({ visible, appointment, onClose, onConfi
             title={t("myAppointments.cancelDialog.keep")}
             onPress={onClose}
             variant="secondary"
+            disabled={submitting}
           />
           <Button
             title={t("myAppointments.cancelDialog.confirm")}
             onPress={() => onConfirm(appointment.id)}
             variant="primary"
+            disabled={submitting}
           />
         </>
       }
@@ -66,6 +77,16 @@ export const CancelAppointmentDialog = ({ visible, appointment, onClose, onConfi
           time: appointment.time,
         })}
       </Text>
+
+      {!!error && (
+        <Text
+          accessibilityRole="alert"
+          className="text-sm mt-3"
+          style={{ color: theme.danger, fontFamily: fonts.body }}
+        >
+          {error}
+        </Text>
+      )}
     </Dialog>
   );
 };

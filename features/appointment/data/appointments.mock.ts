@@ -10,7 +10,7 @@ export const APPOINTMENTS_MOCK: MyAppointment[] = [
     date: "10/03/2026",
     time: "10:00",
     consultationType: ConsultationType.IN_PERSON,
-    status: AppointmentStatus.SCHEDULED,
+    status: AppointmentStatus.Scheduled,
     location: "Água verde, Curitiba",
     reason: "Consulta de rotina",
   },
@@ -22,7 +22,7 @@ export const APPOINTMENTS_MOCK: MyAppointment[] = [
     date: "12/03/2026",
     time: "14:00",
     consultationType: ConsultationType.TELEMEDICINE,
-    status: AppointmentStatus.CONFIRMED,
+    status: AppointmentStatus.Confirmed,
     reason: "Acompanhamento",
   },
   {
@@ -33,7 +33,7 @@ export const APPOINTMENTS_MOCK: MyAppointment[] = [
     date: "02/02/2026",
     time: "09:00",
     consultationType: ConsultationType.IN_PERSON,
-    status: AppointmentStatus.COMPLETED,
+    status: AppointmentStatus.Completed,
     location: "Centro, São Paulo",
   },
   {
@@ -44,6 +44,6 @@ export const APPOINTMENTS_MOCK: MyAppointment[] = [
     date: "20/01/2026",
     time: "16:30",
     consultationType: ConsultationType.TELEMEDICINE,
-    status: AppointmentStatus.CANCELLED_BY_PATIENT,
+    status: AppointmentStatus.Canceled,
   },
 ];

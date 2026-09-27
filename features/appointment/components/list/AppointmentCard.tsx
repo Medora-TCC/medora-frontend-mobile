@@ -25,7 +25,7 @@ export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate }: Pr
   const { t } = useTranslation("appointments");
   const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
   const isUpcoming = isScheduledStatus(appointment.status);
-  const isCompleted = appointment.status === AppointmentStatus.COMPLETED;
+  const isCompleted = appointment.status === AppointmentStatus.Completed;
   const canJoinRoom = isUpcoming && isOnline && onJoinRoom;
 
   return (

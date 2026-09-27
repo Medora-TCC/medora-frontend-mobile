@@ -44,7 +44,7 @@
 
     "confirmation": {
       "title": "Confirm Appointment",
-      "cancellationPolicy": "Cancellations are free of charge up to 24 hours before the appointment.",
+      "cancellationPolicy": "You can cancel up to 24 hours before the appointment. After that, it can no longer be cancelled in the app.",
       "reminder": "Send a reminder before the appointment"
     },
 
@@ -74,7 +74,9 @@
         "upcomingDescription": "Search for a doctor to book one.",
         "historyTitle": "No past appointments",
         "historyDescription": "Your past appointments will appear here."
-      }
+      },
+      "loadError": "Could not load your appointments.",
+      "retry": "Try again"
     },
 
     "card": {
@@ -111,13 +113,16 @@
       "inProgress": "In progress",
       "completed": "Completed",
       "cancelled": "Cancelled",
-      "cancelledByDoctor": "Cancelled by doctor",
-      "noShow": "No show"
+      "noShow": "No show",
+      "available": "Available",
+      "awaitingPayment": "Awaiting payment",
+      "awaitingConfirmation": "Awaiting confirmation",
+      "rescheduleNeeded": "Needs rescheduling"
     },
 
     "cancelDialog": {
       "title": "Cancel appointment?",
-      "policy": "Cancellations are free of charge up to 24 hours before the appointment.",
+      "policy": "You can cancel up to 24 hours before the appointment. After that, it can no longer be cancelled in the app.",
       "bodyBefore": "You are cancelling the appointment with ",
       "bodyAfter": " on {{date}} at {{time}}.",
       "keep": "Keep",
@@ -130,6 +135,11 @@
       "promptAfter": "?",
       "cancel": "Cancel",
       "submit": "Submit rating"
+    },
+
+    "errors": {
+      "cancelTooLate": "The appointment is less than 24 hours away, so it can no longer be cancelled.",
+      "cancel": "Could not cancel. Please try again."
     }
   }
 }

@@ -1,5 +1,5 @@
-import { APPOINTMENTS_MOCK } from "@/features/appointment/data/appointments.mock";
-import { isScheduledStatus, MyAppointment } from "@/features/appointment/types/myAppointment";
+import { splitAppointments, useMyAppointments } from "@/features/appointment/hooks/useMyAppointments";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { notificationsMock } from "@/features/home/data/notifications.mock";
 import { HomeUpcomingAppointmentCard } from "@/features/home/presentation/components/HomeUpcomingAppointmentCard";
 import { NotificationModal } from "@/features/home/presentation/components/NotificationModal";
@@ -19,9 +19,11 @@ export default function HomeScreen() {
     const [showNotifications, setShowNotifications] = useState(false);
     const { patient } = usePatient();
     const hasNewNotifications = notificationsMock.some((notification) => notification.unread);
-    const upcomingAppointment = useMemo<MyAppointment | undefined>(
-        () => APPOINTMENTS_MOCK.find((appointment) => isScheduledStatus(appointment.status)),
-        []
+    const { isAuthenticated } = useAuth();
+    const { appointments } = useMyAppointments({ enabled: isAuthenticated });
+    const upcomingAppointment = useMemo(
+        () => (isAuthenticated ? splitAppointments(appointments).upcoming[0] : undefined),
+        [appointments, isAuthenticated]
     );
 
     return (

@@ -1,20 +1,19 @@
 import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
 import { useTheme } from "@/providers/ThemeProvider";
+import { Loading } from "@/shared/components/Loading";
 import { PillTabs } from "@/shared/components/PillTabs";
 import { TopBar } from "@/shared/components/TopBar";
+import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
 import { AppointmentCard } from "../components/list/AppointmentCard";
-import { APPOINTMENTS_MOCK } from "../data/appointments.mock";
-import {
-  AppointmentStatus,
-  MyAppointment,
-  isScheduledStatus,
-} from "../types/myAppointment";
+import { useCancelAppointment } from "../hooks/useCancelAppointment";
+import { splitAppointments, useMyAppointments } from "../hooks/useMyAppointments";
+import { AppointmentStatus, MyAppointment } from "../types/myAppointment";
 
 type TabKey = "upcoming" | "history";
 
@@ -23,19 +22,18 @@ export const AppointmentListScreen = () => {
   const router = useRouter();
   const { t } = useTranslation("appointments");
 
-  const [appointments, setAppointments] = useState<MyAppointment[]>(APPOINTMENTS_MOCK);
+  const { appointments, status, reload, cancel } = useMyAppointments();
   const [activeTab, setActiveTab] = useState<TabKey>("upcoming");
-  const [cancelTarget, setCancelTarget] = useState<MyAppointment | null>(null);
   const [rateTarget, setRateTarget] = useState<MyAppointment | null>(null);
+  // avaliação ainda não existe no backend: fica só na memória da tela
+  const [ratings, setRatings] = useState<Record<string, number>>({});
 
-  const { upcoming, history } = useMemo(() => {
-    const up: MyAppointment[] = [];
-    const hi: MyAppointment[] = [];
-    for (const a of appointments) {
-      (isScheduledStatus(a.status) ? up : hi).push(a);
-    }
-    return { upcoming: up, history: hi };
-  }, [appointments]);
+  const cancelFlow = useCancelAppointment(cancel, t, () => setActiveTab("history"));
+
+  const { upcoming, history } = useMemo(
+    () => splitAppointments(appointments.map((a) => ({ ...a, userRating: ratings[a.id] }))),
+    [appointments, ratings],
+  );
 
   const list = activeTab === "upcoming" ? upcoming : history;
 
@@ -47,20 +45,8 @@ export const AppointmentListScreen = () => {
     router.push("/(appointment)/teleconsultation" as never);
   };
 
-  const handleConfirmCancel = (id: string) => {
-    setAppointments((prev) =>
-      prev.map((a) =>
-        a.id === id ? { ...a, status: AppointmentStatus.CANCELLED_BY_PATIENT } : a
-      )
-    );
-    setCancelTarget(null);
-    setActiveTab("history");
-  };
-
   const handleSubmitRating = (id: string, rating: number) => {
-    setAppointments((prev) =>
-      prev.map((a) => (a.id === id ? { ...a, userRating: rating } : a))
-    );
+    setRatings((prev) => ({ ...prev, [id]: rating }));
     setRateTarget(null);
   };
 
@@ -91,7 +77,25 @@ export const AppointmentListScreen = () => {
         className="flex-1 px-4 pt-4"
         contentContainerStyle={{ paddingBottom: 24 }}
       >
-        {list.length === 0 ? (
+        {status === "loading" && appointments.length === 0 ? (
+          <View className="items-center justify-center py-16">
+            <Loading />
+          </View>
+        ) : status === "error" ? (
+          <View className="items-center justify-center py-16">
+            <Text
+              className="text-sm text-center"
+              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+            >
+              {t("myAppointments.list.loadError")}
+            </Text>
+            <Pressable onPress={reload} className="mt-2 py-2">
+              <Text className="text-sm" style={{ color: theme.primary, fontFamily: fonts.body }}>
+                {t("myAppointments.list.retry")}
+              </Text>
+            </Pressable>
+          </View>
+        ) : list.length === 0 ? (
           <View className="items-center justify-center py-16">
             <Text
               className="text-lg mb-1"
@@ -122,7 +126,7 @@ export const AppointmentListScreen = () => {
               onPress={() => handleOpenDetails(a.id)}
               onJoinRoom={handleJoinRoom}
               onRate={
-                a.status === AppointmentStatus.COMPLETED ? () => setRateTarget(a) : undefined
+                a.status === AppointmentStatus.Completed ? () => setRateTarget(a) : undefined
               }
             />
           ))
@@ -134,10 +138,12 @@ export const AppointmentListScreen = () => {
       </View>
 
       <CancelAppointmentDialog
-        visible={!!cancelTarget}
-        appointment={cancelTarget}
-        onClose={() => setCancelTarget(null)}
-        onConfirm={handleConfirmCancel}
+        visible={!!cancelFlow.target}
+        appointment={cancelFlow.target}
+        onClose={cancelFlow.close}
+        onConfirm={cancelFlow.confirm}
+        submitting={cancelFlow.submitting}
+        error={cancelFlow.error}
       />
 
       <RateAppointmentDialog

@@ -44,7 +44,7 @@
 
     "confirmation": {
       "title": "Confirmar Agendamento",
-      "cancellationPolicy": "Cancelamentos podem ser feitos com até 24 horas de antecedência sem cobrança.",
+      "cancellationPolicy": "O cancelamento pode ser feito até 24 horas antes da consulta. Depois disso, não é mais possível cancelar pelo app.",
       "reminder": "Receber lembrete antes da consulta"
     },
 
@@ -74,7 +74,9 @@
         "upcomingDescription": "Busque um médico para agendar.",
         "historyTitle": "Nenhuma consulta no histórico",
         "historyDescription": "Suas consultas passadas aparecerão aqui."
-      }
+      },
+      "loadError": "Não foi possível carregar suas consultas.",
+      "retry": "Tentar novamente"
     },
 
     "card": {
@@ -111,13 +113,16 @@
       "inProgress": "Em andamento",
       "completed": "Realizada",
       "cancelled": "Cancelada",
-      "cancelledByDoctor": "Cancelada pelo médico",
-      "noShow": "Não compareceu"
+      "noShow": "Não compareceu",
+      "available": "Disponível",
+      "awaitingPayment": "Aguardando pagamento",
+      "awaitingConfirmation": "Aguardando confirmação",
+      "rescheduleNeeded": "Precisa remarcar"
     },
 
     "cancelDialog": {
       "title": "Cancelar consulta?",
-      "policy": "Cancelamentos podem ser feitos com até 24 horas de antecedência sem cobrança.",
+      "policy": "O cancelamento pode ser feito até 24 horas antes da consulta. Depois disso, não é mais possível cancelar pelo app.",
       "bodyBefore": "Você está cancelando a consulta com ",
       "bodyAfter": " em {{date}} às {{time}}.",
       "keep": "Manter",
@@ -130,6 +135,11 @@
       "promptAfter": "?",
       "cancel": "Cancelar",
       "submit": "Enviar avaliação"
+    },
+
+    "errors": {
+      "cancelTooLate": "Faltam menos de 24 horas para a consulta, então ela não pode mais ser cancelada.",
+      "cancel": "Não foi possível cancelar. Tente novamente."
     }
   }
 }

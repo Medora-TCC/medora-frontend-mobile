@@ -2,8 +2,11 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import {
   CalendarCheck,
+  CalendarClock,
   CheckCircle,
   CheckCircle2,
+  CreditCard,
+  Hourglass,
   Play,
   UserX,
   XCircle,
@@ -22,37 +25,52 @@ type StatusVisual = {
 };
 
 const VISUALS: Record<AppointmentStatus, StatusVisual> = {
-  [AppointmentStatus.SCHEDULED]: {
+  [AppointmentStatus.Available]: {
+    i18nKey: "myAppointments.status.available",
+    Icon: CalendarCheck,
+    tone: "muted",
+  },
+  [AppointmentStatus.Scheduled]: {
     i18nKey: "myAppointments.status.scheduled",
     Icon: CalendarCheck,
     tone: "primary",
   },
-  [AppointmentStatus.CONFIRMED]: {
+  [AppointmentStatus.AwaitingPayment]: {
+    i18nKey: "myAppointments.status.awaitingPayment",
+    Icon: CreditCard,
+    tone: "warning",
+  },
+  [AppointmentStatus.AwaitingConfirmation]: {
+    i18nKey: "myAppointments.status.awaitingConfirmation",
+    Icon: Hourglass,
+    tone: "warning",
+  },
+  [AppointmentStatus.Confirmed]: {
     i18nKey: "myAppointments.status.confirmed",
     Icon: CheckCircle,
     tone: "success",
   },
-  [AppointmentStatus.IN_PROGRESS]: {
+  [AppointmentStatus.InProgress]: {
     i18nKey: "myAppointments.status.inProgress",
     Icon: Play,
     tone: "accent",
   },
-  [AppointmentStatus.COMPLETED]: {
+  [AppointmentStatus.Completed]: {
     i18nKey: "myAppointments.status.completed",
     Icon: CheckCircle2,
     tone: "muted",
   },
-  [AppointmentStatus.CANCELLED_BY_PATIENT]: {
+  [AppointmentStatus.RescheduleNeeded]: {
+    i18nKey: "myAppointments.status.rescheduleNeeded",
+    Icon: CalendarClock,
+    tone: "warning",
+  },
+  [AppointmentStatus.Canceled]: {
     i18nKey: "myAppointments.status.cancelled",
     Icon: XCircle,
     tone: "danger",
   },
-  [AppointmentStatus.CANCELLED_BY_DOCTOR]: {
-    i18nKey: "myAppointments.status.cancelledByDoctor",
-    Icon: XCircle,
-    tone: "danger",
-  },
-  [AppointmentStatus.NO_SHOW]: {
+  [AppointmentStatus.Absent]: {
     i18nKey: "myAppointments.status.noShow",
     Icon: UserX,
     tone: "warning",

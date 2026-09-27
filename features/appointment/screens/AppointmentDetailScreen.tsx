@@ -1,6 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
+import { Loading } from "@/shared/components/Loading";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
@@ -18,13 +19,10 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
 import { AppointmentStatusBadge } from "../components/list/AppointmentStatusBadge";
-import { APPOINTMENTS_MOCK } from "../data/appointments.mock";
+import { useCancelAppointment } from "../hooks/useCancelAppointment";
+import { useMyAppointments } from "../hooks/useMyAppointments";
 import { ConsultationType } from "../types/appointment";
-import {
-  AppointmentStatus,
-  MyAppointment,
-  isScheduledStatus,
-} from "../types/myAppointment";
+import { AppointmentStatus, isScheduledStatus } from "../types/myAppointment";
 
 export const AppointmentDetailScreen = () => {
   const theme = useTheme();
@@ -33,11 +31,26 @@ export const AppointmentDetailScreen = () => {
   const { t: tCommon } = useTranslation("common");
   const params = useLocalSearchParams<{ id?: string }>();
 
-  const [appointments, setAppointments] = useState<MyAppointment[]>(APPOINTMENTS_MOCK);
-  const [cancelOpen, setCancelOpen] = useState(false);
+  // não existe GET de uma consulta só: busca a lista e procura pelo id
+  const { appointments, status, cancel } = useMyAppointments();
+  const cancelFlow = useCancelAppointment(cancel, t);
   const [rateOpen, setRateOpen] = useState(false);
+  // avaliação ainda não existe no backend: fica só na memória da tela
+  const [userRating, setUserRating] = useState<number | undefined>();
 
-  const appointment = appointments.find((a) => a.id === params.id);
+  const found = appointments.find((a) => a.id === params.id);
+  const appointment = found && { ...found, userRating };
+
+  if (!appointment && status === "loading") {
+    return (
+      <View
+        className="flex-1 items-center justify-center"
+        style={{ backgroundColor: theme.surfaceAlt }}
+      >
+        <Loading />
+      </View>
+    );
+  }
 
   if (!appointment) {
     return (
@@ -63,23 +76,12 @@ export const AppointmentDetailScreen = () => {
   }
 
   const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
-  const canCancel = isScheduledStatus(appointment.status);
-  const canJoinRoom = canCancel && isOnline;
-  const canRate = appointment.status === AppointmentStatus.COMPLETED;
+  const canCancel = !!appointment.cancellable;
+  const canJoinRoom = isScheduledStatus(appointment.status) && isOnline;
+  const canRate = appointment.status === AppointmentStatus.Completed;
 
-  const handleConfirmCancel = (id: string) => {
-    setAppointments((prev) =>
-      prev.map((a) =>
-        a.id === id ? { ...a, status: AppointmentStatus.CANCELLED_BY_PATIENT } : a
-      )
-    );
-    setCancelOpen(false);
-  };
-
-  const handleSubmitRating = (id: string, rating: number) => {
-    setAppointments((prev) =>
-      prev.map((a) => (a.id === id ? { ...a, userRating: rating } : a))
-    );
+  const handleSubmitRating = (_id: string, rating: number) => {
+    setUserRating(rating);
     setRateOpen(false);
   };
 
@@ -247,7 +249,7 @@ export const AppointmentDetailScreen = () => {
           {canCancel && (
             <Button
               title={t("myAppointments.detail.actions.cancel")}
-              onPress={() => setCancelOpen(true)}
+              onPress={() => cancelFlow.open(appointment)}
               variant="outline"
             />
           )}
@@ -255,10 +257,12 @@ export const AppointmentDetailScreen = () => {
       </ScrollView>
 
       <CancelAppointmentDialog
-        visible={cancelOpen}
-        appointment={appointment}
-        onClose={() => setCancelOpen(false)}
-        onConfirm={handleConfirmCancel}
+        visible={!!cancelFlow.target}
+        appointment={cancelFlow.target}
+        onClose={cancelFlow.close}
+        onConfirm={cancelFlow.confirm}
+        submitting={cancelFlow.submitting}
+        error={cancelFlow.error}
       />
 
       <RateAppointmentDialog

@@ -44,7 +44,7 @@
 
     "confirmation": {
       "title": "Confirmar Cita",
-      "cancellationPolicy": "Las cancelaciones son gratuitas hasta 24 horas antes de la cita.",
+      "cancellationPolicy": "Puedes cancelar hasta 24 horas antes de la consulta. Después, ya no es posible cancelar desde la app.",
       "reminder": "Enviar un recordatorio antes de la cita"
     },
 
@@ -74,7 +74,9 @@
         "upcomingDescription": "Busca un médico para agendar.",
         "historyTitle": "Sin citas en el historial",
         "historyDescription": "Tus citas pasadas aparecerán aquí."
-      }
+      },
+      "loadError": "No se pudieron cargar tus consultas.",
+      "retry": "Reintentar"
     },
 
     "card": {
@@ -111,13 +113,16 @@
       "inProgress": "En curso",
       "completed": "Realizada",
       "cancelled": "Cancelada",
-      "cancelledByDoctor": "Cancelada por el médico",
-      "noShow": "No asistió"
+      "noShow": "No asistió",
+      "available": "Disponible",
+      "awaitingPayment": "Pendiente de pago",
+      "awaitingConfirmation": "Pendiente de confirmación",
+      "rescheduleNeeded": "Requiere reprogramar"
     },
 
     "cancelDialog": {
       "title": "¿Cancelar cita?",
-      "policy": "Las cancelaciones son gratuitas hasta 24 horas antes de la cita.",
+      "policy": "Puedes cancelar hasta 24 horas antes de la consulta. Después, ya no es posible cancelar desde la app.",
       "bodyBefore": "Estás cancelando la cita con ",
       "bodyAfter": " el {{date}} a las {{time}}.",
       "keep": "Mantener",
@@ -130,6 +135,11 @@
       "promptAfter": "?",
       "cancel": "Cancelar",
       "submit": "Enviar evaluación"
+    },
+
+    "errors": {
+      "cancelTooLate": "Faltan menos de 24 horas para la consulta, por lo que ya no se puede cancelar.",
+      "cancel": "No se pudo cancelar. Inténtalo de nuevo."
     }
   }
 }
