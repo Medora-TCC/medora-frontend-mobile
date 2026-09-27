@@ -23,7 +23,11 @@
       "title": "Elige un horario",
       "subtitle": "Selecciona el tipo de consulta y un horario disponible.",
       "availableSlots": "Horarios disponibles",
-      "durationInfo": "Cada consulta dura aproximadamente 30 minutos."
+      "durationInfo": "Cada consulta dura aproximadamente 30 minutos.",
+      "date": "Fecha",
+      "loadError": "No se pudieron cargar los horarios.",
+      "retry": "Reintentar",
+      "noSlots": "No hay horarios libres en los próximos 30 días para esta modalidad."
     },
 
     "payment": {
@@ -50,7 +54,9 @@
       "invalidCard": "Número de tarjeta inválido",
       "invalidCardHolder": "Nombre del titular inválido",
       "invalidExpiration": "Fecha inválida o vencida",
-      "invalidCVV": "CVV inválido"
+      "invalidCVV": "CVV inválido",
+      "slotTaken": "Ese horario acaba de ocuparse. Elige otro.",
+      "submit": "No se pudo agendar la consulta. Inténtalo de nuevo."
     }
   },
 

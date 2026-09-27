@@ -2,6 +2,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Stepper } from "@/shared/components/Stepper";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   KeyboardAvoidingView,
@@ -12,7 +13,10 @@ import {
   View,
 } from "react-native";
 
+import { DEMO_DOCTOR_ID } from "@/shared/demo/seed";
 import { fonts } from "@/shared/theme/constants/fonts";
+
+import { isSlotTaken, scheduleAppointment } from "../api/appointments";
 
 import { StepConfirmation } from "../components/steps/StepConfirmation";
 import { StepPayment } from "../components/steps/StepPayment";
@@ -28,6 +32,12 @@ export const RegisterAppointmentScreen = () => {
   const router = useRouter();
   const { t } = useTranslation("appointments");
 
+  // TODO: usar o doctorId que vem da tela do médico quando existir listagem real.
+  const doctorId = DEMO_DOCTOR_ID;
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | undefined>();
+
   const {
     currentStep,
     schedule,
@@ -35,14 +45,18 @@ export const RegisterAppointmentScreen = () => {
     confirmation,
     errorsSchedule,
     errorsPayment,
-    availableTimeSlots,
+    availability,
+    availabilityStatus,
     setSchedule,
     setPayment,
     setConfirmation,
+    setErrorsSchedule,
     nextStep,
     prevStep,
+    goToStep,
+    reloadAvailability,
     validateCurrentStep,
-  } = useRegisterAppointmentForm(t);
+  } = useRegisterAppointmentForm(t, doctorId);
 
   const isTelemedicine = schedule.consultationType === ConsultationType.TELEMEDICINE;
 
@@ -59,6 +73,10 @@ export const RegisterAppointmentScreen = () => {
   const isLastStep = safeStep === steps.length - 1;
 
   const handleContinue = () => {
+    if (isSubmitting) return;
+
+    setSubmitError(undefined);
+
     if (!validateCurrentStep(currentStepKey)) return;
 
     if (isLastStep) {
@@ -69,6 +87,8 @@ export const RegisterAppointmentScreen = () => {
   };
 
   const handleBack = () => {
+    setSubmitError(undefined);
+
     if (currentStep === 0) {
       router.back();
     } else {
@@ -76,11 +96,33 @@ export const RegisterAppointmentScreen = () => {
     }
   };
 
-  // TODO: API BACKEND
+  // pagamento e lembrete ainda não existem no backend: só o horário é enviado
   const handleSubmit = async () => {
-    console.log({ schedule, payment, confirmation });
-    // DEMO: segue p/ a lista de consultas (reverter/gate depois do vídeo)
-    router.replace("/(appointment)/list");
+    if (!schedule.selectedDate || !schedule.selectedTime) return;
+
+    setIsSubmitting(true);
+
+    try {
+      await scheduleAppointment({
+        doctorId,
+        date: schedule.selectedDate,
+        time: schedule.selectedTime,
+        consultationType: schedule.consultationType,
+      });
+
+      router.replace("/(appointment)/list");
+    } catch (error) {
+      if (isSlotTaken(error)) {
+        reloadAvailability();
+        setErrorsSchedule({ selectedTime: t("appointment.errors.slotTaken") });
+        goToStep(0);
+        return;
+      }
+
+      setSubmitError(t("appointment.errors.submit"));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -106,7 +148,9 @@ export const RegisterAppointmentScreen = () => {
             data={schedule}
             onChange={setSchedule}
             errors={errorsSchedule}
-            availableSlots={availableTimeSlots}
+            availability={availability}
+            availabilityStatus={availabilityStatus}
+            onRetry={reloadAvailability}
           />
         )}
 
@@ -126,6 +170,16 @@ export const RegisterAppointmentScreen = () => {
       </ScrollView>
 
       <View className="px-4 pt-3 pb-6" style={{ backgroundColor: theme.surface }}>
+        {!!submitError && (
+          <Text
+            accessibilityRole="alert"
+            className="text-sm text-center mb-3"
+            style={{ color: theme.danger }}
+          >
+            {submitError}
+          </Text>
+        )}
+
         <Button
           title={
             isLastStep
@@ -133,6 +187,7 @@ export const RegisterAppointmentScreen = () => {
               : t("appointment.actions.continue")
           }
           onPress={handleContinue}
+          disabled={isSubmitting}
         />
 
         <Pressable className="items-center mt-3 py-2" onPress={handleBack}>

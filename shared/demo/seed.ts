@@ -31,9 +31,10 @@ export const DEMO_REGISTER = {
 
 export const DEMO_VERIFICATION_CODE = "123456";
 
+export const DEMO_DOCTOR_ID = "11111111-1111-1111-1111-111111111111";
+
 export const DEMO_SCHEDULE: AppointmentScheduleData = {
-  consultationType: ConsultationType.TELEMEDICINE,
-  selectedTime: "09:20",
+  consultationType: ConsultationType.IN_PERSON,
 };
 
 export const DEMO_PAYMENT: AppointmentPaymentData = {

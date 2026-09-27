@@ -23,7 +23,11 @@
       "title": "Pick a time",
       "subtitle": "Select the consultation type and an available time.",
       "availableSlots": "Available times",
-      "durationInfo": "Each appointment lasts about 30 minutes."
+      "durationInfo": "Each appointment lasts about 30 minutes.",
+      "date": "Date",
+      "loadError": "Could not load the available times.",
+      "retry": "Try again",
+      "noSlots": "No free times in the next 30 days for this type of visit."
     },
 
     "payment": {
@@ -50,7 +54,9 @@
       "invalidCard": "Invalid card number",
       "invalidCardHolder": "Invalid cardholder name",
       "invalidExpiration": "Invalid or expired date",
-      "invalidCVV": "Invalid CVV"
+      "invalidCVV": "Invalid CVV",
+      "slotTaken": "This time was just taken. Please pick another one.",
+      "submit": "Could not book the appointment. Please try again."
     }
   },
 

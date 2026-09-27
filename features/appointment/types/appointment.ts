@@ -7,6 +7,7 @@ export enum ConsultationType {
 
 export type AppointmentScheduleData = {
   consultationType: ConsultationType;
+  selectedDate?: string;
   selectedTime?: string;
 };
 

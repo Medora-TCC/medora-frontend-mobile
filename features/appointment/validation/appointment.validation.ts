@@ -17,7 +17,7 @@ export const validateSchedule = (
 ) => {
   const errors: Record<string, string> = {};
 
-  if (!data.selectedTime) {
+  if (!data.selectedDate || !data.selectedTime) {
     errors.selectedTime = t("appointment.errors.selectTime");
   }
 
