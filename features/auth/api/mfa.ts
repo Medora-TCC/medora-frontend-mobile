@@ -7,8 +7,10 @@ import {
 
 export const MfaEndpoints = {
   INITIATE: "/api/mfa",
-  VERIFY: "/api/mfa/verify",
+  VERIFY: "/api/mfa/auth/verify",
 } as const;
+
+const LOGIN_ACTION = "Login";
 
 export interface InitiateMfaOutput {
   useAuthenticationApp: boolean;
@@ -56,7 +58,11 @@ export async function initiateMfa(): Promise<InitiateMfaOutput> {
   const token = requireMfaToken();
 
   return withMfaErrors(() =>
-    request<InitiateMfaOutput>(MfaEndpoints.INITIATE, { method: "POST", token }),
+    request<InitiateMfaOutput>(MfaEndpoints.INITIATE, {
+      method: "POST",
+      body: { action: LOGIN_ACTION },
+      token,
+    }),
   );
 }
 
