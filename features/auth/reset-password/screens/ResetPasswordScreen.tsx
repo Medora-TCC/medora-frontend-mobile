@@ -1,11 +1,13 @@
-import { PasswordToggle } from "@/shared/components/PasswordToggle";
+import { resetCodeProblem, resetPassword } from "@/features/auth/api/password";
 import { useTheme } from "@/providers/ThemeProvider";
+import { ApiError } from "@/shared/api/http";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
 import { Input } from "@/shared/components/Input";
 import { Logo } from "@/shared/components/Logo";
+import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { ArrowLeft, KeyRound } from "lucide-react-native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,12 +17,14 @@ export const ResetPasswordScreen = () => {
   const router = useRouter();
   const theme = useTheme();
   const { t } = useTranslation("auth");
+  const { email, code } = useLocalSearchParams<{ email?: string; code?: string }>();
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState<string | undefined>();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validate = () => {
     if (password.length < 8) {
@@ -32,14 +36,49 @@ export const ResetPasswordScreen = () => {
     return undefined;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const validationError = validate();
     if (validationError) {
       setError(validationError);
       return;
     }
+
+    if (!email || !code) {
+      router.replace("/forgot-password");
+      return;
+    }
+
+    if (isSubmitting) return;
+
     setError(undefined);
-    router.replace("/login");
+    setIsSubmitting(true);
+
+    try {
+      await resetPassword({ email, code, newPassword: password });
+
+      router.replace({
+        pathname: "/login" as never,
+        params: { notice: "passwordReset" },
+      } as never);
+    } catch (err) {
+      const problem = resetCodeProblem(err);
+
+      if (problem) {
+        router.replace({
+          pathname: "/(auth)/email-verification" as never,
+          params: { email, context: "reset", codeProblem: problem },
+        } as never);
+        return;
+      }
+
+      setError(
+        err instanceof ApiError
+          ? t(err.status === 429 ? "passwordRecovery.errors.rateLimited" : "passwordRecovery.errors.generic")
+          : t("passwordRecovery.errors.network"),
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -108,7 +147,11 @@ export const ResetPasswordScreen = () => {
         />
       </FormField>
 
-      <Button title={t("resetPassword.submit")} onPress={handleSubmit} />
+      <Button
+        title={t("resetPassword.submit")}
+        onPress={handleSubmit}
+        disabled={isSubmitting}
+      />
     </View>
   );
 };

@@ -1,4 +1,6 @@
+import { forgotPassword, type ResetCodeProblem } from "@/features/auth/api/password";
 import { useTheme } from "@/providers/ThemeProvider";
+import { ApiError } from "@/shared/api/http";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
 import { OtpInput } from "@/shared/components/OtpInput";
@@ -14,16 +16,26 @@ const CODE_LENGTH = 6;
 type Params = {
   email?: string;
   context?: "register" | "reset";
+  codeProblem?: ResetCodeProblem;
+};
+
+const CODE_PROBLEM_MESSAGE: Record<ResetCodeProblem, string> = {
+  wrong: "passwordRecovery.errors.wrongCode",
+  expired: "passwordRecovery.errors.expiredCode",
 };
 
 export const EmailVerificationScreen = () => {
   const router = useRouter();
   const theme = useTheme();
   const { t } = useTranslation("auth");
-  const { email, context = "register" } = useLocalSearchParams<Params>();
+  const { email, context = "register", codeProblem } = useLocalSearchParams<Params>();
 
-  const [code, setCode] = useState("123456"); // DEMO: código pré-preenchido p/ vídeo — reverter p/ "" depois
-  const [error, setError] = useState<string | undefined>();
+  const [code, setCode] = useState(context === "reset" ? "" : "123456");
+  const [error, setError] = useState<string | undefined>(
+    codeProblem ? t(CODE_PROBLEM_MESSAGE[codeProblem]) : undefined,
+  );
+  const [notice, setNotice] = useState<string | undefined>();
+  const [isResending, setIsResending] = useState(false);
 
   const titleKey =
     context === "reset"
@@ -44,7 +56,10 @@ export const EmailVerificationScreen = () => {
     }
 
     if (context === "reset") {
-      router.replace("/reset-password");
+      router.replace({
+        pathname: "/reset-password" as never,
+        params: { email, code },
+      } as never);
       return;
     }
 
@@ -52,8 +67,27 @@ export const EmailVerificationScreen = () => {
     router.replace("/(home)/home");
   };
 
-  const handleResend = () => {
-    // TODO: integrar com API de reenvio
+  const handleResend = async () => {
+    // TODO: reenvio do cadastro (resend-email) entra junto com a integração do cadastro
+    if (context !== "reset" || !email || isResending) return;
+
+    setError(undefined);
+    setNotice(undefined);
+    setIsResending(true);
+
+    try {
+      await forgotPassword(email);
+      setCode("");
+      setNotice(t("passwordRecovery.resent"));
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? t(err.status === 429 ? "passwordRecovery.errors.rateLimited" : "passwordRecovery.errors.generic")
+          : t("passwordRecovery.errors.network"),
+      );
+    } finally {
+      setIsResending(false);
+    }
   };
 
   return (
@@ -114,7 +148,16 @@ export const EmailVerificationScreen = () => {
           </FormField>
         </View>
 
-        <Pressable onPress={handleResend} className="mt-2">
+        {notice ? (
+          <Text
+            className="mt-2 text-sm text-center"
+            style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+          >
+            {notice}
+          </Text>
+        ) : null}
+
+        <Pressable onPress={handleResend} disabled={isResending} className="mt-2">
           <Text
             className="text-sm"
             style={{ color: theme.primary, fontFamily: fonts.body }}

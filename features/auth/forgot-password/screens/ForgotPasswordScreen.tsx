@@ -1,4 +1,6 @@
+import { forgotPassword } from "@/features/auth/api/password";
 import { useTheme } from "@/providers/ThemeProvider";
+import { ApiError } from "@/shared/api/http";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
 import { Input } from "@/shared/components/Input";
@@ -16,12 +18,38 @@ export const ForgotPasswordScreen = () => {
   const { t } = useTranslation("auth");
 
   const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | undefined>();
 
-  const handleSubmit = () => {
-    router.replace({
-      pathname: "/(auth)/email-verification" as never,
-      params: { email, context: "reset" },
-    } as never);
+  const handleSubmit = async () => {
+    const trimmed = email.trim();
+
+    if (!trimmed) {
+      setError(t("passwordRecovery.errors.emailRequired"));
+      return;
+    }
+
+    if (isSubmitting) return;
+
+    setError(undefined);
+    setIsSubmitting(true);
+
+    try {
+      await forgotPassword(trimmed);
+
+      router.replace({
+        pathname: "/(auth)/email-verification" as never,
+        params: { email: trimmed, context: "reset" },
+      } as never);
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? t(err.status === 429 ? "passwordRecovery.errors.rateLimited" : "passwordRecovery.errors.generic")
+          : t("passwordRecovery.errors.network"),
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -57,10 +85,11 @@ export const ForgotPasswordScreen = () => {
         </Text>
       </View>
 
-      <FormField label={t("forgotPassword.email")}>
+      <FormField label={t("forgotPassword.email")} error={error}>
         <Input
           value={email}
           onChangeText={setEmail}
+          error={!!error}
           placeholder={t("forgotPassword.emailPlaceholder")}
           autoCapitalize="none"
           keyboardType="email-address"
@@ -68,7 +97,11 @@ export const ForgotPasswordScreen = () => {
         />
       </FormField>
 
-      <Button title={t("forgotPassword.submit")} onPress={handleSubmit} />
+      <Button
+        title={t("forgotPassword.submit")}
+        onPress={handleSubmit}
+        disabled={isSubmitting}
+      />
 
       <View className="flex-row justify-center mt-6">
         <Text style={{ color: theme.textSecondary, fontFamily: fonts.body }}>

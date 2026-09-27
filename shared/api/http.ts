@@ -115,7 +115,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     throw new ApiError(response.status, await response.json().catch(() => null));
   }
 
-  if (response.status === 204) return undefined as T;
+  const text = await response.text();
 
-  return (await response.json()) as T;
+  return (text ? JSON.parse(text) : undefined) as T;
 }

@@ -25,7 +25,7 @@ export const LoginScreen = () => {
 
   const { signIn } = useAuth();
 
-  const { authError } = useLocalSearchParams<{ authError?: string }>();
+  const { authError, notice } = useLocalSearchParams<{ authError?: string; notice?: string }>();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -109,6 +109,21 @@ export const LoginScreen = () => {
           {t("login.subtitle")}
         </Text>
       </View>
+
+      {notice === "passwordReset" && errorMessage === "" && (
+        <View
+          accessibilityRole="alert"
+          className="mb-4 rounded-lg border p-3"
+          style={{ backgroundColor: theme.primarySubtle, borderColor: theme.primary }}
+        >
+          <Text
+            className="text-sm text-center"
+            style={{ color: theme.primaryText, fontFamily: fonts.body }}
+          >
+            {t("passwordRecovery.success")}
+          </Text>
+        </View>
+      )}
 
       {errorMessage !== "" && (
         <View
