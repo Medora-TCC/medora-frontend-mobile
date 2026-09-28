@@ -1,4 +1,10 @@
 import { forgotPassword, type ResetCodeProblem } from "@/features/auth/api/password";
+import {
+  resendVerificationEmail,
+  verifyEmail,
+  verifyEmailProblem,
+} from "@/features/auth/api/register";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useTheme } from "@/providers/ThemeProvider";
 import { ApiError } from "@/shared/api/http";
 import { Button } from "@/shared/components/Button";
@@ -15,6 +21,7 @@ const CODE_LENGTH = 6;
 
 type Params = {
   email?: string;
+  userId?: string;
   context?: "register" | "reset";
   codeProblem?: ResetCodeProblem;
 };
@@ -28,14 +35,21 @@ export const EmailVerificationScreen = () => {
   const router = useRouter();
   const theme = useTheme();
   const { t } = useTranslation("auth");
-  const { email, context = "register", codeProblem } = useLocalSearchParams<Params>();
+  const { email, userId, context = "register", codeProblem } = useLocalSearchParams<Params>();
+  const { signIn } = useAuth();
 
-  const [code, setCode] = useState(context === "reset" ? "" : "123456");
+  const [code, setCode] = useState("");
   const [error, setError] = useState<string | undefined>(
     codeProblem ? t(CODE_PROBLEM_MESSAGE[codeProblem]) : undefined,
   );
   const [notice, setNotice] = useState<string | undefined>();
   const [isResending, setIsResending] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
+
+  const messageForRequestError = (err: unknown) =>
+    err instanceof ApiError
+      ? t(err.status === 429 ? "passwordRecovery.errors.rateLimited" : "passwordRecovery.errors.generic")
+      : t("passwordRecovery.errors.network");
 
   const titleKey =
     context === "reset"
@@ -49,7 +63,9 @@ export const EmailVerificationScreen = () => {
     }
   };
 
-  const handleVerify = () => {
+  const handleVerify = async () => {
+    if (isVerifying) return;
+
     if (code.length < CODE_LENGTH) {
       setError(t("emailVerification.codeError"));
       return;
@@ -63,28 +79,47 @@ export const EmailVerificationScreen = () => {
       return;
     }
 
-    // DEMO: registro cai logado na home (reverter p/ "/login" depois do vídeo)
-    router.replace("/(home)/home");
+    if (!userId) {
+      router.replace("/login");
+      return;
+    }
+
+    setIsVerifying(true);
+
+    try {
+      await verifyEmail(userId, code);
+      signIn();
+      router.replace("/(home)/home");
+    } catch (err) {
+      const problem = verifyEmailProblem(err);
+
+      setError(
+        problem === "wrong"
+          ? t("passwordRecovery.errors.wrongCode")
+          : problem === "expired"
+            ? t("passwordRecovery.errors.expiredCode")
+            : messageForRequestError(err),
+      );
+    } finally {
+      setIsVerifying(false);
+    }
   };
 
   const handleResend = async () => {
-    // TODO: reenvio do cadastro (resend-email) entra junto com a integração do cadastro
-    if (context !== "reset" || !email || isResending) return;
+    const identifier = context === "reset" ? email : userId ?? email;
+
+    if (!identifier || isResending) return;
 
     setError(undefined);
     setNotice(undefined);
     setIsResending(true);
 
     try {
-      await forgotPassword(email);
+      await (context === "reset" ? forgotPassword(identifier) : resendVerificationEmail(identifier));
       setCode("");
       setNotice(t("passwordRecovery.resent"));
     } catch (err) {
-      setError(
-        err instanceof ApiError
-          ? t(err.status === 429 ? "passwordRecovery.errors.rateLimited" : "passwordRecovery.errors.generic")
-          : t("passwordRecovery.errors.network"),
-      );
+      setError(messageForRequestError(err));
     } finally {
       setIsResending(false);
     }
@@ -171,6 +206,7 @@ export const EmailVerificationScreen = () => {
         <Button
           title={t("emailVerification.verify")}
           onPress={handleVerify}
+          disabled={isVerifying}
         />
         <Button
           title={t("emailVerification.backToLogin")}

@@ -11,6 +11,8 @@ export const DEMO_REGISTER = {
     cpf: "529.982.247-25",
     birthDate: "15/05/1995",
     telephone: "(41) 99876-5432",
+    sex: "Female" as const,
+    race: "Brown" as const,
   },
   address: {
     zipCode: "80010-000",
@@ -22,14 +24,12 @@ export const DEMO_REGISTER = {
   },
   access: {
     email: "ana.souza@email.com",
-    password: "SenhaForte123",
-    confirmPassword: "SenhaForte123",
+    password: "SenhaForte@123",
+    confirmPassword: "SenhaForte@123",
     healthInsurance: "Unimed",
     acceptedTerms: true,
   },
 };
-
-export const DEMO_VERIFICATION_CODE = "123456";
 
 export const DEMO_DOCTOR_ID = "11111111-1111-1111-1111-111111111111";
 

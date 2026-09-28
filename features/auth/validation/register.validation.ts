@@ -1,7 +1,9 @@
 import { evaluatePassword } from "@/shared/auth/passwordPolicy";
 import { isValidCPF } from "@/shared/validators/isValidCPF";
-import { StepAccess } from "../presentation/components/steps/StepAccess";
-import { StepPersonalData } from "../presentation/components/steps/StepPersonalData";
+import { StepAccess } from "../register/components/steps/StepAccess";
+import { StepPersonalData } from "../register/components/steps/StepPersonalData";
+
+const PASSWORD_CLASSES = [/[A-Z]/, /[a-z]/, /\d/, /[^a-zA-Z0-9]/];
 
 export const validateStep3 = (data: StepAccess, t: (key: string) => string) => {
   const errors: Record<string, string> = {};
@@ -22,6 +24,8 @@ export const validateStep3 = (data: StepAccess, t: (key: string) => string) => {
       errors.password = t("register.errors.passwordTooLong");
     } else if (result.errors.includes("control_chars")) {
       errors.password = t("register.errors.passwordInvalidChars");
+    } else if (!PASSWORD_CLASSES.every((pattern) => pattern.test(data.password))) {
+      errors.password = t("register.errors.passwordComposition");
     }
   }
 
@@ -61,6 +65,14 @@ export const validateStep1 = (data: StepPersonalData, t: (key: string) => string
     errors.telephone = t("register.errors.required");
   } else if (data.telephone.replaceAll(/\D/g, "").length < 10) {
     errors.telephone = t("register.errors.invalidPhone");
+  }
+
+  if (!data.sex) {
+    errors.sex = t("register.errors.required");
+  }
+
+  if (!data.race) {
+    errors.race = t("register.errors.required");
   }
 
   return errors;
