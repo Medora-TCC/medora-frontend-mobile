@@ -1,15 +1,17 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState, useMemo } from "react";
-import { View, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
-import { DOCTORS_MOCK } from "../data/doctors.mock";
+import { View, ScrollView, KeyboardAvoidingView, Platform, Pressable, Text } from "react-native";
 import { Doctor } from "../types/doctor";
 import { DoctorHeroSection } from "../components/DoctorHeroSection";
 import { DoctorInfoCard } from "../components/DoctorInfoCard";
 import { DoctorStatsSection } from "../components/DoctorStatsSection";
 import { ConsultationTypesSection } from "../components/ConsultationTypesSection";
 import { SuggestedDoctors } from "../components/SuggestedDoctors";
+import { useDoctorDetail } from "../hooks/useDoctorDetail";
+import { useDoctors } from "../hooks/useDoctors";
 import { Button } from "@/shared/components/Button";
+import { Loading } from "@/shared/components/Loading";
+import { fonts } from "@/shared/theme/constants/fonts";
 import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
 
 export const DoctorDetailScreen = () => {
@@ -17,20 +19,9 @@ export const DoctorDetailScreen = () => {
     const router = useRouter();
     const params = useLocalSearchParams<{ id?: string }>();
 
-    const [doctors, setDoctors] = useState<Doctor[]>(DOCTORS_MOCK);
-
-    // Find doctor by ID
-    const doctor = useMemo(() => {
-        return doctors.find((d) => d.id === params.id);
-    }, [params.id, doctors]);
-
-    const handleToggleFavorite = (doctorId: string) => {
-        setDoctors(
-            doctors.map((doc) =>
-                doc.id === doctorId ? { ...doc, isFavorite: !doc.isFavorite } : doc
-            )
-        );
-    };
+    const { doctor, status, reload, toggleFavorite } = useDoctorDetail(params.id);
+    // lista usada só para as sugestões; se falhar, a seção simplesmente não aparece
+    const { doctors } = useDoctors();
 
     const handleSelectDoctor = (selectedDoctor: Doctor) => {
         // Navigate to the detail screen of the selected doctor
@@ -49,10 +40,31 @@ export const DoctorDetailScreen = () => {
         }
     };
 
-    if (!doctor) {
+    if (status !== "ready" || !doctor) {
         return (
-            <View className="flex-1 items-center justify-center" style={{ backgroundColor: theme.surfaceAlt }}>
-                {/* Doctor not found */}
+            <View className="flex-1 items-center justify-center px-6" style={{ backgroundColor: theme.surfaceAlt }}>
+                {status === "loading" ? (
+                    <Loading />
+                ) : (
+                    <>
+                        <Text
+                            className="text-sm text-center"
+                            style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+                        >
+                            {status === "notFound"
+                                ? "Médico não encontrado."
+                                : "Não foi possível carregar o médico."}
+                        </Text>
+                        <Pressable
+                            onPress={status === "notFound" ? () => router.back() : reload}
+                            className="mt-2 py-2"
+                        >
+                            <Text className="text-sm" style={{ color: theme.primary, fontFamily: fonts.body }}>
+                                {status === "notFound" ? "Voltar" : "Tentar novamente"}
+                            </Text>
+                        </Pressable>
+                    </>
+                )}
             </View>
         );
     }
@@ -72,7 +84,7 @@ export const DoctorDetailScreen = () => {
                 <DoctorHeroSection
                     doctor={doctor}
                     onBack={() => router.back()}
-                    onToggleFavorite={handleToggleFavorite}
+                    onToggleFavorite={toggleFavorite}
                 />
 
                 {/* Info Card */}

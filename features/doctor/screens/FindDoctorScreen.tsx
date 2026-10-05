@@ -1,37 +1,26 @@
 import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Input } from "@/shared/components/Input";
+import { Loading } from "@/shared/components/Loading";
+import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState, useMemo } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
+import { useEffect, useMemo, useState } from "react";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { DoctorListSection } from "../components/DoctorListSection";
 import { FilterModal } from "../components/FilterModal";
 import { FindDoctorHeader } from "../components/FindDoctorHeader";
 import { SpecialtyFilterSection } from "../components/SpecialtyFilterSection";
-import { DOCTORS_MOCK } from "../data/doctors.mock";
+import { useDoctors } from "../hooks/useDoctors";
+import { useSpecialties } from "../hooks/useSpecialties";
 import { Doctor } from "../types/doctor";
-import { calculateDistance } from "../utils/distance";
 
 export const FindDoctorScreen = () => {
     const theme = useTheme();
     const router = useRouter();
     const params = useLocalSearchParams<{ specialty?: string }>();
 
-    /* User location (Curitiba as default - TODO: implement geolocation) */
-    const userLocation = { latitude: -25.4284, longitude: -49.2733 };
-
-    const [doctors, setDoctors] = useState<Doctor[]>(() => {
-        // Calculate distance for each doctor
-        return DOCTORS_MOCK.map((doctor) => ({
-            ...doctor,
-            distance: calculateDistance(
-                userLocation.latitude,
-                userLocation.longitude,
-                doctor.latitude,
-                doctor.longitude
-            ),
-        }));
-    });
+    const { doctors, status, hasLocation, reload, toggleFavorite } = useDoctors();
+    const specialties = useSpecialties();
 
     const [searchText, setSearchText] = useState("");
     const [selectedSpecialty, setSelectedSpecialty] = useState<string>(params.specialty || "");
@@ -41,13 +30,26 @@ export const FindDoctorScreen = () => {
     const [sortBy, setSortBy] = useState<"distance" | "name">("name");
     const [showFilterModal, setShowFilterModal] = useState(false);
 
+    // Com a localização do usuário, a lista já vem ordenada por distância do backend
+    useEffect(() => {
+        if (hasLocation) setSortBy("distance");
+    }, [hasLocation]);
+
+    // Só mostra chips de especialidades que têm algum médico na lista
+    const availableSpecialties = useMemo(() => {
+        const inUse = new Set(doctors.flatMap((doctor) => doctor.specialties));
+        return specialties.map((s) => s.name).filter((name) => inUse.has(name));
+    }, [doctors, specialties]);
+
     const filteredDoctors = useMemo(() => {
+        const search = searchText.toLowerCase();
+
         let result = doctors.filter((doctor) => {
             const matchesSearch =
-                doctor.name.toLowerCase().includes(searchText.toLowerCase()) ||
-                doctor.specialty.toLowerCase().includes(searchText.toLowerCase());
+                doctor.name.toLowerCase().includes(search) ||
+                doctor.specialty.toLowerCase().includes(search);
 
-            const matchesSpecialty = !selectedSpecialty || doctor.specialty === selectedSpecialty;
+            const matchesSpecialty = !selectedSpecialty || doctor.specialties.includes(selectedSpecialty);
 
             let matchesConsultationType = true;
             if (filterPresential || filterTeleconsultation) {
@@ -61,23 +63,17 @@ export const FindDoctorScreen = () => {
             return matchesSearch && matchesSpecialty && matchesConsultationType && matchesFavorites;
         });
 
-        // Sort
+        // Sort (médicos sem distância, por não terem endereço, ficam no fim)
         if (sortBy === "distance") {
-            result.sort((a, b) => (a.distance || 0) - (b.distance || 0));
+            result = [...result].sort(
+                (a, b) => (a.distance ?? Number.POSITIVE_INFINITY) - (b.distance ?? Number.POSITIVE_INFINITY)
+            );
         } else {
-            result.sort((a, b) => a.name.localeCompare(b.name));
+            result = [...result].sort((a, b) => a.name.localeCompare(b.name));
         }
 
         return result;
     }, [doctors, searchText, selectedSpecialty, filterPresential, filterTeleconsultation, filterFavorites, sortBy]);
-
-    const handleToggleFavorite = (doctorId: string) => {
-        setDoctors(
-            doctors.map((doc) =>
-                doc.id === doctorId ? { ...doc, isFavorite: !doc.isFavorite } : doc
-            )
-        );
-    };
 
     const handleSelectDoctor = (doctor: Doctor) => {
         router.push({
@@ -135,20 +131,41 @@ export const FindDoctorScreen = () => {
 
                 {/* Specialty Filter */}
                 <SpecialtyFilterSection
+                    specialties={availableSpecialties}
                     selectedSpecialty={selectedSpecialty}
                     onSelectSpecialty={setSelectedSpecialty}
                 />
 
                 {/* Doctor List */}
-                <DoctorListSection
-                    doctors={filteredDoctors}
-                    sortBy={sortBy}
-                    showActiveFilters={!!(searchText || selectedSpecialty || filterPresential || filterTeleconsultation || filterFavorites)}
-                    onClearFilters={handleClearSearch}
-                    onSelectDoctor={handleSelectDoctor}
-                    onScheduleConsultation={handleScheduleConsultation}
-                    onToggleFavorite={handleToggleFavorite}
-                />
+                {status === "loading" && doctors.length === 0 ? (
+                    <View className="items-center justify-center py-16">
+                        <Loading />
+                    </View>
+                ) : status === "error" ? (
+                    <View className="items-center justify-center py-16">
+                        <Text
+                            className="text-sm text-center"
+                            style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+                        >
+                            Não foi possível carregar os médicos.
+                        </Text>
+                        <Pressable onPress={reload} className="mt-2 py-2">
+                            <Text className="text-sm" style={{ color: theme.primary, fontFamily: fonts.body }}>
+                                Tentar novamente
+                            </Text>
+                        </Pressable>
+                    </View>
+                ) : (
+                    <DoctorListSection
+                        doctors={filteredDoctors}
+                        sortBy={sortBy}
+                        showActiveFilters={!!(searchText || selectedSpecialty || filterPresential || filterTeleconsultation || filterFavorites)}
+                        onClearFilters={handleClearSearch}
+                        onSelectDoctor={handleSelectDoctor}
+                        onScheduleConsultation={handleScheduleConsultation}
+                        onToggleFavorite={toggleFavorite}
+                    />
+                )}
             </ScrollView>
 
             {/* Bottom Navigation */}

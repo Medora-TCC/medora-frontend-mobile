@@ -1,16 +1,19 @@
 export type Doctor = {
     id: string;
     name: string;
+    // especialidades formatadas para exibição; `specialty` junta todas em um texto só
+    specialties: string[];
     specialty: string;
-    yearsOfExperience: number;
+    // "Cidade - UF" na listagem, endereço completo no detalhe
     location: string;
-    image: string;
+    // ainda não existem no backend: ficam vazios até haver onde salvar
+    image?: string;
+    yearsOfExperience?: number;
     isFavorite: boolean;
     totalConsultations?: number;
     presentialConsultation: boolean;
     teleconsultation: boolean;
-    latitude: number;
-    longitude: number;
+    // em km, só quando a busca foi feita com a localização do usuário
     distance?: number;
 };
 

@@ -15,15 +15,16 @@ import {
 } from "lucide-react-native";
 import { SpecialtyItem } from "../types/SpecialtyItem";
 
-// Mapeamento de especialidades da home para as especialidades dos doutores
+// Mapeamento de especialidades da home para os nomes cadastrados no backend (já formatados)
 const specialtyMapping: Record<string, string> = {
-    cardiologista: "Cardiologista",
+    cardiologista: "Cardiologia",
+    // não existe no backend (psicólogo não é especialidade médica): a busca volta vazia
     psicologo: "Psicólogo",
     dermatologista: "Dermatologista",
     oftalmologista: "Oftalmologista",
     pediatra: "Pediatra",
-    ortopedista: "Ortopedia",
-    ginecologista: "Ginecologista",
+    ortopedista: "Ortopedista e Traumatologista",
+    ginecologista: "Ginecologista e Obstetra",
 };
 
 const goToDoctorList = (specialty: string) => {

@@ -53,6 +53,12 @@
         }
       ],
       [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Permitir que Medora use sua localização para mostrar médicos próximos."
+        }
+      ],
+      [
         "@config-plugins/react-native-webrtc",
         {
           "cameraPermission": "Permitir que Medora acesse sua câmera para teleconsultas.",

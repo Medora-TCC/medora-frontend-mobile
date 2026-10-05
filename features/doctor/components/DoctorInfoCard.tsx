@@ -32,15 +32,17 @@ export const DoctorInfoCard = ({ doctor }: DoctorInfoCardProps) => {
             </Text>
 
             {/* Location */}
-            <View className="flex-row items-center gap-2">
-                <MapPin size={16} color={theme.textSecondary} />
-                <Text
-                    className="flex-1"
-                    style={{ color: theme.textSecondary, fontFamily: fonts.body, fontSize: 12 }}
-                >
-                    {doctor.location}
-                </Text>
-            </View>
+            {doctor.location ? (
+                <View className="flex-row items-center gap-2">
+                    <MapPin size={16} color={theme.textSecondary} />
+                    <Text
+                        className="flex-1"
+                        style={{ color: theme.textSecondary, fontFamily: fonts.body, fontSize: 12 }}
+                    >
+                        {doctor.location}
+                    </Text>
+                </View>
+            ) : null}
         </View>
     );
 };

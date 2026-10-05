@@ -1,7 +1,8 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Doctor } from "../types/doctor";
-import { View, Text, ScrollView, Pressable, Image } from "react-native";
+import { Avatar } from "@/shared/components/Avatar";
+import { View, Text, ScrollView, Pressable } from "react-native";
 
 
 type SuggestedDoctorsProps = {
@@ -17,9 +18,11 @@ export const SuggestedDoctors = ({
 }: SuggestedDoctorsProps) => {
     const theme = useTheme();
 
-    // Filter doctors with same specialty, excluding current
+    // Médicos com pelo menos uma especialidade em comum, exceto o atual
     const suggestedDoctors = allDoctors.filter(
-        (doc) => doc.specialty === currentDoctor.specialty && doc.id !== currentDoctor.id
+        (doc) =>
+            doc.id !== currentDoctor.id &&
+            doc.specialties.some((specialty) => currentDoctor.specialties.includes(specialty))
     );
 
     if (suggestedDoctors.length === 0) return null;
@@ -37,7 +40,7 @@ export const SuggestedDoctors = ({
                     className="text-xs mt-1"
                     style={{ color: theme.textSecondary, fontFamily: fonts.body }}
                 >
-                    Outros {currentDoctor.specialty}s
+                    Com especialidades em comum
                 </Text>
             </View>
 
@@ -59,10 +62,9 @@ export const SuggestedDoctors = ({
                         }}
                     >
                         {/* Image */}
-                        <Image
-                            source={{ uri: doctor.image }}
-                            className="w-12 h-12 rounded-full mb-2"
-                        />
+                        <View className="mb-2">
+                            <Avatar name={doctor.name} uri={doctor.image} size="md" />
+                        </View>
 
                         {/* Name */}
                         <Text
