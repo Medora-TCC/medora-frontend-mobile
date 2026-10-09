@@ -38,14 +38,15 @@ function SessionTimeoutShell({ children }: Readonly<{ children: React.ReactNode 
 }
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     PlusJakartaSans_700Bold,
     PlusJakartaSans_600SemiBold,
     Inter_400Regular,
     Inter_600SemiBold,
   });
 
-  if (!fontsLoaded) {
+  // Se a fonte falhar, segue com a fonte do sistema em vez de travar no splash.
+  if (!fontsLoaded && !fontError) {
     return <SplashScreen />;
   }
 
