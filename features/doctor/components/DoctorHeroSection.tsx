@@ -1,4 +1,5 @@
 import { useTheme } from "@/providers/ThemeProvider";
+import { Avatar } from "@/shared/components/Avatar";
 import { Doctor } from "../types/doctor";
 import { useTranslation } from "react-i18next";
 import { Image, Pressable, View } from "react-native";
@@ -20,12 +21,21 @@ export const DoctorHeroSection = ({
 
     return (
         <View className="relative">
-            {/* Hero Image */}
-            <Image
-                source={{ uri: doctor.image }}
-                className="w-full"
-                style={{ height: 240 }}
-            />
+            {/* Hero Image (sem foto cadastrada, mostra as iniciais) */}
+            {doctor.image ? (
+                <Image
+                    source={{ uri: doctor.image }}
+                    className="w-full"
+                    style={{ height: 240 }}
+                />
+            ) : (
+                <View
+                    className="w-full items-center justify-center"
+                    style={{ height: 240, backgroundColor: theme.primarySubtle }}
+                >
+                    <Avatar name={doctor.name} size="xl" />
+                </View>
+            )}
 
             {/* Back Button */}
             <Pressable

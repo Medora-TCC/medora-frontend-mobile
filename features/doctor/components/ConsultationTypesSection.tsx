@@ -51,7 +51,7 @@ export const ConsultationTypesSection = ({ doctor }: ConsultationTypesSectionPro
                                 }}
                                 className="mt-1"
                             >
-                                {doctor.location}
+                                {doctor.location || "Endereço não informado"}
                             </Text>
                         </View>
                     </View>

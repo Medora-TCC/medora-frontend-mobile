@@ -11,12 +11,17 @@ type DoctorStatsSectionProps = {
 export const DoctorStatsSection = ({ doctor }: DoctorStatsSectionProps) => {
     const theme = useTheme();
 
+    // anos de experiência ainda não existem no backend; o card só aparece quando houver o dado
     const stats = [
-        {
-            label: "Anos de Experiência",
-            value: doctor.yearsOfExperience.toString(),
-            icon: Briefcase,
-        },
+        ...(doctor.yearsOfExperience != null
+            ? [
+                  {
+                      label: "Anos de Experiência",
+                      value: doctor.yearsOfExperience.toString(),
+                      icon: Briefcase,
+                  },
+              ]
+            : []),
         {
             label: "Consultas",
             value: (doctor.totalConsultations || 0).toLocaleString("pt-BR"),

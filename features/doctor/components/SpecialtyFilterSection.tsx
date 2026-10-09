@@ -1,15 +1,17 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { SPECIALTIES_MOCK } from "../data/doctors.mock";
 
 type SpecialtyFilterSectionProps = {
+    specialties: string[];
     selectedSpecialty: string;
     onSelectSpecialty: (specialty: string) => void;
 };
 
-export const SpecialtyFilterSection = ({ selectedSpecialty, onSelectSpecialty }: SpecialtyFilterSectionProps) => {
+export const SpecialtyFilterSection = ({ specialties, selectedSpecialty, onSelectSpecialty }: SpecialtyFilterSectionProps) => {
     const theme = useTheme();
+
+    if (specialties.length === 0) return null;
 
     return (
         <View className="mb-6">
@@ -25,7 +27,7 @@ export const SpecialtyFilterSection = ({ selectedSpecialty, onSelectSpecialty }:
                 className="gap-2"
                 contentContainerStyle={{ gap: 8 }}
             >
-                {SPECIALTIES_MOCK.map((specialty) => (
+                {specialties.map((specialty) => (
                     <Pressable
                         key={specialty}
                         onPress={() =>

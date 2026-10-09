@@ -1,9 +1,10 @@
 import { Doctor } from "../types/doctor";
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
 import { useTranslation } from "react-i18next";
-import { Image, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Heart, MapPin, Video } from "lucide-react-native";
 
 type DoctorCardProps = {
@@ -33,10 +34,7 @@ export const DoctorCard = ({
             {/* Header with Doctor Info */}
             <View className="p-4 flex-row items-start gap-4">
                 {/* Doctor Image */}
-                <Image
-                    source={{ uri: doctor.image }}
-                    className="w-16 h-16 rounded-full"
-                />
+                <Avatar name={doctor.name} uri={doctor.image} size="lg" />
 
                 {/* Doctor Info */}
                 <View className="flex-1">
@@ -77,34 +75,38 @@ export const DoctorCard = ({
                     </Text>
 
                     {/* Experience */}
-                    <View className="flex-row items-center gap-3 mb-2">
-                        <View className="px-2 py-1 rounded" style={{ backgroundColor: theme.successSubtle }}>
+                    {doctor.yearsOfExperience != null && (
+                        <View className="flex-row items-center gap-3 mb-2">
+                            <View className="px-2 py-1 rounded" style={{ backgroundColor: theme.successSubtle }}>
+                                <Text
+                                    style={{
+                                        color: theme.success,
+                                        fontFamily: fonts.body,
+                                        fontSize: 11,
+                                    }}
+                                >
+                                    {doctor.yearsOfExperience} anos
+                                </Text>
+                            </View>
+                        </View>
+                    )}
+
+                    {/* Location or Distance */}
+                    {(showDistance && doctor.distance != null) || doctor.location ? (
+                        <View className="flex-row items-center gap-1 mb-3">
+                            <MapPin size={12} color={theme.textSecondary} />
                             <Text
                                 style={{
-                                    color: theme.success,
+                                    color: theme.textSecondary,
                                     fontFamily: fonts.body,
                                     fontSize: 11,
                                 }}
+                                numberOfLines={1}
                             >
-                                {doctor.yearsOfExperience} years
+                                {showDistance && doctor.distance != null ? `${doctor.distance} km` : doctor.location}
                             </Text>
                         </View>
-                    </View>
-
-                    {/* Location or Distance */}
-                    <View className="flex-row items-center gap-1 mb-3">
-                        <MapPin size={12} color={theme.textSecondary} />
-                        <Text
-                            style={{
-                                color: theme.textSecondary,
-                                fontFamily: fonts.body,
-                                fontSize: 11,
-                            }}
-                            numberOfLines={1}
-                        >
-                            {showDistance && doctor.distance != null ? `${doctor.distance} km` : doctor.location}
-                        </Text>
-                    </View>
+                    ) : null}
 
                     {/* Consultation Types Icons */}
                     <View className="flex-row items-center gap-2">
