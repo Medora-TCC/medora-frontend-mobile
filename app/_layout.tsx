@@ -13,7 +13,7 @@ import {
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { useFonts } from "expo-font";
 import { router, Stack } from "expo-router";
-import { HeroUINativeProvider } from "heroui-native";
+import { HeroUINativeProvider } from "heroui-native/provider";
 import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";

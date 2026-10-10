@@ -1,5 +1,5 @@
 import { useTheme } from "@/providers/ThemeProvider";
-import { Star } from "lucide-react-native";
+import Star from "lucide-react-native/icons/star";
 import { Pressable, View } from "react-native";
 
 type StarRatingInputProps = {

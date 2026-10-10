@@ -2,7 +2,10 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Dialog } from "@/shared/components/Dialog";
 import { fonts } from "@/shared/theme/constants/fonts";
 import * as ImagePicker from "expo-image-picker";
-import { Camera, ImageIcon, LucideIcon, Trash2 } from "lucide-react-native";
+import { LucideIcon } from "lucide-react-native";
+import Camera from "lucide-react-native/icons/camera";
+import ImageIcon from "lucide-react-native/icons/image";
+import Trash2 from "lucide-react-native/icons/trash";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, Text, View } from "react-native";
 

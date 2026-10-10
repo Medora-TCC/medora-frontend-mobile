@@ -1,7 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { withBlur } from "@/shared/utils/blurOnPress";
-import { ChevronRight } from "lucide-react-native";
+import ChevronRight from "lucide-react-native/icons/chevron-right";
 import { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 

@@ -1,7 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
-import { ChevronLeft } from "lucide-react-native";
+import ChevronLeft from "lucide-react-native/icons/chevron-left";
 import { Pressable, Text, View } from "react-native";
 
 type ScreenHeaderProps = {

@@ -1,10 +1,10 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Avatar } from "@/shared/components/Avatar";
-import { Doctor } from "../types/doctor";
+import ArrowLeft from "lucide-react-native/icons/arrow-left";
+import Heart from "lucide-react-native/icons/heart";
 import { useTranslation } from "react-i18next";
 import { Image, Pressable, View } from "react-native";
-import { ArrowLeft, Heart } from "lucide-react-native";
-
+import { Doctor } from "../types/doctor";
 type DoctorHeroSectionProps = {
     doctor: Doctor;
     onBack: () => void;

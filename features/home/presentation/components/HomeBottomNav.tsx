@@ -1,6 +1,9 @@
 import { BottomNav } from "@/shared/components/BottomNav";
 import { useRouter } from "expo-router";
-import { CalendarDays, House, Stethoscope, User } from "lucide-react-native";
+import CalendarDays from "lucide-react-native/icons/calendar-days";
+import House from "lucide-react-native/icons/house";
+import Stethoscope from "lucide-react-native/icons/stethoscope";
+import User from "lucide-react-native/icons/user";
 import { useTranslation } from "react-i18next";
 
 type HomeBottomNavProps = {

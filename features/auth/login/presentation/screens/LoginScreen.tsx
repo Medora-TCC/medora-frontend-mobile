@@ -14,7 +14,9 @@ import { Logo } from "@/shared/components/Logo";
 import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { ArrowLeft, KeyRound, Mail } from "lucide-react-native";
+import ArrowLeft from "lucide-react-native/icons/arrow-left";
+import KeyRound from "lucide-react-native/icons/key-round";
+import Mail from "lucide-react-native/icons/mail";
 
 export const LoginScreen = () => {
   const router = useRouter();

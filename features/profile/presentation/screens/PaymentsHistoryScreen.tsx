@@ -1,7 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { PillTabs } from "@/shared/components/PillTabs";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { CreditCard } from "lucide-react-native";
+import CreditCard from "lucide-react-native/icons/credit-card";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, Text, View } from "react-native";

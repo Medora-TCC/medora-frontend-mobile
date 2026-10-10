@@ -1,17 +1,18 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import {
-  CalendarCheck,
-  CalendarClock,
-  CheckCircle,
-  CheckCircle2,
-  CreditCard,
-  Hourglass,
-  Play,
-  UserX,
-  XCircle,
   LucideIcon,
 } from "lucide-react-native";
+
+import CalendarCheck from "lucide-react-native/icons/calendar-check";
+import CalendarClock from "lucide-react-native/icons/calendar-clock";
+import CheckCircle2 from "lucide-react-native/icons/circle-check";
+import CheckCircle from "lucide-react-native/icons/circle-check-big";
+import XCircle from "lucide-react-native/icons/circle-x";
+import CreditCard from "lucide-react-native/icons/credit-card";
+import Hourglass from "lucide-react-native/icons/hourglass";
+import Play from "lucide-react-native/icons/play";
+import UserX from "lucide-react-native/icons/user-x";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { AppointmentStatus } from "../../types/myAppointment";

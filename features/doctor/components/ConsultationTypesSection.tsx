@@ -1,8 +1,9 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import MapPin from "lucide-react-native/icons/map-pin";
+import Video from "lucide-react-native/icons/video";
+import { Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
-import { View, Text } from "react-native";
-import { Video, MapPin } from "lucide-react-native";
 
 type ConsultationTypesSectionProps = {
     doctor: Doctor;

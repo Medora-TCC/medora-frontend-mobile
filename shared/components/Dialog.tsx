@@ -1,6 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { X } from "lucide-react-native";
+import X from "lucide-react-native/icons/x";
 import { ReactNode } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 

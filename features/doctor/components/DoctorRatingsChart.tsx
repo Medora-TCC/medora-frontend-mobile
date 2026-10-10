@@ -1,8 +1,8 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import Star from "lucide-react-native/icons/star";
+import { Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
-import { View, Text } from "react-native";
-import { Star } from "lucide-react-native";
 
 type DoctorRatingsChartProps = {
     doctor: Doctor;

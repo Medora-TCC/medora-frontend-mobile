@@ -1,8 +1,8 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import MapPin from "lucide-react-native/icons/map-pin";
+import { Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
-import { View, Text } from "react-native";
-import { MapPin } from "lucide-react-native";
 
 type DoctorInfoCardProps = {
     doctor: Doctor;

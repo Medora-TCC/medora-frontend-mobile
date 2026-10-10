@@ -13,7 +13,8 @@ import { Loading } from "@/shared/components/Loading";
 import { OtpInput } from "@/shared/components/OtpInput";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
-import { ArrowLeft, ShieldCheck } from "lucide-react-native";
+import ArrowLeft from "lucide-react-native/icons/arrow-left";
+import ShieldCheck from "lucide-react-native/icons/shield-check";
 
 const CODE_LENGTH = 6;
 

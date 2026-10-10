@@ -1,7 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Avatar } from "@/shared/components/Avatar";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { Camera } from "lucide-react-native";
+import Camera from "lucide-react-native/icons/camera";
 import { Pressable, Text, View } from "react-native";
 
 type ProfileHeroCardProps = {

@@ -1,6 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { Check } from "lucide-react-native";
+import Check from "lucide-react-native/icons/check";
 import { Pressable, Text, View } from "react-native";
 
 type Props = {

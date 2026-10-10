@@ -1,5 +1,10 @@
 import { darkTheme } from "@/shared/theme/constants/dark";
-import { Mic, MicOff, PhoneOff, Video, VideoOff, MessageCircle } from "lucide-react-native";
+import MessageCircle from "lucide-react-native/icons/message-circle";
+import Mic from "lucide-react-native/icons/mic";
+import MicOff from "lucide-react-native/icons/mic-off";
+import PhoneOff from "lucide-react-native/icons/phone-off";
+import Video from "lucide-react-native/icons/video";
+import VideoOff from "lucide-react-native/icons/video-off";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 

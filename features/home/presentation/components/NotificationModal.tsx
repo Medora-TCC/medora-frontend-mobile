@@ -2,12 +2,10 @@ import { notificationsMock } from "@/features/home/data/notifications.mock";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Dialog } from "@/shared/components/Dialog";
 import { fonts } from "@/shared/theme/constants/fonts";
-import {
-    CalendarDays,
-    CircleAlert,
-    MessageSquareMore,
-    Sparkles,
-} from "lucide-react-native";
+import CalendarDays from "lucide-react-native/icons/calendar-days";
+import CircleAlert from "lucide-react-native/icons/circle-alert";
+import MessageSquareMore from "lucide-react-native/icons/message-square-more";
+import Sparkles from "lucide-react-native/icons/sparkles";
 import { FlatList, Text, View } from "react-native";
 
 type NotificationModalProps = {

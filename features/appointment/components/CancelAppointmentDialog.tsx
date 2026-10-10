@@ -2,7 +2,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Dialog } from "@/shared/components/Dialog";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { AlertTriangle } from "lucide-react-native";
+import AlertTriangle from "lucide-react-native/icons/triangle-alert";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { MyAppointment } from "../types/myAppointment";

@@ -1,18 +1,16 @@
 import { router } from "expo-router";
-import {
-    Activity,
-    Bone,
-    Brain,
-    Cross,
-    Ear,
-    Eye,
-    Heart,
-    HeartPulse,
-    Scissors,
-    ShieldPlus,
-    Stethoscope,
-    Thermometer,
-} from "lucide-react-native";
+import Activity from "lucide-react-native/icons/activity";
+import Bone from "lucide-react-native/icons/bone";
+import Brain from "lucide-react-native/icons/brain";
+import Cross from "lucide-react-native/icons/cross";
+import Ear from "lucide-react-native/icons/ear";
+import Eye from "lucide-react-native/icons/eye";
+import Heart from "lucide-react-native/icons/heart";
+import HeartPulse from "lucide-react-native/icons/heart-pulse";
+import Scissors from "lucide-react-native/icons/scissors";
+import ShieldPlus from "lucide-react-native/icons/shield-plus";
+import Stethoscope from "lucide-react-native/icons/stethoscope";
+import Thermometer from "lucide-react-native/icons/thermometer";
 import { SpecialtyItem } from "../types/SpecialtyItem";
 
 // Mapeamento de especialidades da home para os nomes cadastrados no backend (já formatados)

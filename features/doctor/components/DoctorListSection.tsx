@@ -1,7 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import X from "lucide-react-native/icons/x";
 import { Pressable, Text, View } from "react-native";
-import { X } from "lucide-react-native";
 import { Doctor } from "../types/doctor";
 import { DoctorCard } from "./DoctorCard";
 
