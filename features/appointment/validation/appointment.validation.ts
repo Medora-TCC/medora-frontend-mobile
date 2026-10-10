@@ -5,6 +5,8 @@ import {
 } from "@/shared/validators/isValidCard";
 
 import { PaymentMethod } from "@/shared/types/payment";
+import { detectCardBrand } from "../utils/cardBrand";
+import { isValidCPF } from "@/shared/validators/isValidCPF";
 
 import {
   AppointmentPaymentData,
@@ -34,7 +36,7 @@ export const validatePayment = (
 
   if (!data.cardNumber) {
     errors.cardNumber = t("appointment.errors.required");
-  } else if (!isValidCardNumber(data.cardNumber)) {
+  } else if (!isValidCardNumber(data.cardNumber) || !detectCardBrand(data.cardNumber)) {
     errors.cardNumber = t("appointment.errors.invalidCard");
   }
 
@@ -42,6 +44,12 @@ export const validatePayment = (
     errors.cardHolder = t("appointment.errors.required");
   } else if (data.cardHolder.trim().length < 3) {
     errors.cardHolder = t("appointment.errors.invalidCardHolder");
+  }
+
+  if (!data.cardholderCpf) {
+    errors.cardholderCpf = t("appointment.errors.required");
+  } else if (!isValidCPF(data.cardholderCpf)) {
+    errors.cardholderCpf = t("appointment.errors.invalidCpf");
   }
 
   if (!data.expirationDate) {

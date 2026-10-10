@@ -32,14 +32,14 @@
 
     "payment": {
       "title": "Payment",
-      "subtitle": "Choose how you'd like to pay for the appointment.",
+      "subtitle": "Enter your credit card details.",
       "card": "Card",
-      "pix": "PIX",
       "cardNumber": "Card number",
       "cardHolder": "Cardholder name",
       "expiration": "Expiration",
       "cvv": "CVV",
-      "pixInfo": "The PIX QR code will be generated after confirmation."
+      "cardholderCpf": "Cardholder CPF",
+      "chargeInfo": "You are only charged when the doctor confirms the appointment. If they decline, nothing is charged."
     },
 
     "confirmation": {
@@ -56,7 +56,16 @@
       "invalidExpiration": "Invalid or expired date",
       "invalidCVV": "Invalid CVV",
       "slotTaken": "This time was just taken. Please pick another one.",
-      "submit": "Could not book the appointment. Please try again."
+      "submit": "Could not book the appointment. Please try again.",
+      "invalidCpf": "Invalid CPF",
+      "cardRejected": "We could not validate the card. Check the details and try again.",
+      "cardUnavailable": "We could not validate the card right now. Please try again shortly.",
+      "paymentDeclined": "The payment was not authorized. Check the card details or try another card.",
+      "paymentNotPayable": "This appointment is not awaiting payment.",
+      "paymentNotFound": "Appointment not found.",
+      "paymentInvalid": "The payment details are invalid. Check them and try again.",
+      "paymentUncertain": "We could not confirm the payment. Check My Appointments before trying again.",
+      "missingDoctor": "Choose a doctor to book."
     }
   },
 
@@ -84,7 +93,13 @@
       "joinRoom": "Join room",
       "rate": "Rate appointment",
       "editRating": "Edit rating",
-      "details": "Details"
+      "details": "Details",
+      "pay": "Pay for appointment"
+    },
+
+    "pay": {
+      "title": "Pay for appointment",
+      "confirm": "Pay"
     },
 
     "detail": {
@@ -103,7 +118,8 @@
         "joinRoom": "Join room",
         "rate": "Rate appointment",
         "editRating": "Edit rating",
-        "cancel": "Cancel appointment"
+        "cancel": "Cancel appointment",
+        "pay": "Pay for appointment"
       }
     },
 
@@ -123,6 +139,7 @@
     "cancelDialog": {
       "title": "Cancel appointment?",
       "policy": "You can cancel up to 24 hours before the appointment. After that, it can no longer be cancelled in the app.",
+      "refundInfo": "If you already paid, the hold is released or the amount is refunded.",
       "bodyBefore": "You are cancelling the appointment with ",
       "bodyAfter": " on {{date}} at {{time}}.",
       "keep": "Keep",

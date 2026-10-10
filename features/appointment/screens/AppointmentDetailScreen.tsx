@@ -20,7 +20,7 @@ import { AppointmentStatusBadge } from "../components/list/AppointmentStatusBadg
 import { useCancelAppointment } from "../hooks/useCancelAppointment";
 import { useMyAppointments } from "../hooks/useMyAppointments";
 import { ConsultationType } from "../types/appointment";
-import { AppointmentStatus, isScheduledStatus } from "../types/myAppointment";
+import { AppointmentStatus, canJoinRoomStatus, isPayableStatus } from "../types/myAppointment";
 
 export const AppointmentDetailScreen = () => {
   const theme = useTheme();
@@ -75,7 +75,9 @@ export const AppointmentDetailScreen = () => {
 
   const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
   const canCancel = !!appointment.cancellable;
-  const canJoinRoom = isScheduledStatus(appointment.status) && isOnline;
+  // só entra na sala quem tem a consulta confirmada, ou seja, paga e aceita pelo médico
+  const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status);
+  const canPay = isOnline && isPayableStatus(appointment.status);
   const canRate = appointment.status === AppointmentStatus.Completed;
 
   const handleSubmitRating = (_id: string, rating: number) => {
@@ -226,6 +228,15 @@ export const AppointmentDetailScreen = () => {
         )}
 
         <View className="gap-3 mt-2">
+          {canPay && (
+            <Button
+              title={t("myAppointments.detail.actions.pay")}
+              onPress={() =>
+                router.push({ pathname: "/(appointment)/pay", params: { id: appointment.id } } as never)
+              }
+              variant="primary"
+            />
+          )}
           {canJoinRoom && (
             <Button
               title={t("myAppointments.detail.actions.joinRoom")}

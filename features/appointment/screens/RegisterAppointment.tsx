@@ -1,7 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Stepper } from "@/shared/components/Stepper";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -13,10 +13,10 @@ import {
   View,
 } from "react-native";
 
-import { DEMO_DOCTOR_ID } from "@/shared/demo/seed";
 import { fonts } from "@/shared/theme/constants/fonts";
 
 import { isSlotTaken, scheduleAppointment } from "../api/appointments";
+import { payAppointment } from "../api/payment";
 
 import { StepConfirmation } from "../components/steps/StepConfirmation";
 import { StepPayment } from "../components/steps/StepPayment";
@@ -24,6 +24,7 @@ import { StepSchedule } from "../components/steps/StepSchedule";
 
 import { useRegisterAppointmentForm } from "../hooks/useRegisterAppointmentForm";
 import { ConsultationType } from "../types/appointment";
+import { cardPaymentErrorKey, tokenizeCard } from "../utils/cardPayment";
 
 type StepKey = "schedule" | "payment" | "confirmation";
 
@@ -32,11 +33,14 @@ export const RegisterAppointmentScreen = () => {
   const router = useRouter();
   const { t } = useTranslation("appointments");
 
-  // TODO: usar o doctorId que vem da tela do médico quando existir listagem real.
-  const doctorId = DEMO_DOCTOR_ID;
+  // o médico vem da tela de busca ou do detalhe
+  const params = useLocalSearchParams<{ doctorId?: string; doctorName?: string }>();
+  const doctorId = params.doctorId ?? "";
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | undefined>();
+  // depois de agendar, uma nova tentativa de pagamento não pode agendar de novo
+  const [createdAppointmentId, setCreatedAppointmentId] = useState<number | undefined>();
 
   const {
     currentStep,
@@ -89,26 +93,49 @@ export const RegisterAppointmentScreen = () => {
   const handleBack = () => {
     setSubmitError(undefined);
 
-    if (currentStep === 0) {
+    // a consulta já existe: mudar o horário agora criaria outra; o pagamento segue em Minhas Consultas
+    if (createdAppointmentId !== undefined) {
+      router.replace("/(appointment)/list");
+    } else if (currentStep === 0) {
       router.back();
     } else {
       prevStep();
     }
   };
 
-  // pagamento e lembrete ainda não existem no backend: só o horário é enviado
+  // o lembrete ainda não existe no backend; o pagamento só vale para teleconsulta
   const handleSubmit = async () => {
     if (!schedule.selectedDate || !schedule.selectedTime) return;
 
     setIsSubmitting(true);
 
     try {
-      await scheduleAppointment({
-        doctorId,
-        date: schedule.selectedDate,
-        time: schedule.selectedTime,
-        consultationType: schedule.consultationType,
-      });
+      // 1) o cartão é tokenizado antes de reservar o horário: dado inválido não deixa consulta pendente
+      const card = isTelemedicine ? await tokenizeCard(payment) : undefined;
+
+      // 2) o horário, uma única vez
+      let appointmentId = createdAppointmentId;
+
+      if (appointmentId === undefined) {
+        const output = await scheduleAppointment({
+          doctorId,
+          date: schedule.selectedDate,
+          time: schedule.selectedTime,
+          consultationType: schedule.consultationType,
+        });
+
+        appointmentId = output.appointmentId;
+        setCreatedAppointmentId(appointmentId);
+      }
+
+      // 3) a reserva no cartão; o valor só é cobrado quando o médico confirmar
+      if (card) {
+        await payAppointment(appointmentId, {
+          token: card.token,
+          paymentMethodId: card.brand,
+          installments: Number.parseInt(payment.installments, 10) || 1,
+        });
+      }
 
       router.replace("/(appointment)/list");
     } catch (error) {
@@ -119,11 +146,30 @@ export const RegisterAppointmentScreen = () => {
         return;
       }
 
-      setSubmitError(t("appointment.errors.submit"));
+      setSubmitError(t(cardPaymentErrorKey(error)));
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  if (!doctorId) {
+    return (
+      <View
+        className="flex-1 items-center justify-center px-6"
+        style={{ backgroundColor: theme.surfaceAlt }}
+      >
+        <Text
+          className="text-lg text-center"
+          style={{ color: theme.textPrimary, fontFamily: fonts.headingSemiBold }}
+        >
+          {t("appointment.errors.missingDoctor")}
+        </Text>
+        <View className="mt-4 w-full max-w-xs">
+          <Button title={t("appointment.actions.back")} onPress={() => router.back()} variant="secondary" />
+        </View>
+      </View>
+    );
+  }
 
   return (
     <KeyboardAvoidingView
@@ -138,6 +184,15 @@ export const RegisterAppointmentScreen = () => {
         >
           {t("appointment.title")}
         </Text>
+
+        {!!params.doctorName && (
+          <Text
+            className="text-sm text-center mb-4 -mt-2"
+            style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+          >
+            {params.doctorName}
+          </Text>
+        )}
 
         <Stepper steps={steps} currentStep={safeStep} />
       </View>

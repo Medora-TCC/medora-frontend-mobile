@@ -41,6 +41,10 @@ export const AppointmentListScreen = () => {
     router.push({ pathname: "/(appointment)/[id]", params: { id } } as never);
   };
 
+  const handlePay = (id: string) => {
+    router.push({ pathname: "/(appointment)/pay", params: { id } } as never);
+  };
+
   const handleJoinRoom = () => {
     router.push("/(appointment)/teleconsultation" as never);
   };
@@ -125,6 +129,7 @@ export const AppointmentListScreen = () => {
               appointment={a}
               onPress={() => handleOpenDetails(a.id)}
               onJoinRoom={handleJoinRoom}
+              onPay={() => handlePay(a.id)}
               onRate={
                 a.status === AppointmentStatus.Completed ? () => setRateTarget(a) : undefined
               }

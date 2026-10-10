@@ -32,14 +32,14 @@
 
     "payment": {
       "title": "Pagamento",
-      "subtitle": "Escolha como deseja pagar pela consulta.",
+      "subtitle": "Informe os dados do cartão de crédito.",
       "card": "Cartão",
-      "pix": "PIX",
       "cardNumber": "Número do cartão",
       "cardHolder": "Nome no cartão",
       "expiration": "Validade",
       "cvv": "CVV",
-      "pixInfo": "O QR Code do PIX será gerado após a confirmação."
+      "cardholderCpf": "CPF do titular",
+      "chargeInfo": "O valor só é cobrado quando o médico confirmar a consulta. Se ele recusar, nada é cobrado."
     },
 
     "confirmation": {
@@ -56,7 +56,16 @@
       "invalidExpiration": "Validade inválida ou expirada",
       "invalidCVV": "CVV inválido",
       "slotTaken": "Esse horário acabou de ser ocupado. Escolha outro.",
-      "submit": "Não foi possível agendar. Tente novamente."
+      "submit": "Não foi possível agendar. Tente novamente.",
+      "invalidCpf": "CPF inválido",
+      "cardRejected": "Não foi possível validar o cartão. Confira os dados e tente novamente.",
+      "cardUnavailable": "Não foi possível validar o cartão agora. Tente novamente em instantes.",
+      "paymentDeclined": "O pagamento não foi autorizado. Confira os dados do cartão ou tente outro cartão.",
+      "paymentNotPayable": "Esta consulta não está aguardando pagamento.",
+      "paymentNotFound": "Consulta não encontrada.",
+      "paymentInvalid": "Os dados do pagamento são inválidos. Confira e tente novamente.",
+      "paymentUncertain": "Não conseguimos confirmar o pagamento. Veja em Minhas Consultas antes de tentar de novo.",
+      "missingDoctor": "Escolha um médico para agendar."
     }
   },
 
@@ -84,7 +93,13 @@
       "joinRoom": "Entrar na sala",
       "rate": "Avaliar consulta",
       "editRating": "Editar avaliação",
-      "details": "Detalhes"
+      "details": "Detalhes",
+      "pay": "Pagar consulta"
+    },
+
+    "pay": {
+      "title": "Pagar consulta",
+      "confirm": "Pagar"
     },
 
     "detail": {
@@ -103,7 +118,8 @@
         "joinRoom": "Entrar na sala",
         "rate": "Avaliar consulta",
         "editRating": "Editar avaliação",
-        "cancel": "Cancelar consulta"
+        "cancel": "Cancelar consulta",
+        "pay": "Pagar consulta"
       }
     },
 
@@ -123,6 +139,7 @@
     "cancelDialog": {
       "title": "Cancelar consulta?",
       "policy": "O cancelamento pode ser feito até 24 horas antes da consulta. Depois disso, não é mais possível cancelar pelo app.",
+      "refundInfo": "Se você já pagou, a reserva é liberada ou o valor é devolvido.",
       "bodyBefore": "Você está cancelando a consulta com ",
       "bodyAfter": " em {{date}} às {{time}}.",
       "keep": "Manter",
