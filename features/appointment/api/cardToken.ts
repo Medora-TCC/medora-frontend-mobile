@@ -26,13 +26,21 @@ export type CardTokenInput = {
 
 const onlyDigits = (value: string) => value.replaceAll(/\D/g, "");
 
+// Só em desenvolvimento, e nunca com dados do cartão: ajuda a separar chave ausente, rede e recusa.
+const debug = (message: string) => {
+  if (__DEV__) console.warn(`[card-token] ${message}`);
+};
+
 /**
  * Gera o token de uso único do cartão. Nada do que é digitado é guardado nem registrado em log.
  */
 export async function createCardToken(input: CardTokenInput): Promise<string> {
   const publicKey = process.env.EXPO_PUBLIC_MP_PUBLIC_KEY;
 
-  if (!publicKey) throw new CardTokenError("notConfigured");
+  if (!publicKey) {
+    debug("EXPO_PUBLIC_MP_PUBLIC_KEY não está no bundle. Reinicie o Expo com: npx expo start -c");
+    throw new CardTokenError("notConfigured");
+  }
 
   const [month, year] = input.expirationDate.split("/");
 
@@ -57,20 +65,25 @@ export async function createCardToken(input: CardTokenInput): Promise<string> {
       }),
       signal: controller.signal,
     });
-  } catch {
+  } catch (error) {
+    debug(`sem resposta do Mercado Pago (${error instanceof Error ? error.name : "erro"}). Confira a internet do aparelho.`);
     throw new CardTokenError("network");
   } finally {
     clearTimeout(timeout);
   }
 
   if (!response.ok) {
+    debug(`o Mercado Pago respondeu HTTP ${response.status}`);
     // 4xx: dados do cartão recusados pelo Mercado Pago; qualquer outro erro é do lado deles
     throw new CardTokenError(response.status >= 400 && response.status < 500 ? "invalidCard" : "network");
   }
 
   const body = (await response.json().catch(() => null)) as { id?: string } | null;
 
-  if (!body?.id) throw new CardTokenError("network");
+  if (!body?.id) {
+    debug("resposta do Mercado Pago sem o token");
+    throw new CardTokenError("network");
+  }
 
   return body.id;
 }
