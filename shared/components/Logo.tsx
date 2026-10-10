@@ -1,5 +1,5 @@
 import { useTheme } from "@/providers/ThemeProvider";
-import LogoIcon from "@/shared/assets/icons/logo-icon.svg";
+import Activity from "lucide-react-native/icons/activity";
 import { View } from "react-native";
 
 export const Logo = ({ size = 64 }: { size?: number }) => {
@@ -14,11 +14,7 @@ export const Logo = ({ size = 64 }: { size?: number }) => {
         backgroundColor: theme.primary,
       }}
     >
-      <LogoIcon
-        width={size * 0.8}
-        height={size * 0.8}
-        fill={theme.textInverse}
-      />
+      <Activity size={size * 0.6} color={theme.textInverse} strokeWidth={2} />
     </View>
   );
 };

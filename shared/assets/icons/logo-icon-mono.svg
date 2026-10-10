@@ -1,37 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!--
-    Medora — Icon Solo (Monocromatico)
-    Para impressao P&B, marcas d'agua
-  -->
-  <path
-    fill-rule="evenodd"
-    clip-rule="evenodd"
-    fill="#1E293B"
-    d="
-      M 20,4
-      L 44,4
-      Q 56,4 56,16
-      L 56,32
-      Q 56,48 37,56
-      A 6,5 0 0 1 27,56
-      Q 8,48 8,32
-      L 8,16
-      Q 8,4 20,4
-      Z
-
-      M 27,18
-      L 37,18
-      L 37,25
-      L 44,25
-      L 44,35
-      L 37,35
-      L 37,42
-      L 27,42
-      L 27,35
-      L 20,35
-      L 20,25
-      L 27,25
-      Z
-    "
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Medora — Icon Solo (Monocromatico) (icone Activity, mesmo do Header do web) -->
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
 </svg>
