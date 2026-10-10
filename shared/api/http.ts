@@ -9,6 +9,15 @@ const OMIT_COOKIES = "omit" as const;
 
 const REQUEST_TIMEOUT_MS = 10_000;
 
+// Sem timeout, o fetch no Android (OkHttp) pode ficar pendurado para sempre quando a API está
+// inacessível, prendendo o app (no splash, por exemplo).
+function fetchWithTimeout(url: string, init: RequestInit, timeoutMs: number = REQUEST_TIMEOUT_MS): Promise<Response> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+
+  return fetch(url, { ...init, signal: controller.signal }).finally(() => clearTimeout(timeout));
+}
+
 export class ApiError extends Error {
   readonly status: number;
   readonly body: unknown;
@@ -27,6 +36,8 @@ type RequestOptions = {
   query?: Record<string, string | number | undefined>;
   auth?: boolean;
   token?: string;
+  // padrão de 10s; chamadas que o servidor pode concluir depois do cliente desistir (pagamento) pedem mais
+  timeoutMs?: number;
 };
 
 type SessionTokens = { accessToken: string; refreshToken: string };
@@ -57,18 +68,12 @@ export function refreshSession(): Promise<string> {
 
     if (!refreshToken) throw new ApiError(401, null);
 
-    // Sem timeout, o fetch no Android (OkHttp) pode ficar pendurado para sempre
-    // quando a API está inacessível, prendendo o app no splash.
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-    const response = await fetch(`${BASE_URL}${REFRESH_PATH}`, {
+    const response = await fetchWithTimeout(`${BASE_URL}${REFRESH_PATH}`, {
       method: "POST",
       credentials: OMIT_COOKIES,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refreshToken }),
-      signal: controller.signal,
-    }).finally(() => clearTimeout(timeout));
+    });
 
     if (!response.ok) {
       throw new ApiError(response.status, await response.json().catch(() => null));
@@ -87,7 +92,7 @@ export function refreshSession(): Promise<string> {
 }
 
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { method = "GET", body, query, auth = true, token } = options;
+  const { method = "GET", body, query, auth = true, token, timeoutMs } = options;
 
   const params = Object.entries(query ?? {})
     .filter(([, value]) => value !== undefined)
@@ -97,15 +102,19 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   const url = `${BASE_URL}${path}${params ? `?${params}` : ""}`;
 
   const send = (bearer: string | null) =>
-    fetch(url, {
-      method,
-      credentials: OMIT_COOKIES,
-      headers: {
-        "Content-Type": "application/json",
-        ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}),
+    fetchWithTimeout(
+      url,
+      {
+        method,
+        credentials: OMIT_COOKIES,
+        headers: {
+          "Content-Type": "application/json",
+          ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}),
+        },
+        body: body === undefined ? undefined : JSON.stringify(body),
       },
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
+      timeoutMs,
+    );
 
   let response = await send(token ?? (auth ? getAccessToken() : null));
 
