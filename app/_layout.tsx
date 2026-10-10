@@ -13,7 +13,7 @@ import {
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { useFonts } from "expo-font";
 import { router, Stack } from "expo-router";
-import { HeroUINativeProvider } from "heroui-native";
+import { HeroUINativeProvider } from "heroui-native/provider";
 import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
@@ -38,14 +38,15 @@ function SessionTimeoutShell({ children }: Readonly<{ children: React.ReactNode 
 }
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     PlusJakartaSans_700Bold,
     PlusJakartaSans_600SemiBold,
     Inter_400Regular,
     Inter_600SemiBold,
   });
 
-  if (!fontsLoaded) {
+  // Se a fonte falhar, segue com a fonte do sistema em vez de travar no splash.
+  if (!fontsLoaded && !fontError) {
     return <SplashScreen />;
   }
 

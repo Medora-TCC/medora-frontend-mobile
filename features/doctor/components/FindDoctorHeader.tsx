@@ -1,8 +1,8 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { TopBar } from "@/shared/components/TopBar";
 import { fonts } from "@/shared/theme/constants/fonts";
+import Sliders from "lucide-react-native/icons/sliders-vertical";
 import { useTranslation } from "react-i18next";
-import { Sliders } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 
 type FindDoctorHeaderProps = {

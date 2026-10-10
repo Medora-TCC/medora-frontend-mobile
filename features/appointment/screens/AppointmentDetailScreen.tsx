@@ -4,15 +4,13 @@ import { Button } from "@/shared/components/Button";
 import { Loading } from "@/shared/components/Loading";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import {
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  FileText,
-  MapPin,
-  Video,
-} from "lucide-react-native";
+import CalendarDays from "lucide-react-native/icons/calendar-days";
+import ChevronLeft from "lucide-react-native/icons/chevron-left";
+import ChevronRight from "lucide-react-native/icons/chevron-right";
+import Clock from "lucide-react-native/icons/clock";
+import FileText from "lucide-react-native/icons/file-text";
+import MapPin from "lucide-react-native/icons/map-pin";
+import Video from "lucide-react-native/icons/video";
 import { ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";

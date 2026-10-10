@@ -1,6 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Input } from "@/shared/components/Input";
-import { Search } from "lucide-react-native";
+import Search from "lucide-react-native/icons/search";
 import { TextInputProps } from "react-native";
 
 type HomeSearchBarProps = {

@@ -1,11 +1,13 @@
-import { Doctor } from "../types/doctor";
 import { useTheme } from "@/providers/ThemeProvider";
-import { fonts } from "@/shared/theme/constants/fonts";
 import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
+import { fonts } from "@/shared/theme/constants/fonts";
+import Heart from "lucide-react-native/icons/heart";
+import MapPin from "lucide-react-native/icons/map-pin";
+import Video from "lucide-react-native/icons/video";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
-import { Heart, MapPin, Video } from "lucide-react-native";
+import { Doctor } from "../types/doctor";
 
 type DoctorCardProps = {
     doctor: Doctor;

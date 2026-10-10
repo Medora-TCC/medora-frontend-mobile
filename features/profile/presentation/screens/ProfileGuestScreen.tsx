@@ -3,7 +3,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
-import { UserRound } from "lucide-react-native";
+import UserRound from "lucide-react-native/icons/user-round";
 import { Text, View } from "react-native";
 
 export const ProfileGuestScreen = () => {

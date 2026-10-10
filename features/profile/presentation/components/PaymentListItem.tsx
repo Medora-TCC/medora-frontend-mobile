@@ -1,6 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { CreditCard, QrCode } from "lucide-react-native";
+import CreditCard from "lucide-react-native/icons/credit-card";
+import QrCode from "lucide-react-native/icons/qr-code";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { Payment, PaymentMethod } from "../../types/payment";

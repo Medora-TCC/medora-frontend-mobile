@@ -5,7 +5,10 @@ import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
-import { CalendarDays, Clock, MapPin, Video } from "lucide-react-native";
+import CalendarDays from "lucide-react-native/icons/calendar-days";
+import Clock from "lucide-react-native/icons/clock";
+import MapPin from "lucide-react-native/icons/map-pin";
+import Video from "lucide-react-native/icons/video";
 import { Text, View } from "react-native";
 
 type HomeUpcomingAppointmentCardProps = {

@@ -6,7 +6,7 @@ import { NotificationModal } from "@/features/home/presentation/components/Notif
 import { usePatient } from "@/features/profile/state/PatientProvider";
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { Bell } from "lucide-react-native";
+import Bell from "lucide-react-native/icons/bell";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";

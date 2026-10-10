@@ -7,6 +7,8 @@ export const REFRESH_PATH = "/api/auth/refresh";
 
 const OMIT_COOKIES = "omit" as const;
 
+const REQUEST_TIMEOUT_MS = 10_000;
+
 export class ApiError extends Error {
   readonly status: number;
   readonly body: unknown;
@@ -55,12 +57,18 @@ export function refreshSession(): Promise<string> {
 
     if (!refreshToken) throw new ApiError(401, null);
 
+    // Sem timeout, o fetch no Android (OkHttp) pode ficar pendurado para sempre
+    // quando a API está inacessível, prendendo o app no splash.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
     const response = await fetch(`${BASE_URL}${REFRESH_PATH}`, {
       method: "POST",
       credentials: OMIT_COOKIES,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refreshToken }),
-    });
+      signal: controller.signal,
+    }).finally(() => clearTimeout(timeout));
 
     if (!response.ok) {
       throw new ApiError(response.status, await response.json().catch(() => null));

@@ -1,7 +1,8 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Input } from "@/shared/components/Input";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { Send, X } from "lucide-react-native";
+import Send from "lucide-react-native/icons/send";
+import X from "lucide-react-native/icons/x";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {

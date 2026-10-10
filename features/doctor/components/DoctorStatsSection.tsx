@@ -1,8 +1,9 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import Briefcase from "lucide-react-native/icons/briefcase";
+import Users from "lucide-react-native/icons/users";
+import { Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
-import { View, Text } from "react-native";
-import { Briefcase, Users } from "lucide-react-native";
 
 type DoctorStatsSectionProps = {
     doctor: Doctor;
