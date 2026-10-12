@@ -5,6 +5,7 @@ import { fonts } from "@/shared/theme/constants/fonts";
 import AlertTriangle from "lucide-react-native/icons/triangle-alert";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
+import { ConsultationType } from "../types/appointment";
 import { MyAppointment } from "../types/myAppointment";
 
 type Props = {
@@ -77,6 +78,15 @@ export const CancelAppointmentDialog = ({
           time: appointment.time,
         })}
       </Text>
+
+      {appointment.consultationType === ConsultationType.TELEMEDICINE && (
+        <Text
+          className="text-sm mt-3"
+          style={{ color: theme.textSecondary, fontFamily: fonts.body, lineHeight: 20 }}
+        >
+          {t("myAppointments.cancelDialog.refundInfo")}
+        </Text>
+      )}
 
       {!!error && (
         <Text

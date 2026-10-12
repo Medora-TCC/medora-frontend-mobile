@@ -1,9 +1,7 @@
 import {
-  AppointmentPaymentData,
   AppointmentScheduleData,
   ConsultationType,
 } from "@/features/appointment/types/appointment";
-import { PaymentMethod } from "@/shared/types/payment";
 
 export const DEMO_REGISTER = {
   personalData: {
@@ -33,13 +31,4 @@ export const DEMO_REGISTER = {
 
 export const DEMO_SCHEDULE: AppointmentScheduleData = {
   consultationType: ConsultationType.IN_PERSON,
-};
-
-export const DEMO_PAYMENT: AppointmentPaymentData = {
-  paymentMethod: PaymentMethod.CARD,
-  cardNumber: "4111 1111 1111 1111",
-  cardHolder: "ANA CAROLINA SOUZA",
-  expirationDate: "12/30",
-  cvv: "123",
-  installments: "1",
 };

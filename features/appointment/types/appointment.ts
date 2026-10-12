@@ -16,6 +16,8 @@ export type AppointmentPaymentData = {
 
   cardNumber: string;
   cardHolder: string;
+  // CPF do titular: o Mercado Pago exige para tokenizar o cartão
+  cardholderCpf: string;
   expirationDate: string;
   cvv: string;
 

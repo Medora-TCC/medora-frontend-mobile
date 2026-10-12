@@ -8,13 +8,12 @@ import { Input } from "@/shared/components/Input";
 import { fonts } from "@/shared/theme/constants/fonts";
 import {
   maskCardNumber,
+  maskCPF,
   maskCVV,
   maskExpiration,
 } from "@/shared/utils/masks";
 
-import { PaymentMethod } from "@/shared/types/payment";
 import { AppointmentPaymentData } from "../../types/appointment";
-import { PaymentMethodSelector } from "../PaymentMethodSelector";
 
 type Props = {
   data: AppointmentPaymentData;
@@ -40,73 +39,79 @@ export const StepPayment = ({ data, onChange, errors }: Props) => {
         {t("appointment.payment.title")}
       </Text>
 
-      <Text className="text-sm mb-6" style={{ color: theme.textSecondary }}>
+      <Text className="text-sm mb-4" style={{ color: theme.textSecondary }}>
         {t("appointment.payment.subtitle")}
       </Text>
 
-      <PaymentMethodSelector
-        value={data.paymentMethod}
-        onChange={setField("paymentMethod")}
-      />
+      <InfoBanner text={t("appointment.payment.chargeInfo")} />
 
-      {data.paymentMethod === PaymentMethod.CARD && (
-        <View className="mt-4">
-          <FormField
-            label={t("appointment.payment.cardNumber")}
-            error={errors.cardNumber}
-          >
-            <Input
-              value={data.cardNumber}
-              onChangeText={(v) => setField("cardNumber")(maskCardNumber(v))}
-              keyboardType="numeric"
-            />
-          </FormField>
+      <View className="mt-4">
+        <FormField
+          label={t("appointment.payment.cardNumber")}
+          error={errors.cardNumber}
+        >
+          <Input
+            value={data.cardNumber}
+            onChangeText={(v) => setField("cardNumber")(maskCardNumber(v))}
+            keyboardType="numeric"
+            autoComplete="cc-number"
+          />
+        </FormField>
 
-          <FormField
-            label={t("appointment.payment.cardHolder")}
-            error={errors.cardHolder}
-          >
-            <Input
-              value={data.cardHolder}
-              onChangeText={setField("cardHolder")}
-              autoCapitalize="characters"
-            />
-          </FormField>
+        <FormField
+          label={t("appointment.payment.cardHolder")}
+          error={errors.cardHolder}
+        >
+          <Input
+            value={data.cardHolder}
+            onChangeText={setField("cardHolder")}
+            autoCapitalize="characters"
+            autoComplete="cc-name"
+          />
+        </FormField>
 
-          <View className="flex-row gap-2">
-            <View className="flex-1">
-              <FormField
-                label={t("appointment.payment.expiration")}
-                error={errors.expirationDate}
-              >
-                <Input
-                  value={data.expirationDate}
-                  onChangeText={(v) => setField("expirationDate")(maskExpiration(v))}
-                  keyboardType="numeric"
-                />
-              </FormField>
-            </View>
+        <FormField
+          label={t("appointment.payment.cardholderCpf")}
+          error={errors.cardholderCpf}
+        >
+          <Input
+            value={data.cardholderCpf}
+            onChangeText={(v) => setField("cardholderCpf")(maskCPF(v))}
+            keyboardType="numeric"
+          />
+        </FormField>
 
-            <View className="flex-1">
-              <FormField
-                label={t("appointment.payment.cvv")}
-                error={errors.cvv}
-              >
-                <Input
-                  value={data.cvv}
-                  onChangeText={(v) => setField("cvv")(maskCVV(v))}
-                  keyboardType="numeric"
-                  secureTextEntry
-                />
-              </FormField>
-            </View>
+        <View className="flex-row gap-2">
+          <View className="flex-1">
+            <FormField
+              label={t("appointment.payment.expiration")}
+              error={errors.expirationDate}
+            >
+              <Input
+                value={data.expirationDate}
+                onChangeText={(v) => setField("expirationDate")(maskExpiration(v))}
+                keyboardType="numeric"
+                autoComplete="cc-exp"
+              />
+            </FormField>
+          </View>
+
+          <View className="flex-1">
+            <FormField
+              label={t("appointment.payment.cvv")}
+              error={errors.cvv}
+            >
+              <Input
+                value={data.cvv}
+                onChangeText={(v) => setField("cvv")(maskCVV(v))}
+                keyboardType="numeric"
+                secureTextEntry
+                autoComplete="cc-csc"
+              />
+            </FormField>
           </View>
         </View>
-      )}
-
-      {data.paymentMethod === PaymentMethod.PIX && (
-        <InfoBanner text={t("appointment.payment.pixInfo")} />
-      )}
+      </View>
     </View>
   );
 };

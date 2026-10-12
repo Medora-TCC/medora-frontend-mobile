@@ -18,9 +18,21 @@ import {
 } from "../types/appointment";
 import { addDays, toIsoDate } from "../utils/date";
 
-import { DEMO_PAYMENT, DEMO_SCHEDULE } from "@/shared/demo/seed"; // DEMO: pré-preenchido p/ vídeo — reverter/gate depois
+import { DEMO_SCHEDULE } from "@/shared/demo/seed"; // DEMO: pré-preenchido p/ vídeo — reverter/gate depois
+import { PaymentMethod } from "@/shared/types/payment";
 
 export type AvailabilityStatus = "loading" | "ready" | "error";
+
+// o cartão nunca vem preenchido: os dados são digitados a cada pagamento e descartados depois
+export const EMPTY_PAYMENT: AppointmentPaymentData = {
+  paymentMethod: PaymentMethod.CARD,
+  cardNumber: "",
+  cardHolder: "",
+  cardholderCpf: "",
+  expirationDate: "",
+  cvv: "",
+  installments: "1",
+};
 
 const upcomingOnly = (days: DayAvailability[], now: number): DayAvailability[] =>
   days
@@ -48,10 +60,10 @@ const reconcileSelection = (
 export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId: string) => {
   const [currentStep, setCurrentStep] = useState(0);
 
-  // DEMO: states iniciam com os dados-semente (reverter depois do vídeo)
+  // DEMO: o horário inicia com o dado-semente (reverter depois do vídeo)
   const [schedule, setSchedule] = useState<AppointmentScheduleData>({ ...DEMO_SCHEDULE });
 
-  const [payment, setPayment] = useState<AppointmentPaymentData>({ ...DEMO_PAYMENT });
+  const [payment, setPayment] = useState<AppointmentPaymentData>({ ...EMPTY_PAYMENT });
 
   const [confirmation, setConfirmation] = useState<AppointmentConfirmationData>({
     enableReminder: true,
@@ -67,6 +79,11 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
   const { consultationType } = schedule;
 
   useEffect(() => {
+    if (!doctorId) {
+      setAvailabilityStatus("error");
+      return;
+    }
+
     let active = true;
 
     const today = new Date();

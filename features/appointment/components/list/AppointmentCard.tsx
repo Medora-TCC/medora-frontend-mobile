@@ -11,7 +11,8 @@ import { ConsultationType } from "../../types/appointment";
 import {
   AppointmentStatus,
   MyAppointment,
-  isScheduledStatus,
+  canJoinRoomStatus,
+  isPayableStatus,
 } from "../../types/myAppointment";
 import { AppointmentStatusBadge } from "./AppointmentStatusBadge";
 
@@ -20,15 +21,17 @@ type Props = {
   onPress: () => void;
   onJoinRoom?: () => void;
   onRate?: () => void;
+  onPay?: () => void;
 };
 
-export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate }: Props) => {
+export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate, onPay }: Props) => {
   const theme = useTheme();
   const { t } = useTranslation("appointments");
   const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
-  const isUpcoming = isScheduledStatus(appointment.status);
   const isCompleted = appointment.status === AppointmentStatus.Completed;
-  const canJoinRoom = isUpcoming && isOnline && onJoinRoom;
+  // só entra na sala quem tem a consulta confirmada, ou seja, paga e aceita pelo médico
+  const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status) && onJoinRoom;
+  const canPay = isOnline && isPayableStatus(appointment.status) && onPay;
 
   return (
     <Pressable
@@ -96,7 +99,7 @@ export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate }: Pr
             </View>
           </View>
 
-          {!isUpcoming && (
+          {appointment.status !== AppointmentStatus.Scheduled && (
             <View className="mt-2">
               <AppointmentStatusBadge status={appointment.status} />
             </View>
@@ -111,6 +114,8 @@ export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate }: Pr
             onPress={onJoinRoom}
             variant="primary"
           />
+        ) : canPay ? (
+          <Button title={t("myAppointments.card.pay")} onPress={onPay} variant="primary" />
         ) : isCompleted && onRate ? (
           <Button
             title={t(

@@ -41,11 +41,20 @@ const OPEN_STATUSES: AppointmentStatus[] = [
   AppointmentStatus.RescheduleNeeded,
 ];
 
-// só esses dois aceita cancelar
+// o backend cancela nesses quatro; se já houve pagamento, libera a reserva ou estorna
 export const CANCELLABLE_STATUSES: AppointmentStatus[] = [
   AppointmentStatus.Scheduled,
+  AppointmentStatus.AwaitingPayment,
+  AppointmentStatus.AwaitingConfirmation,
   AppointmentStatus.Confirmed,
 ];
+
+// consulta online que o paciente ainda pode pagar
+export const isPayableStatus = (s: AppointmentStatus) => s === AppointmentStatus.Scheduled;
+
+// só entra na sala quem tem a consulta confirmada (e, portanto, paga)
+export const canJoinRoomStatus = (s: AppointmentStatus) =>
+  s === AppointmentStatus.Confirmed || s === AppointmentStatus.InProgress;
 
 export const isScheduledStatus = (s: AppointmentStatus) => OPEN_STATUSES.includes(s);
 
