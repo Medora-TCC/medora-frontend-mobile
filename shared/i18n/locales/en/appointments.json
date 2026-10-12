@@ -156,7 +156,8 @@
 
     "errors": {
       "cancelTooLate": "The appointment is less than 24 hours away, so it can no longer be cancelled.",
-      "cancel": "Could not cancel. Please try again."
+      "cancel": "Could not cancel. Please try again.",
+      "rate": "Couldn't send your rating. Please try again."
     }
   }
 }

@@ -12,8 +12,9 @@ import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
 import { AppointmentCard } from "../components/list/AppointmentCard";
 import { useCancelAppointment } from "../hooks/useCancelAppointment";
+import { useRateDoctor } from "../hooks/useRateDoctor";
 import { splitAppointments, useMyAppointments } from "../hooks/useMyAppointments";
-import { AppointmentStatus, MyAppointment } from "../types/myAppointment";
+import { AppointmentStatus } from "../types/myAppointment";
 
 type TabKey = "upcoming" | "history";
 
@@ -24,15 +25,14 @@ export const AppointmentListScreen = () => {
 
   const { appointments, status, reload, cancel } = useMyAppointments();
   const [activeTab, setActiveTab] = useState<TabKey>("upcoming");
-  const [rateTarget, setRateTarget] = useState<MyAppointment | null>(null);
-  // avaliação ainda não existe no backend: fica só na memória da tela
-  const [ratings, setRatings] = useState<Record<string, number>>({});
 
   const cancelFlow = useCancelAppointment(cancel, t, () => setActiveTab("history"));
+  const rateFlow = useRateDoctor(t);
+  const { ratingOf } = rateFlow;
 
   const { upcoming, history } = useMemo(
-    () => splitAppointments(appointments.map((a) => ({ ...a, userRating: ratings[a.id] }))),
-    [appointments, ratings],
+    () => splitAppointments(appointments.map((a) => ({ ...a, userRating: ratingOf(a) }))),
+    [appointments, ratingOf],
   );
 
   const list = activeTab === "upcoming" ? upcoming : history;
@@ -47,11 +47,6 @@ export const AppointmentListScreen = () => {
 
   const handleJoinRoom = () => {
     router.push("/(appointment)/teleconsultation" as never);
-  };
-
-  const handleSubmitRating = (id: string, rating: number) => {
-    setRatings((prev) => ({ ...prev, [id]: rating }));
-    setRateTarget(null);
   };
 
   return (
@@ -131,7 +126,7 @@ export const AppointmentListScreen = () => {
               onJoinRoom={handleJoinRoom}
               onPay={() => handlePay(a.id)}
               onRate={
-                a.status === AppointmentStatus.Completed ? () => setRateTarget(a) : undefined
+                a.status === AppointmentStatus.Completed ? () => rateFlow.open(a) : undefined
               }
             />
           ))
@@ -152,10 +147,12 @@ export const AppointmentListScreen = () => {
       />
 
       <RateAppointmentDialog
-        visible={!!rateTarget}
-        appointment={rateTarget}
-        onClose={() => setRateTarget(null)}
-        onSubmit={handleSubmitRating}
+        visible={!!rateFlow.target}
+        appointment={rateFlow.target}
+        onClose={rateFlow.close}
+        onSubmit={rateFlow.confirm}
+        submitting={rateFlow.submitting}
+        error={rateFlow.error}
       />
     </View>
   );

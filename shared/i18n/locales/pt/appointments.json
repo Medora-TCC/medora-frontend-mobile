@@ -156,7 +156,8 @@
 
     "errors": {
       "cancelTooLate": "Faltam menos de 24 horas para a consulta, então ela não pode mais ser cancelada.",
-      "cancel": "Não foi possível cancelar. Tente novamente."
+      "cancel": "Não foi possível cancelar. Tente novamente.",
+      "rate": "Não foi possível enviar a avaliação. Tente novamente."
     }
   }
 }

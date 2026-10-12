@@ -12,19 +12,26 @@ type Props = {
   visible: boolean;
   appointment: MyAppointment | null;
   onClose: () => void;
-  onSubmit: (appointmentId: string, rating: number, comment: string) => void;
+  onSubmit: (rating: number) => void;
+  submitting?: boolean;
+  error?: string;
 };
 
-export const RateAppointmentDialog = ({ visible, appointment, onClose, onSubmit }: Props) => {
+export const RateAppointmentDialog = ({
+  visible,
+  appointment,
+  onClose,
+  onSubmit,
+  submitting = false,
+  error,
+}: Props) => {
   const theme = useTheme();
   const { t } = useTranslation("appointments");
   const [rating, setRating] = useState(0);
-  const [comment, setComment] = useState("");
 
   useEffect(() => {
     if (visible && appointment) {
       setRating(appointment.userRating ?? 0);
-      setComment("");
     }
   }, [visible, appointment]);
 
@@ -43,11 +50,13 @@ export const RateAppointmentDialog = ({ visible, appointment, onClose, onSubmit 
             title={t("myAppointments.rateDialog.cancel")}
             onPress={onClose}
             variant="secondary"
+            disabled={submitting}
           />
           <Button
             title={t("myAppointments.rateDialog.submit")}
-            onPress={() => canSubmit && onSubmit(appointment.id, rating, comment)}
+            onPress={() => canSubmit && onSubmit(rating)}
             variant="primary"
+            disabled={!canSubmit || submitting}
           />
         </>
       }
@@ -66,6 +75,16 @@ export const RateAppointmentDialog = ({ visible, appointment, onClose, onSubmit 
       <View className="my-4">
         <StarRatingInput value={rating} onChange={setRating} />
       </View>
+
+      {!!error && (
+        <Text
+          accessibilityRole="alert"
+          className="text-sm"
+          style={{ color: theme.danger, fontFamily: fonts.body }}
+        >
+          {error}
+        </Text>
+      )}
     </Dialog>
   );
 };

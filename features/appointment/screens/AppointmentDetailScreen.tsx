@@ -11,7 +11,7 @@ import Clock from "lucide-react-native/icons/clock";
 import FileText from "lucide-react-native/icons/file-text";
 import MapPin from "lucide-react-native/icons/map-pin";
 import Video from "lucide-react-native/icons/video";
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
@@ -19,6 +19,7 @@ import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
 import { AppointmentStatusBadge } from "../components/list/AppointmentStatusBadge";
 import { useCancelAppointment } from "../hooks/useCancelAppointment";
 import { useMyAppointments } from "../hooks/useMyAppointments";
+import { useRateDoctor } from "../hooks/useRateDoctor";
 import { ConsultationType } from "../types/appointment";
 import { AppointmentStatus, canJoinRoomStatus, isPayableStatus } from "../types/myAppointment";
 
@@ -32,12 +33,10 @@ export const AppointmentDetailScreen = () => {
   // não existe GET de uma consulta só: busca a lista e procura pelo id
   const { appointments, status, cancel } = useMyAppointments();
   const cancelFlow = useCancelAppointment(cancel, t);
-  const [rateOpen, setRateOpen] = useState(false);
-  // avaliação ainda não existe no backend: fica só na memória da tela
-  const [userRating, setUserRating] = useState<number | undefined>();
+  const rateFlow = useRateDoctor(t);
 
   const found = appointments.find((a) => a.id === params.id);
-  const appointment = found && { ...found, userRating };
+  const appointment = found && { ...found, userRating: rateFlow.ratingOf(found) };
 
   if (!appointment && status === "loading") {
     return (
@@ -79,11 +78,6 @@ export const AppointmentDetailScreen = () => {
   const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status);
   const canPay = isOnline && isPayableStatus(appointment.status);
   const canRate = appointment.status === AppointmentStatus.Completed;
-
-  const handleSubmitRating = (_id: string, rating: number) => {
-    setUserRating(rating);
-    setRateOpen(false);
-  };
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
@@ -251,7 +245,7 @@ export const AppointmentDetailScreen = () => {
                   ? "myAppointments.detail.actions.editRating"
                   : "myAppointments.detail.actions.rate"
               )}
-              onPress={() => setRateOpen(true)}
+              onPress={() => rateFlow.open(appointment)}
               variant="primary"
             />
           )}
@@ -275,10 +269,12 @@ export const AppointmentDetailScreen = () => {
       />
 
       <RateAppointmentDialog
-        visible={rateOpen}
-        appointment={appointment}
-        onClose={() => setRateOpen(false)}
-        onSubmit={handleSubmitRating}
+        visible={!!rateFlow.target}
+        appointment={rateFlow.target}
+        onClose={rateFlow.close}
+        onSubmit={rateFlow.confirm}
+        submitting={rateFlow.submitting}
+        error={rateFlow.error}
       />
     </View>
   );
