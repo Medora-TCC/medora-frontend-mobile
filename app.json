@@ -22,7 +22,8 @@
       "predictiveBackGestureEnabled": false,
       "minSdkVersion": 28,
       "compileSdkVersion": 34,
-      "targetSdkVersion": 34
+      "targetSdkVersion": 34,
+      "package": "com.medora.mobile"
     },
     "web": {
       "output": "static",

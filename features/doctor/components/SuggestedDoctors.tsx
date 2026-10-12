@@ -1,8 +1,8 @@
 import { useTheme } from "@/providers/ThemeProvider";
-import { fonts } from "@/shared/theme/constants/fonts";
-import { Doctor } from "../types/doctor";
 import { Avatar } from "@/shared/components/Avatar";
-import { View, Text, ScrollView, Pressable } from "react-native";
+import { fonts } from "@/shared/theme/constants/fonts";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import { Doctor } from "../types/doctor";
 
 
 type SuggestedDoctorsProps = {

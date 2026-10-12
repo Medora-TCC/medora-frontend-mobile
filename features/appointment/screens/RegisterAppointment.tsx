@@ -1,7 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Stepper } from "@/shared/components/Stepper";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -13,7 +13,6 @@ import {
   View,
 } from "react-native";
 
-import { DEMO_DOCTOR_ID } from "@/shared/demo/seed";
 import { fonts } from "@/shared/theme/constants/fonts";
 
 import { isSlotTaken, scheduleAppointment } from "../api/appointments";
@@ -32,8 +31,7 @@ export const RegisterAppointmentScreen = () => {
   const router = useRouter();
   const { t } = useTranslation("appointments");
 
-  // TODO: usar o doctorId que vem da tela do médico quando existir listagem real.
-  const doctorId = DEMO_DOCTOR_ID;
+  const { doctorId } = useLocalSearchParams<{ doctorId: string }>();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | undefined>();

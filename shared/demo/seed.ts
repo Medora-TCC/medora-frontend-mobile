@@ -31,8 +31,6 @@ export const DEMO_REGISTER = {
   },
 };
 
-export const DEMO_DOCTOR_ID = "11111111-1111-1111-1111-111111111111";
-
 export const DEMO_SCHEDULE: AppointmentScheduleData = {
   consultationType: ConsultationType.IN_PERSON,
 };
