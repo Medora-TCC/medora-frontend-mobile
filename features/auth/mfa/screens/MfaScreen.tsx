@@ -54,7 +54,8 @@ export const MfaScreen = () => {
 
   const messageForError = (error: unknown) => {
     if (error instanceof ApiError) {
-      if (error.status === 401) return t("mfa.errors.invalidCode");
+      if (error.status === 403) return t("mfa.errors.invalidCode");
+      if (error.status === 401) return t("mfa.errors.codeExpired");
       if (error.status === 429) return t("mfa.errors.rateLimited");
       if (error.status === 400 && recoveryMode) return t("mfa.errors.invalidRecoveryCode");
       return t("mfa.errors.generic");
