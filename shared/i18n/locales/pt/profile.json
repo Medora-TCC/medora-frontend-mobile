@@ -61,6 +61,10 @@
       "marketing": "Receber comunicações de marketing",
       "analytics": "Permitir analytics e melhorias de uso"
     },
+    "security": {
+      "title": "Segurança",
+      "recoveryCodes": "Códigos de recuperação"
+    },
     "documents": {
       "title": "Documentos legais",
       "privacy": "Política de Privacidade",
@@ -74,6 +78,36 @@
     "download": {
       "alertTitle": "Solicitação enviada",
       "alertMessage": "Você receberá um e-mail com seus dados em até 7 dias."
+    }
+  },
+  "recoveryCodes": {
+    "title": "Códigos de recuperação",
+    "shareTitle": "Códigos de recuperação Medora (cada um vale uma vez):",
+    "intro": {
+      "title": "Para que servem",
+      "description": "Se você perder o acesso ao e-mail ou ao app autenticador, pode entrar com um destes códigos no lugar do código de verificação. Vamos gerar 10 códigos; cada um só pode ser usado uma vez.",
+      "generate": "Gerar códigos"
+    },
+    "verify": {
+      "title": "Confirme que é você",
+      "descriptionEmail": "Enviamos um código de 6 dígitos para o e-mail abaixo.",
+      "descriptionApp": "Digite o código de 6 dígitos do seu app autenticador.",
+      "codeLabel": "Código de verificação",
+      "confirm": "Confirmar",
+      "resend": "Reenviar código"
+    },
+    "codes": {
+      "title": "Seus códigos",
+      "warning": "Guarde estes códigos em um lugar seguro. Eles não serão mostrados de novo.",
+      "save": "Salvar códigos",
+      "done": "Concluir"
+    },
+    "errors": {
+      "codeLength": "Digite os 6 dígitos do código.",
+      "invalidCode": "Código incorreto ou expirado. Confira e tente de novo.",
+      "rateLimited": "Muitas tentativas. Aguarde alguns minutos.",
+      "network": "Não foi possível conectar ao servidor. Verifique sua conexão.",
+      "generic": "Não foi possível gerar os códigos. Tente novamente."
     }
   },
   "support": {

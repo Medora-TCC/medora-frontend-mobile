@@ -66,6 +66,13 @@ export const PrivacyScreen = () => {
           />
         </ProfileSectionCard>
 
+        <ProfileSectionCard title={t("privacy.security.title")}>
+          <DocumentRow
+            label={t("privacy.security.recoveryCodes")}
+            onPress={() => router.push("/(profile)/recovery-codes" as never)}
+          />
+        </ProfileSectionCard>
+
         <ProfileSectionCard title={t("privacy.documents.title")}>
           <DocumentRow
             label={t("privacy.documents.privacy")}

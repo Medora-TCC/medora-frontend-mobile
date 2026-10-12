@@ -61,6 +61,10 @@
       "marketing": "Receive marketing communications",
       "analytics": "Allow analytics and usage improvements"
     },
+    "security": {
+      "title": "Security",
+      "recoveryCodes": "Recovery codes"
+    },
     "documents": {
       "title": "Legal documents",
       "privacy": "Privacy Policy",
@@ -74,6 +78,36 @@
     "download": {
       "alertTitle": "Request submitted",
       "alertMessage": "You will receive an email with your data within 7 days."
+    }
+  },
+  "recoveryCodes": {
+    "title": "Recovery codes",
+    "shareTitle": "Medora recovery codes (each works once):",
+    "intro": {
+      "title": "What they are for",
+      "description": "If you lose access to your email or authenticator app, you can sign in with one of these codes instead of the verification code. We'll generate 10 codes; each one can only be used once.",
+      "generate": "Generate codes"
+    },
+    "verify": {
+      "title": "Confirm it's you",
+      "descriptionEmail": "We sent a 6-digit code to the email below.",
+      "descriptionApp": "Enter the 6-digit code from your authenticator app.",
+      "codeLabel": "Verification code",
+      "confirm": "Confirm",
+      "resend": "Resend code"
+    },
+    "codes": {
+      "title": "Your codes",
+      "warning": "Keep these codes somewhere safe. They won't be shown again.",
+      "save": "Save codes",
+      "done": "Done"
+    },
+    "errors": {
+      "codeLength": "Enter all 6 digits.",
+      "invalidCode": "Wrong or expired code. Check it and try again.",
+      "rateLimited": "Too many attempts. Please wait a few minutes.",
+      "network": "Couldn't reach the server. Check your connection.",
+      "generic": "Couldn't generate the codes. Please try again."
     }
   },
   "support": {

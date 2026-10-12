@@ -3,12 +3,19 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 
-import { initiateMfa, MfaSessionExpiredError, verifyMfa, type InitiateMfaOutput, } from "@/features/auth/api/mfa";
+import {
+  initiateMfa,
+  MfaSessionExpiredError,
+  verifyMfa,
+  verifyRecoveryCode,
+  type InitiateMfaOutput,
+} from "@/features/auth/api/mfa";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { ApiError } from "@/shared/api/http";
 import { Button } from "@/shared/components/Button";
 import { Checkbox } from "@/shared/components/Checkbox";
 import { FormField } from "@/shared/components/FormField";
+import { Input } from "@/shared/components/Input";
 import { Loading } from "@/shared/components/Loading";
 import { OtpInput } from "@/shared/components/OtpInput";
 import { fonts } from "@/shared/theme/constants/fonts";
@@ -27,6 +34,8 @@ export const MfaScreen = () => {
 
   const [challenge, setChallenge] = useState<InitiateMfaOutput | null>(null);
   const [code, setCode] = useState("");
+  const [recoveryMode, setRecoveryMode] = useState(false);
+  const [recoveryCode, setRecoveryCode] = useState("");
   const [rememberDevice, setRememberDevice] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
   const [isResending, setIsResending] = useState(false);
@@ -47,6 +56,7 @@ export const MfaScreen = () => {
     if (error instanceof ApiError) {
       if (error.status === 401) return t("mfa.errors.invalidCode");
       if (error.status === 429) return t("mfa.errors.rateLimited");
+      if (error.status === 400 && recoveryMode) return t("mfa.errors.invalidRecoveryCode");
       return t("mfa.errors.generic");
     }
 
@@ -84,7 +94,56 @@ export const MfaScreen = () => {
     if (bannerError) setBannerError("");
   };
 
+  const handleRecoveryCodeChange = (next: string) => {
+    setRecoveryCode(next);
+    if (fieldError) setFieldError(undefined);
+    if (bannerError) setBannerError("");
+  };
+
+  const toggleRecoveryMode = () => {
+    setRecoveryMode((current) => !current);
+    setCode("");
+    setRecoveryCode("");
+    setFieldError(undefined);
+    setBannerError("");
+  };
+
+  const handleVerifyRecoveryCode = async () => {
+    const trimmed = recoveryCode.trim();
+
+    if (trimmed === "") {
+      setFieldError(t("mfa.errors.recoveryCodeRequired"));
+      return;
+    }
+
+    if (isVerifying) return;
+
+    setBannerError("");
+    setIsVerifying(true);
+
+    try {
+      await verifyRecoveryCode(trimmed);
+
+      signIn();
+      router.replace("/home");
+    } catch (error) {
+      if (error instanceof MfaSessionExpiredError) {
+        backToLogin("mfaExpired");
+        return;
+      }
+
+      setBannerError(messageForError(error));
+    } finally {
+      setIsVerifying(false);
+    }
+  };
+
   const handleVerify = async () => {
+    if (recoveryMode) {
+      await handleVerifyRecoveryCode();
+      return;
+    }
+
     if (code.length < CODE_LENGTH) {
       setFieldError(t("mfa.errors.codeLength"));
       return;
@@ -165,7 +224,7 @@ export const MfaScreen = () => {
           {t("mfa.title")}
         </Text>
 
-        {challenge === null ? (
+        {challenge === null && !recoveryMode ? (
           <View className="mt-6 items-center">
             <Loading />
           </View>
@@ -174,13 +233,15 @@ export const MfaScreen = () => {
             className="mt-2 text-sm text-center px-2"
             style={{ color: theme.textSecondary, fontFamily: fonts.body }}
           >
-            {usesAuthenticatorApp
-              ? t("mfa.descriptionApp")
-              : t("mfa.descriptionEmail")}
+            {recoveryMode
+              ? t("mfa.descriptionRecovery")
+              : usesAuthenticatorApp
+                ? t("mfa.descriptionApp")
+                : t("mfa.descriptionEmail")}
           </Text>
         )}
 
-        {challenge?.sentTo ? (
+        {challenge?.sentTo && !recoveryMode ? (
           <Text
             className="mt-3 text-base"
             style={{ color: theme.primaryText, fontFamily: fonts.heading }}
@@ -204,25 +265,44 @@ export const MfaScreen = () => {
           </View>
         )}
 
-        <View className="w-full mt-8">
-          <FormField label={t("mfa.codeLabel")} error={fieldError}>
-            <OtpInput
-              value={code}
-              onChangeText={handleCodeChange}
-              length={CODE_LENGTH}
-              error={!!fieldError || bannerError !== ""}
-              autoFocus
-            />
-          </FormField>
-        </View>
+        {recoveryMode ? (
+          <View className="w-full mt-8">
+            <FormField label={t("mfa.recoveryCodeLabel")} error={fieldError}>
+              <Input
+                value={recoveryCode}
+                onChangeText={handleRecoveryCodeChange}
+                placeholder={t("mfa.recoveryCodePlaceholder")}
+                autoCapitalize="none"
+                autoCorrect={false}
+                error={!!fieldError || bannerError !== ""}
+                onSubmitEditing={handleVerify}
+                autoFocus
+              />
+            </FormField>
+          </View>
+        ) : (
+          <>
+            <View className="w-full mt-8">
+              <FormField label={t("mfa.codeLabel")} error={fieldError}>
+                <OtpInput
+                  value={code}
+                  onChangeText={handleCodeChange}
+                  length={CODE_LENGTH}
+                  error={!!fieldError || bannerError !== ""}
+                  autoFocus
+                />
+              </FormField>
+            </View>
 
-        <View className="w-full">
-          <Checkbox checked={rememberDevice} onChange={setRememberDevice}>
-            {t("mfa.rememberDevice")}
-          </Checkbox>
-        </View>
+            <View className="w-full">
+              <Checkbox checked={rememberDevice} onChange={setRememberDevice}>
+                {t("mfa.rememberDevice")}
+              </Checkbox>
+            </View>
+          </>
+        )}
 
-        {!usesAuthenticatorApp && challenge !== null && (
+        {!recoveryMode && !usesAuthenticatorApp && challenge !== null && (
           <Pressable onPress={handleResend} className="mt-4" disabled={isResending}>
             <Text
               className="text-sm"
@@ -236,13 +316,19 @@ export const MfaScreen = () => {
             </Text>
           </Pressable>
         )}
+
+        <Pressable onPress={toggleRecoveryMode} className="mt-4" disabled={isVerifying}>
+          <Text className="text-sm" style={{ color: theme.primary, fontFamily: fonts.body }}>
+            {recoveryMode ? t("mfa.useVerificationCode") : t("mfa.useRecoveryCode")}
+          </Text>
+        </Pressable>
       </View>
 
       <View className="w-full gap-3">
         <Button
           title={t("mfa.verify")}
           onPress={handleVerify}
-          disabled={isVerifying || challenge === null}
+          disabled={isVerifying || (!recoveryMode && challenge === null)}
         />
         <Button
           title={t("mfa.backToLogin")}

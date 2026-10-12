@@ -8,6 +8,7 @@ import {
 export const MfaEndpoints = {
   INITIATE: "/api/mfa",
   VERIFY: "/api/mfa/auth/verify",
+  USE_RECOVERY_CODE: "/api/recovery-codes/use",
 } as const;
 
 const LOGIN_ACTION = "Login";
@@ -21,6 +22,11 @@ interface VerifyMfaOutput {
   accessToken: string;
   refreshToken: string;
   trustedDeviceToken: string | null;
+}
+
+interface UseRecoveryCodeOutput {
+  acessToken: string;
+  refreshToken: string;
 }
 
 export class MfaSessionExpiredError extends Error {
@@ -84,6 +90,22 @@ export async function verifyMfa(code: string, rememberDevice: boolean): Promise<
   } else if (!rememberDevice) {
     await clearTrustedDeviceToken();
   }
+
+  setMfaToken(null);
+}
+
+export async function verifyRecoveryCode(backupCode: string): Promise<void> {
+  const token = requireMfaToken();
+
+  const output = await withMfaErrors(() =>
+    request<UseRecoveryCodeOutput>(MfaEndpoints.USE_RECOVERY_CODE, {
+      method: "POST",
+      body: { backupCode },
+      token,
+    }),
+  );
+
+  await persistSession({ accessToken: output.acessToken, refreshToken: output.refreshToken });
 
   setMfaToken(null);
 }
