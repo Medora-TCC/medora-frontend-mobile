@@ -1,8 +1,23 @@
-import { HOME_SPECIALTIES_MOCK } from "../data/homeSpecialties.mock";
+import { useSpecialties } from "@/features/doctor/hooks/useSpecialties";
+import { router } from "expo-router";
+import { createElement, useMemo } from "react";
+import { SpecialtyItem } from "../types/SpecialtyItem";
+import { specialtyIcon } from "../utils/specialtyIcon";
 
 export const useHomeSpecialties = () => {
-    // TODO: trocar mock por chamada de API e estados de loading/error.
-    return {
-        specialties: HOME_SPECIALTIES_MOCK,
-    };
+    // se a API falhar, vem [] e a seção fica vazia (mesmo comportamento dos chips da busca)
+    const data = useSpecialties();
+
+    const specialties = useMemo<SpecialtyItem[]>(
+        () =>
+            data.map(({ id, name }) => ({
+                key: String(id),
+                title: name,
+                icon: (color: string) => createElement(specialtyIcon(name), { size: 20, color }),
+                onPress: () => router.push({ pathname: "/(doctor)/find", params: { specialty: name } }),
+            })),
+        [data],
+    );
+
+    return { specialties };
 };

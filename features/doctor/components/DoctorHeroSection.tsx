@@ -33,7 +33,7 @@ export const DoctorHeroSection = ({
                     className="w-full items-center justify-center"
                     style={{ height: 240, backgroundColor: theme.primarySubtle }}
                 >
-                    <Avatar name={doctor.name} size="xl" />
+                    <Avatar name={doctor.name} size="xl" bordered />
                 </View>
             )}
 

@@ -1,18 +1,18 @@
+import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
 import { useTheme } from "@/providers/ThemeProvider";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { View, ScrollView, KeyboardAvoidingView, Platform, Pressable, Text } from "react-native";
-import { Doctor } from "../types/doctor";
-import { DoctorHeroSection } from "../components/DoctorHeroSection";
-import { DoctorInfoCard } from "../components/DoctorInfoCard";
-import { DoctorStatsSection } from "../components/DoctorStatsSection";
-import { ConsultationTypesSection } from "../components/ConsultationTypesSection";
-import { SuggestedDoctors } from "../components/SuggestedDoctors";
-import { useDoctorDetail } from "../hooks/useDoctorDetail";
-import { useDoctors } from "../hooks/useDoctors";
 import { Button } from "@/shared/components/Button";
 import { Loading } from "@/shared/components/Loading";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { ConsultationTypesSection } from "../components/ConsultationTypesSection";
+import { DoctorHeroSection } from "../components/DoctorHeroSection";
+import { DoctorInfoCard } from "../components/DoctorInfoCard";
+import { DoctorStatsSection } from "../components/DoctorStatsSection";
+import { SuggestedDoctors } from "../components/SuggestedDoctors";
+import { useDoctorDetail } from "../hooks/useDoctorDetail";
+import { useDoctors } from "../hooks/useDoctors";
+import { Doctor } from "../types/doctor";
 
 export const DoctorDetailScreen = () => {
     const theme = useTheme();

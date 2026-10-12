@@ -47,7 +47,7 @@ export const FindDoctorScreen = () => {
         let result = doctors.filter((doctor) => {
             const matchesSearch =
                 doctor.name.toLowerCase().includes(search) ||
-                doctor.specialty.toLowerCase().includes(search);
+                doctor.specialties.some((specialty) => specialty.toLowerCase().includes(search));
 
             const matchesSpecialty = !selectedSpecialty || doctor.specialties.includes(selectedSpecialty);
 
