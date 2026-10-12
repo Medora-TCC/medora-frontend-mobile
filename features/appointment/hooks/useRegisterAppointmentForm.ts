@@ -15,10 +15,10 @@ import {
   AppointmentConfirmationData,
   AppointmentPaymentData,
   AppointmentScheduleData,
+  ConsultationType,
 } from "../types/appointment";
 import { addDays, toIsoDate } from "../utils/date";
 
-import { DEMO_SCHEDULE } from "@/shared/demo/seed"; // DEMO: pré-preenchido p/ vídeo — reverter/gate depois
 import { PaymentMethod } from "@/shared/types/payment";
 
 export type AvailabilityStatus = "loading" | "ready" | "error";
@@ -60,8 +60,9 @@ const reconcileSelection = (
 export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId: string) => {
   const [currentStep, setCurrentStep] = useState(0);
 
-  // DEMO: o horário inicia com o dado-semente (reverter depois do vídeo)
-  const [schedule, setSchedule] = useState<AppointmentScheduleData>({ ...DEMO_SCHEDULE });
+  const [schedule, setSchedule] = useState<AppointmentScheduleData>({
+    consultationType: ConsultationType.IN_PERSON,
+  });
 
   const [payment, setPayment] = useState<AppointmentPaymentData>({ ...EMPTY_PAYMENT });
 
