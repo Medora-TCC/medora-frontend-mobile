@@ -9,6 +9,7 @@ export type MyAppointmentsStatus = "loading" | "ready" | "error";
 export const useMyAppointments = ({ enabled = true }: { enabled?: boolean } = {}) => {
   const [appointments, setAppointments] = useState<MyAppointment[]>([]);
   const [status, setStatus] = useState<MyAppointmentsStatus>("loading");
+  const [refreshing, setRefreshing] = useState(false);
 
   const requestId = useRef(0);
 
@@ -21,7 +22,8 @@ export const useMyAppointments = ({ enabled = true }: { enabled?: boolean } = {}
       setAppointments(result);
       setStatus("ready");
     } catch {
-      if (id === requestId.current) setStatus("error");
+      // se a lista já estava na tela (ex.: puxar para atualizar sem internet), mantém o que há
+      if (id === requestId.current) setStatus((current) => (current === "ready" ? current : "error"));
     }
   }, []);
 
@@ -37,6 +39,17 @@ export const useMyAppointments = ({ enabled = true }: { enabled?: boolean } = {}
     load();
   }, [load]);
 
+  // puxar para atualizar: mostra só o indicador do gesto, sem trocar a lista por um carregando
+  const refresh = useCallback(async () => {
+    setRefreshing(true);
+
+    try {
+      await load();
+    } finally {
+      setRefreshing(false);
+    }
+  }, [load]);
+
   const cancel = useCallback(
     async (appointmentId: string) => {
       await cancelAppointment(appointmentId);
@@ -45,7 +58,7 @@ export const useMyAppointments = ({ enabled = true }: { enabled?: boolean } = {}
     [load],
   );
 
-  return { appointments, status, reload, cancel };
+  return { appointments, status, reload, refresh, refreshing, cancel };
 };
 
 const startOf = (appointment: MyAppointment) =>

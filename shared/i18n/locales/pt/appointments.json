@@ -11,7 +11,8 @@
     "actions": {
       "continue": "Continuar",
       "back": "Voltar",
-      "confirm": "Confirmar Agendamento"
+      "confirm": "Confirmar Agendamento",
+      "viewAppointments": "Ver minhas consultas"
     },
 
     "consultation": {
@@ -65,7 +66,8 @@
       "paymentNotFound": "Consulta não encontrada.",
       "paymentInvalid": "Os dados do pagamento são inválidos. Confira e tente novamente.",
       "paymentUncertain": "Não conseguimos confirmar o pagamento. Veja em Minhas Consultas antes de tentar de novo.",
-      "missingDoctor": "Escolha um médico para agendar."
+      "missingDoctor": "Escolha um médico para agendar.",
+      "paymentUnavailable": "O serviço de pagamento está indisponível no momento. Tente novamente em instantes."
     }
   },
 
@@ -100,6 +102,15 @@
     "pay": {
       "title": "Pagar consulta",
       "confirm": "Pagar"
+    },
+
+    "notice": {
+      "scheduled": "O pagamento ainda não foi feito. Pague para o médico poder confirmar a consulta.",
+      "awaitingPayment": "Estamos aguardando o pagamento desta consulta.",
+      "awaitingConfirmation": "O valor está reservado no seu cartão e só será cobrado quando o médico confirmar. Se ele recusar, nada é cobrado.",
+      "confirmed": "Consulta confirmada e paga. Entre na sala na hora da consulta.",
+      "rescheduleNeeded": "Precisamos remarcar esta consulta. Se você pagou, o valor é devolvido.",
+      "canceled": "Consulta cancelada. Se havia reserva ou cobrança no cartão, o valor foi liberado ou devolvido."
     },
 
     "detail": {

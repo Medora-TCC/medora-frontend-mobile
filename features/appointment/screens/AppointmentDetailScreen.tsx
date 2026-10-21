@@ -13,9 +13,10 @@ import MapPin from "lucide-react-native/icons/map-pin";
 import Video from "lucide-react-native/icons/video";
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
+import { AppointmentStatusNotice } from "../components/AppointmentStatusNotice";
 import { AppointmentStatusBadge } from "../components/list/AppointmentStatusBadge";
 import { useCancelAppointment } from "../hooks/useCancelAppointment";
 import { useMyAppointments } from "../hooks/useMyAppointments";
@@ -31,7 +32,7 @@ export const AppointmentDetailScreen = () => {
   const params = useLocalSearchParams<{ id?: string }>();
 
   // não existe GET de uma consulta só: busca a lista e procura pelo id
-  const { appointments, status, cancel } = useMyAppointments();
+  const { appointments, status, refresh, refreshing, cancel } = useMyAppointments();
   const cancelFlow = useCancelAppointment(cancel, t);
   const rateFlow = useRateDoctor(t);
 
@@ -108,9 +109,13 @@ export const AppointmentDetailScreen = () => {
       <ScrollView
         className="flex-1 px-4 pt-4"
         contentContainerStyle={{ paddingBottom: 24 }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={theme.primary} colors={[theme.primary]} />
+        }
       >
         <View className="mb-4">
           <AppointmentStatusBadge status={appointment.status} />
+          <AppointmentStatusNotice status={appointment.status} isOnline={isOnline} />
         </View>
 
         <Pressable
