@@ -59,3 +59,18 @@ export const canJoinRoomStatus = (s: AppointmentStatus) =>
 export const isScheduledStatus = (s: AppointmentStatus) => OPEN_STATUSES.includes(s);
 
 export const isHistoryStatus = (s: AppointmentStatus) => !isScheduledStatus(s);
+
+// mesmo prazo do servidor: o problema pode ser relatado até 7 dias depois do horário da consulta
+const ISSUE_REPORT_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+const ISSUE_REPORTABLE_STATUSES: AppointmentStatus[] = [
+  AppointmentStatus.Confirmed,
+  AppointmentStatus.InProgress,
+  AppointmentStatus.Completed,
+];
+
+// teleconsulta paga que já começou e ainda está no prazo; o servidor confere o resto
+export const canReportIssue = (appointment: MyAppointment, now = Date.now()) => {
+  if (!appointment.startDateTime || !ISSUE_REPORTABLE_STATUSES.includes(appointment.status)) return false;
+  const start = new Date(appointment.startDateTime).getTime();
+  return start <= now && now - start <= ISSUE_REPORT_WINDOW_MS;
+};

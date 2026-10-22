@@ -16,13 +16,15 @@ import { useTranslation } from "react-i18next";
 import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
+import { ReportIssueDialog } from "../components/ReportIssueDialog";
 import { AppointmentStatusNotice } from "../components/AppointmentStatusNotice";
 import { AppointmentStatusBadge } from "../components/list/AppointmentStatusBadge";
 import { useCancelAppointment } from "../hooks/useCancelAppointment";
 import { useMyAppointments } from "../hooks/useMyAppointments";
 import { useRateDoctor } from "../hooks/useRateDoctor";
+import { useReportIssue } from "../hooks/useReportIssue";
 import { ConsultationType } from "../types/appointment";
-import { AppointmentStatus, canJoinRoomStatus, isPayableStatus } from "../types/myAppointment";
+import { AppointmentStatus, canJoinRoomStatus, canReportIssue, isPayableStatus } from "../types/myAppointment";
 
 export const AppointmentDetailScreen = () => {
   const theme = useTheme();
@@ -35,6 +37,7 @@ export const AppointmentDetailScreen = () => {
   const { appointments, status, refresh, refreshing, cancel } = useMyAppointments();
   const cancelFlow = useCancelAppointment(cancel, t);
   const rateFlow = useRateDoctor(t);
+  const issueFlow = useReportIssue(t);
 
   const found = appointments.find((a) => a.id === params.id);
   const appointment = found && { ...found, userRating: rateFlow.ratingOf(found) };
@@ -79,6 +82,8 @@ export const AppointmentDetailScreen = () => {
   const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status);
   const canPay = isOnline && isPayableStatus(appointment.status);
   const canRate = appointment.status === AppointmentStatus.Completed;
+  const issueReported = issueFlow.wasReported(appointment);
+  const canReport = isOnline && !issueReported && canReportIssue(appointment);
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
@@ -254,6 +259,21 @@ export const AppointmentDetailScreen = () => {
               variant="primary"
             />
           )}
+          {canReport && (
+            <Button
+              title={t("myAppointments.detail.actions.reportIssue")}
+              onPress={() => issueFlow.open(appointment)}
+              variant="outline"
+            />
+          )}
+          {issueReported && (
+            <Text
+              className="text-sm text-center"
+              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+            >
+              {t("myAppointments.detail.issueReported")}
+            </Text>
+          )}
           {canCancel && (
             <Button
               title={t("myAppointments.detail.actions.cancel")}
@@ -280,6 +300,15 @@ export const AppointmentDetailScreen = () => {
         onSubmit={rateFlow.confirm}
         submitting={rateFlow.submitting}
         error={rateFlow.error}
+      />
+
+      <ReportIssueDialog
+        visible={!!issueFlow.target}
+        appointment={issueFlow.target}
+        onClose={issueFlow.close}
+        onSubmit={issueFlow.confirm}
+        submitting={issueFlow.submitting}
+        error={issueFlow.error}
       />
     </View>
   );

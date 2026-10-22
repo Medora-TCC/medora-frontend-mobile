@@ -114,6 +114,7 @@
     },
 
     "detail": {
+      "issueReported": "Problema reportado. La plataforma lo revisará y te avisará.",
       "title": "Detalles de la cita",
       "viewProfile": "Ver perfil",
       "notFound": "Cita no encontrada",
@@ -126,6 +127,7 @@
         "reason": "Motivo"
       },
       "actions": {
+        "reportIssue": "Reportar un problema",
         "joinRoom": "Entrar a la sala",
         "rate": "Evaluar consulta",
         "editRating": "Editar evaluación",
@@ -157,6 +159,21 @@
       "confirm": "Cancelar cita"
     },
 
+    "issueDialog": {
+      "title": "Reportar un problema",
+      "prompt": "¿Qué pasó en esta teleconsulta?",
+      "cancel": "Cancelar",
+      "submit": "Enviar reporte",
+      "note": "Elige una de las opciones. No compartas datos de salud. Mientras lo revisamos, el pago al médico queda retenido.",
+      "reasons": {
+        "DoctorNoShow": "El médico no se presentó",
+        "CallDropped": "La llamada se cortó y no volvió",
+        "AudioOrVideoProblem": "Problema de audio o video",
+        "DoctorLate": "El médico llegó muy tarde",
+        "EndedEarly": "La consulta terminó antes de tiempo"
+      }
+    },
+
     "rateDialog": {
       "title": "Evaluar consulta",
       "promptBefore": "¿Cómo fue tu experiencia con ",
@@ -166,6 +183,7 @@
     },
 
     "errors": {
+      "reportIssue": "No se pudo enviar el reporte. Inténtalo de nuevo.",
       "cancelTooLate": "Faltan menos de 24 horas para la consulta, por lo que ya no se puede cancelar.",
       "cancel": "No se pudo cancelar. Inténtalo de nuevo.",
       "rate": "No fue posible enviar la evaluación. Inténtalo de nuevo."

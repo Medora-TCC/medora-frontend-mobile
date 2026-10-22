@@ -114,6 +114,7 @@
     },
 
     "detail": {
+      "issueReported": "Problem reported. The platform will review it and let you know.",
       "title": "Appointment details",
       "viewProfile": "View profile",
       "notFound": "Appointment not found",
@@ -126,6 +127,7 @@
         "reason": "Reason"
       },
       "actions": {
+        "reportIssue": "Report a problem",
         "joinRoom": "Join room",
         "rate": "Rate appointment",
         "editRating": "Edit rating",
@@ -157,6 +159,21 @@
       "confirm": "Cancel appointment"
     },
 
+    "issueDialog": {
+      "title": "Report a problem",
+      "prompt": "What happened in this teleconsultation?",
+      "cancel": "Cancel",
+      "submit": "Send report",
+      "note": "Pick one of the options. Do not share health information. While we review it, the payment to the doctor is on hold.",
+      "reasons": {
+        "DoctorNoShow": "The doctor did not show up",
+        "CallDropped": "The call dropped and did not resume",
+        "AudioOrVideoProblem": "Audio or video problem",
+        "DoctorLate": "The doctor was very late",
+        "EndedEarly": "The consultation ended too early"
+      }
+    },
+
     "rateDialog": {
       "title": "Rate appointment",
       "promptBefore": "How was your experience with ",
@@ -166,6 +183,7 @@
     },
 
     "errors": {
+      "reportIssue": "Could not send the report. Please try again.",
       "cancelTooLate": "The appointment is less than 24 hours away, so it can no longer be cancelled.",
       "cancel": "Could not cancel. Please try again.",
       "rate": "Couldn't send your rating. Please try again."
