@@ -13,6 +13,7 @@ import {
   ScrollView,
   Text,
   View,
+  type ScrollViewInstance,
 } from "react-native";
 
 import type { ChatMessage } from "../types";
@@ -29,7 +30,7 @@ export const ChatPanel = ({ visible, onClose, messages, onSend }: Props) => {
   const theme = useTheme();
   const { t } = useTranslation("teleconsultation");
   const [draft, setDraft] = useState("");
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   const handleSend = () => {
     if (!draft.trim()) return;

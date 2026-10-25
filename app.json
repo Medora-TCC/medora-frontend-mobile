@@ -7,10 +7,9 @@
     "icon": "./assets/images/icon.png",
     "scheme": "medorafrontendmobile",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "deploymentTarget": "14.0"
+      "deploymentTarget": "16.4"
     },
     "android": {
       "adaptiveIcon": {
@@ -20,9 +19,6 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "minSdkVersion": 28,
-      "compileSdkVersion": 34,
-      "targetSdkVersion": 34,
       "package": "com.medora.mobile"
     },
     "web": {
@@ -65,7 +61,15 @@
           "microphonePermission": "Permitir que Medora acesse seu microfone para teleconsultas."
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 28
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

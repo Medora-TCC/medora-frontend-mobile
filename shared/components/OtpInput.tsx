@@ -1,7 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRef, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View, type TextInputInstance } from "react-native";
 
 type OtpInputProps = {
   value: string;
@@ -19,7 +19,7 @@ export const OtpInput = ({
   autoFocus,
 }: OtpInputProps) => {
   const theme = useTheme();
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
   const [isFocused, setIsFocused] = useState(false);
 
   const handleChange = (next: string) => {
