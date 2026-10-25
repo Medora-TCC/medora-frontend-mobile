@@ -69,8 +69,8 @@ const ISSUE_REPORTABLE_STATUSES: AppointmentStatus[] = [
 ];
 
 // teleconsulta paga que já começou e ainda está no prazo; o servidor confere o resto
-export const canReportIssue = (appointment: MyAppointment, now = Date.now()) => {
+export const canReportIssue = (appointment: MyAppointment, windowMs = ISSUE_REPORT_WINDOW_MS, now = Date.now()) => {
   if (!appointment.startDateTime || !ISSUE_REPORTABLE_STATUSES.includes(appointment.status)) return false;
   const start = new Date(appointment.startDateTime).getTime();
-  return start <= now && now - start <= ISSUE_REPORT_WINDOW_MS;
+  return start <= now && now - start <= windowMs;
 };

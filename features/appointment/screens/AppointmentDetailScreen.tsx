@@ -37,10 +37,13 @@ export const AppointmentDetailScreen = () => {
   const { appointments, status, refresh, refreshing, cancel } = useMyAppointments();
   const cancelFlow = useCancelAppointment(cancel, t);
   const rateFlow = useRateDoctor(t);
-  const issueFlow = useReportIssue(t);
 
   const found = appointments.find((a) => a.id === params.id);
   const appointment = found && { ...found, userRating: rateFlow.ratingOf(found) };
+
+  // o relato vem do servidor: depois de reabrir o app, o paciente vê o andamento em vez do botão
+  const isTeleconsultation = found?.consultationType === ConsultationType.TELEMEDICINE;
+  const issueFlow = useReportIssue(t, found?.id, !!found && isTeleconsultation && canReportIssue(found, Number.POSITIVE_INFINITY));
 
   if (!appointment && status === "loading") {
     return (
@@ -82,8 +85,15 @@ export const AppointmentDetailScreen = () => {
   const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status);
   const canPay = isOnline && isPayableStatus(appointment.status);
   const canRate = appointment.status === AppointmentStatus.Completed;
-  const issueReported = issueFlow.wasReported(appointment);
-  const canReport = isOnline && !issueReported && canReportIssue(appointment);
+  const issue = issueFlow.issue;
+  const canReport = isOnline && issueFlow.loaded && !issue && canReportIssue(appointment);
+  const issueStatusKey = !issue
+    ? null
+    : issue.status === "Open"
+      ? "open"
+      : issue.resolution === "PatientRefunded"
+        ? "refunded"
+        : "released";
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
@@ -266,12 +276,12 @@ export const AppointmentDetailScreen = () => {
               variant="outline"
             />
           )}
-          {issueReported && (
+          {!!issueStatusKey && (
             <Text
               className="text-sm text-center"
               style={{ color: theme.textSecondary, fontFamily: fonts.body }}
             >
-              {t("myAppointments.detail.issueReported")}
+              {t(`myAppointments.detail.issueStatus.${issueStatusKey}`)}
             </Text>
           )}
           {canCancel && (

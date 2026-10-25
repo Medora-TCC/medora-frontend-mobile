@@ -114,7 +114,11 @@
     },
 
     "detail": {
-      "issueReported": "Problema reportado. La plataforma lo revisará y te avisará.",
+      "issueStatus": {
+        "open": "Problema reportado. La plataforma lo está revisando y te avisará.",
+        "refunded": "Revisamos tu reporte: el valor de la consulta fue devuelto a tu tarjeta.",
+        "released": "Revisamos tu reporte y no encontramos fallas en la consulta."
+      },
       "title": "Detalles de la cita",
       "viewProfile": "Ver perfil",
       "notFound": "Cita no encontrada",

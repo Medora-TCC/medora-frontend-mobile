@@ -114,7 +114,11 @@
     },
 
     "detail": {
-      "issueReported": "Problema relatado. A plataforma vai analisar e você será avisado.",
+      "issueStatus": {
+        "open": "Problema relatado. A plataforma está analisando e você será avisado.",
+        "refunded": "Analisamos seu relato: o valor da consulta foi devolvido ao seu cartão.",
+        "released": "Analisamos seu relato e não identificamos falha na consulta."
+      },
       "title": "Detalhes da consulta",
       "viewProfile": "Ver perfil",
       "notFound": "Consulta não encontrada",

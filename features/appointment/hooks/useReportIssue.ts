@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { ApiError } from "@/shared/api/http";
-import { IssueReason, reportAppointmentIssue } from "../api/issues";
+import { AppointmentIssue, IssueReason, getMyAppointmentIssue, reportAppointmentIssue } from "../api/issues";
 import { MyAppointment } from "../types/myAppointment";
 
 const detailOf = (error: unknown): string | undefined => {
@@ -10,11 +10,35 @@ const detailOf = (error: unknown): string | undefined => {
   return body?.detail;
 };
 
-export const useReportIssue = (t: (key: string) => string) => {
+/**
+ * Relato de problema de uma teleconsulta: carrega o relato que já existe (para mostrar o andamento)
+ * e permite enviar um novo.
+ */
+export const useReportIssue = (
+  t: (key: string) => string,
+  appointmentId: string | undefined,
+  shouldLoad: boolean,
+) => {
   const [target, setTarget] = useState<MyAppointment | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | undefined>();
-  const [reported, setReported] = useState<Record<string, boolean>>({});
+  const [issue, setIssue] = useState<AppointmentIssue | null>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  const load = useCallback(async () => {
+    if (!appointmentId || !shouldLoad) return;
+    try {
+      setIssue(await getMyAppointmentIssue(appointmentId));
+    } catch {
+      // sem conexão: mantém o que já tinha; o servidor ainda recusa relato repetido
+    } finally {
+      setLoaded(true);
+    }
+  }, [appointmentId, shouldLoad]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const open = (appointment: MyAppointment) => {
     setError(undefined);
@@ -33,8 +57,7 @@ export const useReportIssue = (t: (key: string) => string) => {
     setError(undefined);
 
     try {
-      await reportAppointmentIssue(target.id, reason);
-      setReported((prev) => ({ ...prev, [target.id]: true }));
+      setIssue(await reportAppointmentIssue(target.id, reason));
       setTarget(null);
     } catch (e) {
       // as regras (prazo, consulta paga, relato repetido) vêm do servidor com a mensagem pronta
@@ -44,7 +67,5 @@ export const useReportIssue = (t: (key: string) => string) => {
     }
   };
 
-  const wasReported = (appointment: MyAppointment) => !!reported[appointment.id];
-
-  return { target, open, close, confirm, submitting, error, wasReported };
+  return { target, open, close, confirm, submitting, error, issue, loaded, reload: load };
 };

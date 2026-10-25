@@ -114,7 +114,11 @@
     },
 
     "detail": {
-      "issueReported": "Problem reported. The platform will review it and let you know.",
+      "issueStatus": {
+        "open": "Problem reported. The platform is reviewing it and will let you know.",
+        "refunded": "We reviewed your report: the consultation amount was refunded to your card.",
+        "released": "We reviewed your report and found no failure in the consultation."
+      },
       "title": "Appointment details",
       "viewProfile": "View profile",
       "notFound": "Appointment not found",
