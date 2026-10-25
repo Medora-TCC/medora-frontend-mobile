@@ -2,6 +2,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { formatCurrency } from "@/shared/utils/currency";
 import Heart from "lucide-react-native/icons/heart";
 import MapPin from "lucide-react-native/icons/map-pin";
 import Video from "lucide-react-native/icons/video";
@@ -141,6 +142,23 @@ export const DoctorCard = ({
                             </View>
                         )}
                     </View>
+
+                    {/* Price (só a teleconsulta é paga pelo app) */}
+                    {doctor.teleconsultationPrice != null && (
+                        <Text
+                            className="mt-2"
+                            style={{
+                                color: theme.textPrimary,
+                                fontFamily: fonts.bodySemiBold,
+                                fontSize: 14,
+                            }}
+                        >
+                            {formatCurrency(doctor.teleconsultationPrice)}
+                            <Text style={{ color: theme.textSecondary, fontFamily: fonts.body, fontSize: 12 }}>
+                                {" • teleconsulta"}
+                            </Text>
+                        </Text>
+                    )}
                 </View>
             </View>
 

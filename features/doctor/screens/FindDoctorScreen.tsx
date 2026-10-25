@@ -12,7 +12,7 @@ import { FindDoctorHeader } from "../components/FindDoctorHeader";
 import { SpecialtyFilterSection } from "../components/SpecialtyFilterSection";
 import { useDoctors } from "../hooks/useDoctors";
 import { useSpecialties } from "../hooks/useSpecialties";
-import { Doctor } from "../types/doctor";
+import { Doctor, DoctorSortBy } from "../types/doctor";
 
 export const FindDoctorScreen = () => {
     const theme = useTheme();
@@ -27,7 +27,7 @@ export const FindDoctorScreen = () => {
     const [filterPresential, setFilterPresential] = useState(false);
     const [filterTeleconsultation, setFilterTeleconsultation] = useState(false);
     const [filterFavorites, setFilterFavorites] = useState(false);
-    const [sortBy, setSortBy] = useState<"distance" | "name">("name");
+    const [sortBy, setSortBy] = useState<DoctorSortBy>("name");
     const [showFilterModal, setShowFilterModal] = useState(false);
 
     // Com a localização do usuário, a lista já vem ordenada por distância do backend
@@ -67,6 +67,13 @@ export const FindDoctorScreen = () => {
         if (sortBy === "distance") {
             result = [...result].sort(
                 (a, b) => (a.distance ?? Number.POSITIVE_INFINITY) - (b.distance ?? Number.POSITIVE_INFINITY)
+            );
+        } else if (sortBy === "price") {
+            // só a teleconsulta tem preço no app: quem atende apenas presencial vai para o fim
+            result = [...result].sort(
+                (a, b) =>
+                    (a.teleconsultationPrice ?? Number.POSITIVE_INFINITY) -
+                        (b.teleconsultationPrice ?? Number.POSITIVE_INFINITY) || a.name.localeCompare(b.name)
             );
         } else {
             result = [...result].sort((a, b) => a.name.localeCompare(b.name));

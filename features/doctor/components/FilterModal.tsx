@@ -5,6 +5,13 @@ import Check from "lucide-react-native/icons/check";
 import X from "lucide-react-native/icons/x";
 import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { DoctorSortBy } from "../types/doctor";
+
+const SORT_OPTIONS: { key: DoctorSortBy; label: string }[] = [
+    { key: "name", label: "Nome" },
+    { key: "distance", label: "Distância" },
+    { key: "price", label: "Menor preço" },
+];
 
 type FilterModalProps = {
     visible: boolean;
@@ -15,8 +22,8 @@ type FilterModalProps = {
     onFilterTeleconsultationChange: (value: boolean) => void;
     filterFavorites?: boolean;
     onFilterFavoritesChange?: (value: boolean) => void;
-    sortBy: "distance" | "name";
-    onSortByChange: (value: "distance" | "name") => void;
+    sortBy: DoctorSortBy;
+    onSortByChange: (value: DoctorSortBy) => void;
     onClearFilters: () => void;
 };
 
@@ -189,45 +196,28 @@ export const FilterModal = ({
                                 Ordenar Por
                             </Text>
                             <View className="flex-row gap-3">
-                                <Pressable
-                                    onPress={() => onSortByChange("name")}
-                                    className="flex-1 p-4 rounded-lg border"
-                                    style={{
-                                        backgroundColor: sortBy === "name" ? theme.primary : theme.surfaceRaised,
-                                        borderColor: sortBy === "name" ? theme.primary : theme.border,
-                                    }}
-                                >
-                                    <Text
-                                        className="text-center"
+                                {SORT_OPTIONS.map(({ key, label }) => (
+                                    <Pressable
+                                        key={key}
+                                        onPress={() => onSortByChange(key)}
+                                        className="flex-1 px-2 py-4 rounded-lg border"
                                         style={{
-                                            color: sortBy === "name" ? theme.textInverse : theme.textPrimary,
-                                            fontFamily: fonts.body,
-                                            fontSize: 13,
+                                            backgroundColor: sortBy === key ? theme.primary : theme.surfaceRaised,
+                                            borderColor: sortBy === key ? theme.primary : theme.border,
                                         }}
                                     >
-                                        Nome
-                                    </Text>
-                                </Pressable>
-
-                                <Pressable
-                                    onPress={() => onSortByChange("distance")}
-                                    className="flex-1 p-4 rounded-lg border"
-                                    style={{
-                                        backgroundColor: sortBy === "distance" ? theme.primary : theme.surfaceRaised,
-                                        borderColor: sortBy === "distance" ? theme.primary : theme.border,
-                                    }}
-                                >
-                                    <Text
-                                        className="text-center"
-                                        style={{
-                                            color: sortBy === "distance" ? theme.textInverse : theme.textPrimary,
-                                            fontFamily: fonts.body,
-                                            fontSize: 13,
-                                        }}
-                                    >
-                                        Distância
-                                    </Text>
-                                </Pressable>
+                                        <Text
+                                            className="text-center"
+                                            style={{
+                                                color: sortBy === key ? theme.textInverse : theme.textPrimary,
+                                                fontFamily: fonts.body,
+                                                fontSize: 13,
+                                            }}
+                                        >
+                                            {label}
+                                        </Text>
+                                    </Pressable>
+                                ))}
                             </View>
                         </View>
 

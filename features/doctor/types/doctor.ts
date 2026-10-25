@@ -15,13 +15,17 @@ export type Doctor = {
     teleconsultation: boolean;
     // em km, só quando a busca foi feita com a localização do usuário
     distance?: number;
+    // valor da teleconsulta, o mesmo que será cobrado; vazio para quem só atende presencial
+    teleconsultationPrice?: number;
 };
+
+export type DoctorSortBy = "distance" | "name" | "price";
 
 export type DoctorFilters = {
     specialty?: string;
     search?: string;
     presentialConsultation?: boolean;
     teleconsultation?: boolean;
-    sortBy?: "distance" | "name";
+    sortBy?: DoctorSortBy;
     sortOrder?: "asc" | "desc";
 };

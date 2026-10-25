@@ -1,5 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { formatCurrency } from "@/shared/utils/currency";
 import MapPin from "lucide-react-native/icons/map-pin";
 import Video from "lucide-react-native/icons/video";
 import { Text, View } from "react-native";
@@ -88,6 +89,17 @@ export const ConsultationTypesSection = ({ doctor }: ConsultationTypesSectionPro
                                 Consulta por vídeo chamada
                             </Text>
                         </View>
+                        {doctor.teleconsultationPrice != null && (
+                            <Text
+                                style={{
+                                    color: theme.textPrimary,
+                                    fontFamily: fonts.bodySemiBold,
+                                    fontSize: 14,
+                                }}
+                            >
+                                {formatCurrency(doctor.teleconsultationPrice)}
+                            </Text>
+                        )}
                     </View>
                 )}
             </View>

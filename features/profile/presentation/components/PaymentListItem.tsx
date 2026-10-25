@@ -1,5 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { formatCurrency } from "@/shared/utils/currency";
 import CreditCard from "lucide-react-native/icons/credit-card";
 import QrCode from "lucide-react-native/icons/qr-code";
 import { useTranslation } from "react-i18next";
@@ -9,17 +10,6 @@ import { PaymentStatusBadge } from "./PaymentStatusBadge";
 
 type PaymentListItemProps = {
   payment: Payment;
-};
-
-const formatAmount = (amount: number, currency: string) => {
-  try {
-    return new Intl.NumberFormat("pt-BR", {
-      style: "currency",
-      currency,
-    }).format(amount);
-  } catch {
-    return `${currency} ${amount.toFixed(2)}`;
-  }
 };
 
 // a data vem em UTC: mostra no fuso do aparelho
@@ -80,7 +70,7 @@ export const PaymentListItem = ({ payment }: PaymentListItemProps) => {
           className="text-base"
           style={{ color: theme.textPrimary, fontFamily: fonts.bodySemiBold }}
         >
-          {formatAmount(payment.amount, payment.currency)}
+          {formatCurrency(payment.amount, payment.currency)}
         </Text>
         <PaymentStatusBadge status={payment.status} />
       </View>

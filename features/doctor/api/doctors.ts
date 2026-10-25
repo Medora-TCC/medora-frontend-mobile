@@ -16,6 +16,7 @@ interface DoctorListItemOutput {
   online: boolean;
   // em metros; nulo sem localização do usuário ou sem endereço do médico
   distanceMeters: number | null;
+  teleconsultationPrice: number | null;
 }
 
 interface DoctorAddressOutput {
@@ -36,6 +37,7 @@ interface GetDoctorDetailOutput {
   inPerson: boolean;
   online: boolean;
   totalConsultations: number;
+  teleconsultationPrice: number | null;
 }
 
 export interface Specialty {
@@ -68,7 +70,14 @@ const formatAddress = (address: DoctorAddressOutput) =>
     .join(", ");
 
 const toDoctor = (
-  item: { id: string; name: string; specialties: string[]; inPerson: boolean; online: boolean },
+  item: {
+    id: string;
+    name: string;
+    specialties: string[];
+    inPerson: boolean;
+    online: boolean;
+    teleconsultationPrice: number | null;
+  },
   location: string,
 ): Doctor => {
   const specialties = item.specialties.map(formatSpecialty);
@@ -82,6 +91,7 @@ const toDoctor = (
     isFavorite: false,
     presentialConsultation: item.inPerson,
     teleconsultation: item.online,
+    teleconsultationPrice: item.teleconsultationPrice ?? undefined,
   };
 };
 
