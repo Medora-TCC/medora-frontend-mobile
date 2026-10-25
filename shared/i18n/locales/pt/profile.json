@@ -3,19 +3,16 @@
     "title": "Meu perfil",
     "memberSince": "Paciente desde {{date}}",
     "edit": "Editar",
+    "loadError": "Não foi possível carregar seu perfil.",
+    "retry": "Tentar novamente",
     "sections": {
       "personalData": {
         "title": "Dados pessoais",
         "cpf": "CPF",
         "birthDate": "Data de nascimento",
         "phone": "Telefone",
-        "insurance": "Convênio"
-      },
-      "address": {
-        "title": "Endereço",
-        "street": "Logradouro",
-        "neighborhood": "Bairro",
-        "city": "Cidade"
+        "phone2": "Segundo telefone",
+        "cns": "Cartão SUS"
       }
     },
     "menu": {
@@ -156,10 +153,15 @@
   "edit": {
     "title": "Editar perfil",
     "name": "Nome completo",
-    "email": "E-mail",
-    "state": "UF",
+    "socialName": "Nome social",
     "save": "Salvar alterações",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "lockedFields": "E-mail, CPF e data de nascimento não podem ser alterados por aqui. Fale com o suporte se precisar corrigir.",
+    "errors": {
+      "name": "Informe seu nome.",
+      "phone": "Telefone inválido. Informe DDD e número.",
+      "save": "Não foi possível salvar. Tente novamente."
+    }
   },
   "logoutDialog": {
     "title": "Sair da conta",
@@ -176,6 +178,8 @@
   },
   "payments": {
     "title": "Histórico de pagamentos",
+    "loadError": "Não foi possível carregar seus pagamentos.",
+    "retry": "Tentar novamente",
     "empty": {
       "title": "Sem pagamentos",
       "description": "Você ainda não realizou nenhum pagamento."
@@ -188,13 +192,16 @@
     },
     "method": {
       "card": "Cartão",
-      "pix": "PIX"
+      "pix": "PIX",
+      "cardEnding": "Cartão final {{lastFour}}"
     },
     "status": {
       "paid": "Pago",
       "pending": "Pendente",
       "refunded": "Reembolsado",
+      "canceled": "Cancelado",
       "failed": "Falhou"
-    }
+    },
+    "installments": "{{count}}x"
   }
 }

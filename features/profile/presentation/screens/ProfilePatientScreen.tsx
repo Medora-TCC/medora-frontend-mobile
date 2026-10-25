@@ -3,8 +3,10 @@ import { HomeBottomNav } from "@/features/home/presentation/components/HomeBotto
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Dialog } from "@/shared/components/Dialog";
+import { Loading } from "@/shared/components/Loading";
 import { TopBar } from "@/shared/components/TopBar";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { maskCPF, maskPhone } from "@/shared/utils/masks";
 import { useRouter } from "expo-router";
 import HelpCircle from "lucide-react-native/icons/circle-question-mark";
 import CreditCard from "lucide-react-native/icons/credit-card";
@@ -26,7 +28,7 @@ export const ProfilePatientScreen = () => {
   const theme = useTheme();
   const router = useRouter();
   const { t } = useTranslation("profile");
-  const { patient, setPhoto, resetPatient } = usePatient();
+  const { patient, status, reload, setPhoto, resetPatient } = usePatient();
   const { signOut } = useAuth();
 
   const [logoutOpen, setLogoutOpen] = useState(false);
@@ -58,53 +60,68 @@ export const ProfilePatientScreen = () => {
         className="flex-1 px-4 pt-4"
         contentContainerStyle={{ paddingBottom: 24 }}
       >
-        <ProfileHeroCard
-          name={patient.name}
-          email={patient.email}
-          avatarUri={patient.avatarUri}
-          memberSinceLabel={t("profile.memberSince", { date: patient.memberSince })}
-          onChangePhoto={() => setPhotoOpen(true)}
-        />
-
-        <ProfileSectionCard
-          title={t("profile.sections.personalData.title")}
-          actionLabel={t("profile.edit")}
-          onAction={handleEdit}
-        >
-          <ProfileField
-            label={t("profile.sections.personalData.cpf")}
-            value={patient.cpf}
-          />
-          <ProfileField
-            label={t("profile.sections.personalData.birthDate")}
-            value={patient.birthDate}
-          />
-          <ProfileField
-            label={t("profile.sections.personalData.phone")}
-            value={patient.phone}
-          />
-          {!!patient.insurance && (
-            <ProfileField
-              label={t("profile.sections.personalData.insurance")}
-              value={patient.insurance}
+        {patient ? (
+          <>
+            <ProfileHeroCard
+              name={patient.socialName ?? patient.name}
+              email={patient.email}
+              avatarUri={patient.avatarUri}
+              memberSinceLabel={t("profile.memberSince", { date: patient.memberSince })}
+              onChangePhoto={() => setPhotoOpen(true)}
             />
-          )}
-        </ProfileSectionCard>
 
-        <ProfileSectionCard
-          title={t("profile.sections.address.title")}
-          actionLabel={t("profile.edit")}
-          onAction={handleEdit}
-        >
-          <ProfileField
-            label={t("profile.sections.address.street")}
-            value={patient.address.street}
-          />
-          <ProfileField
-            label={t("profile.sections.address.city")}
-            value={`${patient.address.neighborhood} — ${patient.address.city}/${patient.address.state}`}
-          />
-        </ProfileSectionCard>
+            <ProfileSectionCard
+              title={t("profile.sections.personalData.title")}
+              actionLabel={t("profile.edit")}
+              onAction={handleEdit}
+            >
+              {!!patient.cpf && (
+                <ProfileField
+                  label={t("profile.sections.personalData.cpf")}
+                  value={maskCPF(patient.cpf)}
+                />
+              )}
+              <ProfileField
+                label={t("profile.sections.personalData.birthDate")}
+                value={patient.birthDate}
+              />
+              <ProfileField
+                label={t("profile.sections.personalData.phone")}
+                value={maskPhone(patient.phone)}
+              />
+              {!!patient.phone2 && (
+                <ProfileField
+                  label={t("profile.sections.personalData.phone2")}
+                  value={maskPhone(patient.phone2)}
+                />
+              )}
+              {!!patient.cnsNumber && (
+                <ProfileField
+                  label={t("profile.sections.personalData.cns")}
+                  value={patient.cnsNumber}
+                />
+              )}
+            </ProfileSectionCard>
+          </>
+        ) : status === "error" ? (
+          <View className="items-center justify-center py-10">
+            <Text
+              className="text-sm text-center"
+              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+            >
+              {t("profile.loadError")}
+            </Text>
+            <Pressable onPress={reload} className="mt-2 py-2">
+              <Text className="text-sm" style={{ color: theme.primary, fontFamily: fonts.body }}>
+                {t("profile.retry")}
+              </Text>
+            </Pressable>
+          </View>
+        ) : (
+          <View className="items-center justify-center py-10">
+            <Loading />
+          </View>
+        )}
 
         <View className="gap-3 mt-2">
           <MenuRow
@@ -153,7 +170,7 @@ export const ProfilePatientScreen = () => {
         onClose={() => setPhotoOpen(false)}
         onPicked={setPhoto}
         onRemove={() => setPhoto(undefined)}
-        hasPhoto={!!patient.avatarUri}
+        hasPhoto={!!patient?.avatarUri}
       />
 
       <Dialog

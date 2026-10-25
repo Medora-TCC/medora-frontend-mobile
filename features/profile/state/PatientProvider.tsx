@@ -1,10 +1,16 @@
-import { createContext, PropsWithChildren, useCallback, useContext, useState } from "react";
-import { PATIENT_MOCK } from "../data/patient.mock";
-import { Patient } from "../types/patient";
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useState } from "react";
+import { getMyProfile, updateMyProfile } from "../api/profile";
+import { Patient, PatientProfileChanges } from "../types/patient";
+
+export type PatientStatus = "idle" | "loading" | "ready" | "error";
 
 type PatientContextValue = {
-  patient: Patient;
-  updatePatient: (changes: Partial<Patient>) => void;
+  // null enquanto carrega, sem sessão ou se o perfil não veio
+  patient: Patient | null;
+  status: PatientStatus;
+  reload: () => Promise<void>;
+  updatePatient: (changes: PatientProfileChanges) => Promise<void>;
   setPhoto: (uri: string | undefined) => void;
   resetPatient: () => void;
 };
@@ -12,20 +18,45 @@ type PatientContextValue = {
 const PatientContext = createContext<PatientContextValue | null>(null);
 
 export const PatientProvider = ({ children }: PropsWithChildren) => {
-  const [patient, setPatient] = useState<Patient>(PATIENT_MOCK);
+  const { isAuthenticated } = useAuth();
+  const [patient, setPatient] = useState<Patient | null>(null);
+  const [status, setStatus] = useState<PatientStatus>("idle");
 
-  const updatePatient = useCallback((changes: Partial<Patient>) => {
-    setPatient((prev) => ({ ...prev, ...changes }));
+  const reload = useCallback(async () => {
+    setStatus("loading");
+
+    try {
+      const profile = await getMyProfile();
+      // a foto ainda não vai para o servidor: preserva a que o paciente escolheu no aparelho
+      setPatient((prev) => ({ ...profile, avatarUri: prev?.avatarUri }));
+      setStatus("ready");
+    } catch {
+      setStatus("error");
+    }
+  }, []);
+
+  const resetPatient = useCallback(() => {
+    setPatient(null);
+    setStatus("idle");
+  }, []);
+
+  // carrega ao entrar e limpa ao sair, para um paciente nunca ver os dados do anterior
+  useEffect(() => {
+    if (isAuthenticated) reload();
+    else resetPatient();
+  }, [isAuthenticated, reload, resetPatient]);
+
+  const updatePatient = useCallback(async (changes: PatientProfileChanges) => {
+    await updateMyProfile(changes);
+    setPatient((prev) => (prev ? { ...prev, ...changes } : prev));
   }, []);
 
   const setPhoto = useCallback((uri: string | undefined) => {
-    setPatient((prev) => ({ ...prev, avatarUri: uri }));
+    setPatient((prev) => (prev ? { ...prev, avatarUri: uri } : prev));
   }, []);
 
-  const resetPatient = useCallback(() => setPatient(PATIENT_MOCK), []);
-
   return (
-    <PatientContext.Provider value={{ patient, updatePatient, setPhoto, resetPatient }}>
+    <PatientContext.Provider value={{ patient, status, reload, updatePatient, setPhoto, resetPatient }}>
       {children}
     </PatientContext.Provider>
   );

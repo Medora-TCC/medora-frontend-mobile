@@ -43,7 +43,7 @@ export default function HomeScreen() {
                             className="text-2xl"
                             style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
                         >
-                            Olá, {patient.name}
+                            {patient ? `Olá, ${patient.socialName ?? patient.name}` : "Olá!"}
                         </Text>
 
                         <Text

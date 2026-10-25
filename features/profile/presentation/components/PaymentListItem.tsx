@@ -22,9 +22,12 @@ const formatAmount = (amount: number, currency: string) => {
   }
 };
 
+// a data vem em UTC: mostra no fuso do aparelho
 const formatDate = (iso: string) => {
-  const [y, m, d] = iso.split("-");
-  return `${d}/${m}/${y}`;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
 };
 
 export const PaymentListItem = ({ payment }: PaymentListItemProps) => {
@@ -57,13 +60,18 @@ export const PaymentListItem = ({ payment }: PaymentListItemProps) => {
           className="text-xs mt-0.5"
           style={{ color: theme.textSecondary, fontFamily: fonts.body }}
         >
-          {payment.specialty} • {formatDate(payment.date)}
+          {[payment.specialty, formatDate(payment.date)].filter(Boolean).join(" • ")}
         </Text>
         <Text
           className="text-xs mt-0.5"
           style={{ color: theme.textMuted, fontFamily: fonts.body }}
         >
-          {t(isPix ? "payments.method.pix" : "payments.method.card")}
+          {isPix
+            ? t("payments.method.pix")
+            : payment.cardLastFour
+              ? t("payments.method.cardEnding", { lastFour: payment.cardLastFour })
+              : t("payments.method.card")}
+          {payment.installments > 1 ? ` • ${t("payments.installments", { count: payment.installments })}` : ""}
         </Text>
       </View>
 

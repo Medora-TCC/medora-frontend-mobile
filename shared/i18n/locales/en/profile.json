@@ -3,19 +3,16 @@
     "title": "My profile",
     "memberSince": "Patient since {{date}}",
     "edit": "Edit",
+    "loadError": "We could not load your profile.",
+    "retry": "Try again",
     "sections": {
       "personalData": {
         "title": "Personal data",
         "cpf": "CPF",
         "birthDate": "Date of birth",
         "phone": "Phone",
-        "insurance": "Insurance"
-      },
-      "address": {
-        "title": "Address",
-        "street": "Street",
-        "neighborhood": "Neighborhood",
-        "city": "City"
+        "phone2": "Second phone",
+        "cns": "SUS card"
       }
     },
     "menu": {
@@ -156,10 +153,15 @@
   "edit": {
     "title": "Edit profile",
     "name": "Full name",
-    "email": "Email",
-    "state": "State",
+    "socialName": "Social name",
     "save": "Save changes",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "lockedFields": "Email, CPF and date of birth cannot be changed here. Contact support if you need to fix them.",
+    "errors": {
+      "name": "Enter your name.",
+      "phone": "Invalid phone. Enter area code and number.",
+      "save": "We could not save. Please try again."
+    }
   },
   "logoutDialog": {
     "title": "Sign out",
@@ -176,6 +178,8 @@
   },
   "payments": {
     "title": "Payment history",
+    "loadError": "We could not load your payments.",
+    "retry": "Try again",
     "empty": {
       "title": "No payments",
       "description": "You haven't made any payments yet."
@@ -188,13 +192,16 @@
     },
     "method": {
       "card": "Card",
-      "pix": "PIX"
+      "pix": "PIX",
+      "cardEnding": "Card ending in {{lastFour}}"
     },
     "status": {
       "paid": "Paid",
       "pending": "Pending",
       "refunded": "Refunded",
+      "canceled": "Canceled",
       "failed": "Failed"
-    }
+    },
+    "installments": "{{count}}x"
   }
 }
