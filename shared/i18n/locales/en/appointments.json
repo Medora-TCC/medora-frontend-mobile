@@ -11,7 +11,8 @@
     "actions": {
       "continue": "Continue",
       "back": "Back",
-      "confirm": "Confirm Appointment"
+      "confirm": "Confirm Appointment",
+      "viewAppointments": "View my appointments"
     },
 
     "consultation": {
@@ -65,7 +66,8 @@
       "paymentNotFound": "Appointment not found.",
       "paymentInvalid": "The payment details are invalid. Check them and try again.",
       "paymentUncertain": "We could not confirm the payment. Check My Appointments before trying again.",
-      "missingDoctor": "Choose a doctor to book."
+      "missingDoctor": "Choose a doctor to book.",
+      "paymentUnavailable": "The payment service is unavailable right now. Please try again shortly."
     }
   },
 
@@ -102,7 +104,21 @@
       "confirm": "Pay"
     },
 
+    "notice": {
+      "scheduled": "Payment has not been made yet. Pay so the doctor can confirm the appointment.",
+      "awaitingPayment": "We are waiting for the payment for this appointment.",
+      "awaitingConfirmation": "The amount is held on your card and will only be charged when the doctor confirms. If they decline, nothing is charged.",
+      "confirmed": "Appointment confirmed and paid. Join the room at the appointment time.",
+      "rescheduleNeeded": "We need to reschedule this appointment. If you paid, the amount is refunded.",
+      "canceled": "Appointment cancelled. If there was a hold or a charge on your card, it was released or refunded."
+    },
+
     "detail": {
+      "issueStatus": {
+        "open": "Problem reported. The platform is reviewing it and will let you know.",
+        "refunded": "We reviewed your report: the consultation amount was refunded to your card.",
+        "released": "We reviewed your report and found no failure in the consultation."
+      },
       "title": "Appointment details",
       "viewProfile": "View profile",
       "notFound": "Appointment not found",
@@ -115,6 +131,7 @@
         "reason": "Reason"
       },
       "actions": {
+        "reportIssue": "Report a problem",
         "joinRoom": "Join room",
         "rate": "Rate appointment",
         "editRating": "Edit rating",
@@ -146,6 +163,21 @@
       "confirm": "Cancel appointment"
     },
 
+    "issueDialog": {
+      "title": "Report a problem",
+      "prompt": "What happened in this teleconsultation?",
+      "cancel": "Cancel",
+      "submit": "Send report",
+      "note": "Pick one of the options. Do not share health information. While we review it, the payment to the doctor is on hold.",
+      "reasons": {
+        "DoctorNoShow": "The doctor did not show up",
+        "CallDropped": "The call dropped and did not resume",
+        "AudioOrVideoProblem": "Audio or video problem",
+        "DoctorLate": "The doctor was very late",
+        "EndedEarly": "The consultation ended too early"
+      }
+    },
+
     "rateDialog": {
       "title": "Rate appointment",
       "promptBefore": "How was your experience with ",
@@ -155,6 +187,7 @@
     },
 
     "errors": {
+      "reportIssue": "Could not send the report. Please try again.",
       "cancelTooLate": "The appointment is less than 24 hours away, so it can no longer be cancelled.",
       "cancel": "Could not cancel. Please try again.",
       "rate": "Couldn't send your rating. Please try again."

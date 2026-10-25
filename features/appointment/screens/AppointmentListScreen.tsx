@@ -7,7 +7,7 @@ import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
 import { AppointmentCard } from "../components/list/AppointmentCard";
@@ -23,7 +23,7 @@ export const AppointmentListScreen = () => {
   const router = useRouter();
   const { t } = useTranslation("appointments");
 
-  const { appointments, status, reload, cancel } = useMyAppointments();
+  const { appointments, status, reload, refresh, refreshing, cancel } = useMyAppointments();
   const [activeTab, setActiveTab] = useState<TabKey>("upcoming");
 
   const cancelFlow = useCancelAppointment(cancel, t, () => setActiveTab("history"));
@@ -75,6 +75,9 @@ export const AppointmentListScreen = () => {
       <ScrollView
         className="flex-1 px-4 pt-4"
         contentContainerStyle={{ paddingBottom: 24 }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={theme.primary} colors={[theme.primary]} />
+        }
       >
         {status === "loading" && appointments.length === 0 ? (
           <View className="items-center justify-center py-16">

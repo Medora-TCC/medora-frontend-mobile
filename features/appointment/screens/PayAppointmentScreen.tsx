@@ -12,7 +12,7 @@ import { StepPayment } from "../components/steps/StepPayment";
 import { EMPTY_PAYMENT } from "../hooks/useRegisterAppointmentForm";
 import { AppointmentPaymentData } from "../types/appointment";
 import { validatePayment } from "../validation/appointment.validation";
-import { cardPaymentErrorKey, tokenizeCard } from "../utils/cardPayment";
+import { cardPaymentErrorKey, isPaymentOutcomeUnknown, tokenizeCard } from "../utils/cardPayment";
 
 // Paga uma teleconsulta que já foi agendada (por exemplo, depois de um cartão recusado).
 export const PayAppointmentScreen = () => {
@@ -26,6 +26,8 @@ export const PayAppointmentScreen = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | undefined>();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // a resposta do pagamento se perdeu: não dá para saber se foi cobrado, então não oferece nova tentativa
+  const [outcomeUnknown, setOutcomeUnknown] = useState(false);
 
   const handlePay = async () => {
     if (isSubmitting || !params.id) return;
@@ -50,6 +52,7 @@ export const PayAppointmentScreen = () => {
 
       router.replace("/(appointment)/list");
     } catch (error) {
+      setOutcomeUnknown(isPaymentOutcomeUnknown(error));
       setSubmitError(t(cardPaymentErrorKey(error)));
     } finally {
       setIsSubmitting(false);
@@ -104,8 +107,8 @@ export const PayAppointmentScreen = () => {
         )}
 
         <Button
-          title={t("myAppointments.pay.confirm")}
-          onPress={handlePay}
+          title={outcomeUnknown ? t("appointment.actions.viewAppointments") : t("myAppointments.pay.confirm")}
+          onPress={outcomeUnknown ? () => router.replace("/(appointment)/list") : handlePay}
           disabled={isSubmitting || !params.id}
         />
       </View>

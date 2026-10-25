@@ -24,7 +24,7 @@ import { StepSchedule } from "../components/steps/StepSchedule";
 
 import { useRegisterAppointmentForm } from "../hooks/useRegisterAppointmentForm";
 import { ConsultationType } from "../types/appointment";
-import { cardPaymentErrorKey, tokenizeCard } from "../utils/cardPayment";
+import { cardPaymentErrorKey, isPaymentOutcomeUnknown, tokenizeCard } from "../utils/cardPayment";
 
 type StepKey = "schedule" | "payment" | "confirmation";
 
@@ -41,6 +41,8 @@ export const RegisterAppointmentScreen = () => {
   const [submitError, setSubmitError] = useState<string | undefined>();
   // depois de agendar, uma nova tentativa de pagamento não pode agendar de novo
   const [createdAppointmentId, setCreatedAppointmentId] = useState<number | undefined>();
+  // a resposta do pagamento se perdeu: não dá para saber se foi cobrado, então não oferece nova tentativa
+  const [outcomeUnknown, setOutcomeUnknown] = useState(false);
 
   const {
     currentStep,
@@ -146,6 +148,7 @@ export const RegisterAppointmentScreen = () => {
         return;
       }
 
+      setOutcomeUnknown(isPaymentOutcomeUnknown(error));
       setSubmitError(t(cardPaymentErrorKey(error)));
     } finally {
       setIsSubmitting(false);
@@ -237,11 +240,13 @@ export const RegisterAppointmentScreen = () => {
 
         <Button
           title={
-            isLastStep
-              ? t("appointment.actions.confirm")
-              : t("appointment.actions.continue")
+            outcomeUnknown
+              ? t("appointment.actions.viewAppointments")
+              : isLastStep
+                ? t("appointment.actions.confirm")
+                : t("appointment.actions.continue")
           }
-          onPress={handleContinue}
+          onPress={outcomeUnknown ? () => router.replace("/(appointment)/list") : handleContinue}
           disabled={isSubmitting}
         />
 
