@@ -98,6 +98,10 @@
       "details": "Detalles",
       "pay": "Pagar consulta"
     },
+    "homeCard": {
+      "label": "Próxima",
+      "title": "Tu consulta está próxima"
+    },
 
     "pay": {
       "title": "Pagar consulta",

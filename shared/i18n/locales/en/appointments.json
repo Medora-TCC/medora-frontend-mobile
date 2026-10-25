@@ -98,6 +98,10 @@
       "details": "Details",
       "pay": "Pay for appointment"
     },
+    "homeCard": {
+      "label": "Next",
+      "title": "Your appointment is coming up"
+    },
 
     "pay": {
       "title": "Pay for appointment",
