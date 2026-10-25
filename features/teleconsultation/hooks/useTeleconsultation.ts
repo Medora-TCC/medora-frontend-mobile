@@ -13,7 +13,8 @@ const ICE_SERVERS = {
   iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
 };
 
-export const useTeleconsultation = () => {
+// enabled: só liga câmera e microfone depois que o paciente aceitou o termo de telemedicina
+export const useTeleconsultation = ({ enabled = true }: { enabled?: boolean } = {}) => {
   const [localStream, setLocalStream] = useState<MediaStream | null>(null);
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
   const [status, setStatus] = useState<CallStatus>("connecting");
@@ -24,6 +25,8 @@ export const useTeleconsultation = () => {
   const peerConnection = useRef<InstanceType<NonNullable<typeof RTCPeerConnection>> | null>(null);
 
   useEffect(() => {
+    if (!enabled) return;
+
     if (!isWebRTCAvailable || !mediaDevices || !RTCPeerConnection) {
       setStatus("waiting");
       return;
@@ -32,6 +35,7 @@ export const useTeleconsultation = () => {
     const devices = mediaDevices;
     const PeerConnection = RTCPeerConnection;
     let active = true;
+    let started: MediaStream | null = null;
 
     const start = async () => {
       const stream = await devices.getUserMedia({ audio: true, video: true });
@@ -39,6 +43,7 @@ export const useTeleconsultation = () => {
         stream.getTracks().forEach((t) => t.stop());
         return;
       }
+      started = stream;
       setLocalStream(stream);
 
       const pc = new PeerConnection(ICE_SERVERS);
@@ -59,13 +64,18 @@ export const useTeleconsultation = () => {
       // TODO: backend
     };
 
-    start();
+    // permissão de câmera/microfone negada: fica na espera em vez de estourar uma promise sem tratamento
+    start().catch(() => {
+      if (active) setStatus("waiting");
+    });
 
     return () => {
       active = false;
       peerConnection.current?.close();
+      // sair da tela (voltar do sistema, por exemplo) também desliga câmera e microfone
+      started?.getTracks().forEach((t) => t.stop());
     };
-  }, []);
+  }, [enabled]);
 
   const toggleMic = useCallback(() => {
     if (localStream) {

@@ -254,7 +254,9 @@ export const AppointmentDetailScreen = () => {
           {canJoinRoom && (
             <Button
               title={t("myAppointments.detail.actions.joinRoom")}
-              onPress={() => router.push("/(appointment)/teleconsultation" as never)}
+              onPress={() =>
+                router.push({ pathname: "/(appointment)/teleconsultation", params: { id: appointment.id } } as never)
+              }
               variant="primary"
             />
           )}
