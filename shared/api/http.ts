@@ -1,7 +1,20 @@
 import { clearRefreshToken, readRefreshToken, saveRefreshToken, } from "@/shared/auth/secureTokenStorage";
 import { getAccessToken, setAccessToken } from "@/shared/auth/tokenStore";
+import Constants from "expo-constants";
+import { Platform } from "react-native";
+import { resolveApiBaseUrl } from "./baseUrl";
 
-const BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL ?? "https://localhost:7069";
+// Com EXPO_PUBLIC_API_BASE_URL preenchida, ela vale. Vazia, em desenvolvimento o endereço é descoberto pelo
+// servidor do Expo (ou pela página, na web), então o IP do computador não precisa ser editado a cada rede.
+const BASE_URL = resolveApiBaseUrl({
+  configured: process.env.EXPO_PUBLIC_API_BASE_URL,
+  port: process.env.EXPO_PUBLIC_API_PORT,
+  isDev: __DEV__,
+  webHostname: Platform.OS === "web" ? globalThis.location?.hostname : undefined,
+  expoHostUri: Constants.expoConfig?.hostUri,
+});
+
+if (__DEV__) console.log(`[api] usando ${BASE_URL}`);
 
 export const REFRESH_PATH = "/api/auth/refresh";
 
