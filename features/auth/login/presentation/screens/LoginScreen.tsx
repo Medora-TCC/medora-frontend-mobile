@@ -14,7 +14,6 @@ import { Logo } from "@/shared/components/Logo";
 import { PasswordToggle } from "@/shared/components/PasswordToggle";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import ArrowLeft from "lucide-react-native/icons/arrow-left";
 import KeyRound from "lucide-react-native/icons/key-round";
 import Mail from "lucide-react-native/icons/mail";
 
@@ -23,7 +22,6 @@ export const LoginScreen = () => {
 
   const theme = useTheme();
   const { t } = useTranslation("auth");
-  const { t: tCommon } = useTranslation("common");
 
   const { signIn } = useAuth();
 
@@ -86,16 +84,6 @@ export const LoginScreen = () => {
     <View
       className="flex-1 px-4 justify-center"
       style={{ backgroundColor: theme.surfaceAlt }}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={tCommon("a11y.back")}
-        className="absolute left-4 top-12 z-10 h-10 w-10 items-center justify-center rounded-full"
-        style={{ backgroundColor: theme.surface, borderColor: theme.border, borderWidth: 1 }}
-        onPress={() => { router.replace("/home"); }}
-      >
-        <ArrowLeft size={20} color={theme.textPrimary} />
-      </Pressable>
-
       <View className="items-center mb-8">
         <Logo size={50} />
 
