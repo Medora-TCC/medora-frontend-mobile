@@ -4,8 +4,8 @@ import { Input } from "@/shared/components/Input";
 import { Loading } from "@/shared/components/Loading";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { useMemo, useState } from "react";
+import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { DoctorListSection } from "../components/DoctorListSection";
 import { FilterModal } from "../components/FilterModal";
 import { FindDoctorHeader } from "../components/FindDoctorHeader";
@@ -13,13 +13,23 @@ import { SpecialtyFilterSection } from "../components/SpecialtyFilterSection";
 import { useDoctors } from "../hooks/useDoctors";
 import { useSpecialties } from "../hooks/useSpecialties";
 import { Doctor, DoctorSortBy } from "../types/doctor";
+import { LocationIssue } from "../utils/userLocation";
+
+// Sem localização a lista funciona, mas sem distância: o aviso diz por quê e como resolver
+const LOCATION_NOTICES: Record<LocationIssue, { text: string; action: string; opensSettings: boolean }> = {
+    denied: { text: "Permita o acesso à localização para ver a distância dos médicos.", action: "Permitir", opensSettings: false },
+    blocked: { text: "O acesso à localização está bloqueado para o app.", action: "Abrir configurações", opensSettings: true },
+    disabled: { text: "A localização do aparelho está desligada. Ligue para ver a distância dos médicos.", action: "Tentar novamente", opensSettings: false },
+    unavailable: { text: "Não foi possível obter sua localização agora.", action: "Tentar novamente", opensSettings: false },
+};
 
 export const FindDoctorScreen = () => {
     const theme = useTheme();
     const router = useRouter();
     const params = useLocalSearchParams<{ specialty?: string }>();
 
-    const { doctors, status, hasLocation, reload, toggleFavorite } = useDoctors();
+    const { doctors, status, hasLocation, locationIssue, reload, retryLocation, toggleFavorite } = useDoctors();
+    const locationNotice = locationIssue ? LOCATION_NOTICES[locationIssue] : undefined;
     const specialties = useSpecialties();
 
     const [searchText, setSearchText] = useState("");
@@ -27,13 +37,10 @@ export const FindDoctorScreen = () => {
     const [filterPresential, setFilterPresential] = useState(false);
     const [filterTeleconsultation, setFilterTeleconsultation] = useState(false);
     const [filterFavorites, setFilterFavorites] = useState(false);
-    const [sortBy, setSortBy] = useState<DoctorSortBy>("name");
+    // sem escolha do usuário, ordena por distância quando há localização (a lista já vem assim do backend)
+    const [chosenSortBy, setSortBy] = useState<DoctorSortBy | undefined>();
+    const sortBy: DoctorSortBy = chosenSortBy ?? (hasLocation ? "distance" : "name");
     const [showFilterModal, setShowFilterModal] = useState(false);
-
-    // Com a localização do usuário, a lista já vem ordenada por distância do backend
-    useEffect(() => {
-        if (hasLocation) setSortBy("distance");
-    }, [hasLocation]);
 
     // Só mostra chips de especialidades que têm algum médico na lista
     const availableSpecialties = useMemo(() => {
@@ -109,9 +116,9 @@ export const FindDoctorScreen = () => {
         if (filterPresential) count++;
         if (filterTeleconsultation) count++;
         if (filterFavorites) count++;
-        if (sortBy !== "name") count++;
+        if (chosenSortBy) count++;
         return count;
-    }, [filterPresential, filterTeleconsultation, filterFavorites, sortBy]);
+    }, [filterPresential, filterTeleconsultation, filterFavorites, chosenSortBy]);
 
     return (
         <KeyboardAvoidingView
@@ -142,6 +149,22 @@ export const FindDoctorScreen = () => {
                     selectedSpecialty={selectedSpecialty}
                     onSelectSpecialty={setSelectedSpecialty}
                 />
+
+                {locationNotice && (
+                    <View className="mb-4 p-3 rounded-lg" style={{ backgroundColor: theme.surface }}>
+                        <Text className="text-xs" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
+                            {locationNotice.text}
+                        </Text>
+                        <Pressable
+                            onPress={locationNotice.opensSettings ? () => Linking.openSettings() : retryLocation}
+                            className="mt-1 py-1 self-start"
+                        >
+                            <Text className="text-xs" style={{ color: theme.primary, fontFamily: fonts.body }}>
+                                {locationNotice.action}
+                            </Text>
+                        </Pressable>
+                    </View>
+                )}
 
                 {/* Doctor List */}
                 {status === "loading" && doctors.length === 0 ? (
@@ -196,7 +219,7 @@ export const FindDoctorScreen = () => {
                     setFilterPresential(false);
                     setFilterTeleconsultation(false);
                     setFilterFavorites(false);
-                    setSortBy("name");
+                    setSortBy(undefined);
                 }}
             />
         </KeyboardAvoidingView>
