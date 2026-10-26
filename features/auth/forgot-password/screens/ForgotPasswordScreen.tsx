@@ -6,7 +6,7 @@ import { FormField } from "@/shared/components/FormField";
 import { Input } from "@/shared/components/Input";
 import { Logo } from "@/shared/components/Logo";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import ArrowLeft from "lucide-react-native/icons/arrow-left";
 import Mail from "lucide-react-native/icons/mail";
 import { useState } from "react";
@@ -18,7 +18,9 @@ export const ForgotPasswordScreen = () => {
   const theme = useTheme();
   const { t } = useTranslation("auth");
 
-  const [email, setEmail] = useState("");
+  // vindo de "Alterar senha" no perfil, o e-mail já chega preenchido
+  const params = useLocalSearchParams<{ email?: string }>();
+  const [email, setEmail] = useState(params.email ?? "");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | undefined>();
 

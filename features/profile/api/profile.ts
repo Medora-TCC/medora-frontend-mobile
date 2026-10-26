@@ -11,7 +11,6 @@ interface PatientProfileOutput {
   birthDate: string;
   phone: string;
   phone2: string | null;
-  cnsNumber: string | null;
   memberSince: string;
 }
 
@@ -30,7 +29,6 @@ const toPatient = (output: PatientProfileOutput): Patient => {
     birthDate: `${day}/${month}/${year}`,
     phone: output.phone,
     phone2: output.phone2 ?? undefined,
-    cnsNumber: output.cnsNumber ?? undefined,
     memberSince: `${String(since.getMonth() + 1).padStart(2, "0")}/${since.getFullYear()}`,
   };
 };

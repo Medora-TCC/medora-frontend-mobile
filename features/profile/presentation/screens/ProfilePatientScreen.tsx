@@ -95,12 +95,6 @@ export const ProfilePatientScreen = () => {
                   value={maskPhone(patient.phone2)}
                 />
               )}
-              {!!patient.cnsNumber && (
-                <ProfileField
-                  label={t("profile.sections.personalData.cns")}
-                  value={patient.cnsNumber}
-                />
-              )}
             </ProfileSectionCard>
           </>
         ) : status === "error" ? (

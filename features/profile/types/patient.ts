@@ -13,7 +13,6 @@ export type Patient = {
   // só dígitos, com DDD
   phone: string;
   phone2?: string;
-  cnsNumber?: string;
 };
 
 // o que o paciente pode mudar pelo perfil; e-mail, CPF e nascimento ficam com o cadastro
