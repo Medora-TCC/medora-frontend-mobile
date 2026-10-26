@@ -1,32 +1,47 @@
-import { notificationsMock } from "@/features/home/data/notifications.mock";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Dialog } from "@/shared/components/Dialog";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useRouter } from "expo-router";
 import CalendarDays from "lucide-react-native/icons/calendar-days";
 import CircleAlert from "lucide-react-native/icons/circle-alert";
-import MessageSquareMore from "lucide-react-native/icons/message-square-more";
-import Sparkles from "lucide-react-native/icons/sparkles";
-import { FlatList, Text, View } from "react-native";
+import CircleCheck from "lucide-react-native/icons/circle-check";
+import CreditCard from "lucide-react-native/icons/credit-card";
+import { FlatList, Pressable, Text, View } from "react-native";
+import { NotificationItem, NotificationTone } from "../../types/notification";
 
 type NotificationModalProps = {
     visible: boolean;
+    notifications: NotificationItem[];
     onClose: () => void;
 };
 
 const iconMap = {
     calendar: CalendarDays,
     alert: CircleAlert,
-    message: MessageSquareMore,
-    sparkles: Sparkles,
+    check: CircleCheck,
+    card: CreditCard,
 } as const;
 
-export const NotificationModal = ({ visible, onClose }: NotificationModalProps) => {
+export const NotificationModal = ({ visible, notifications, onClose }: NotificationModalProps) => {
     const theme = useTheme();
+    const router = useRouter();
+
+    const toneColors: Record<NotificationTone, { accent: string; background: string }> = {
+        primary: { accent: theme.primary, background: theme.primarySubtle },
+        success: { accent: theme.success, background: theme.successSubtle },
+        warning: { accent: theme.warning, background: theme.warningSubtle },
+        danger: { accent: theme.danger, background: theme.dangerSubtle },
+    };
+
+    const handleOpen = (item: NotificationItem) => {
+        onClose();
+        router.push(item.href);
+    };
 
     return (
         <Dialog visible={visible} onClose={onClose} title="Notificações">
             <FlatList
-                data={notificationsMock}
+                data={notifications}
                 keyExtractor={(item) => item.id}
                 showsVerticalScrollIndicator={false}
                 style={{ maxHeight: 420 }}
@@ -46,9 +61,13 @@ export const NotificationModal = ({ visible, onClose }: NotificationModalProps) 
                 }
                 renderItem={({ item }) => {
                     const Icon = iconMap[item.icon];
+                    const colors = toneColors[item.tone];
 
                     return (
-                        <View
+                        <Pressable
+                            onPress={() => handleOpen(item)}
+                            accessibilityRole="button"
+                            accessibilityLabel={item.title}
                             className="mb-3 flex-row items-start rounded-2xl p-4"
                             style={{
                                 backgroundColor: theme.surfaceAlt,
@@ -58,9 +77,9 @@ export const NotificationModal = ({ visible, onClose }: NotificationModalProps) 
                         >
                             <View
                                 className="mr-3 h-11 w-11 items-center justify-center rounded-full"
-                                style={{ backgroundColor: item.background }}
+                                style={{ backgroundColor: colors.background }}
                             >
-                                <Icon size={18} color={item.accent} />
+                                <Icon size={18} color={colors.accent} />
                             </View>
 
                             <View className="flex-1">
@@ -97,7 +116,7 @@ export const NotificationModal = ({ visible, onClose }: NotificationModalProps) 
                                     </View>
                                 )}
                             </View>
-                        </View>
+                        </Pressable>
                     );
                 }}
             />

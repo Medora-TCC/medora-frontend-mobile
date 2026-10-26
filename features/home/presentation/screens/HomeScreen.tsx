@@ -1,6 +1,5 @@
 import { splitAppointments, useMyAppointments } from "@/features/appointment/hooks/useMyAppointments";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { notificationsMock } from "@/features/home/data/notifications.mock";
 import { HomeUpcomingAppointmentCard } from "@/features/home/presentation/components/HomeUpcomingAppointmentCard";
 import { NotificationModal } from "@/features/home/presentation/components/NotificationModal";
 import { usePatient } from "@/features/profile/state/PatientProvider";
@@ -12,15 +11,16 @@ import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { HomeBottomNav } from "../components/HomeBottomNav";
 import { HomeSpecialtiesSection } from "../components/HomeSpecialtiesSection";
+import { useNotifications } from "../../hooks/useNotifications";
 
 export default function HomeScreen() {
     const theme = useTheme();
     const { t } = useTranslation("common");
     const [showNotifications, setShowNotifications] = useState(false);
     const { patient } = usePatient();
-    const hasNewNotifications = notificationsMock.some((notification) => notification.unread);
     const { isAuthenticated } = useAuth();
     const { appointments } = useMyAppointments({ enabled: isAuthenticated });
+    const { notifications, hasUnread, markAllSeen } = useNotifications(appointments, isAuthenticated);
     const upcomingAppointment = useMemo(
         () => (isAuthenticated ? splitAppointments(appointments).upcoming[0] : undefined),
         [appointments, isAuthenticated]
@@ -62,7 +62,7 @@ export default function HomeScreen() {
                         onPress={() => setShowNotifications(true)}
                     >
                         <Bell size={20} color={theme.primary} />
-                        {hasNewNotifications && (
+                        {hasUnread && (
                             <View
                                 className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full"
                                 style={{ backgroundColor: theme.error }}
@@ -91,7 +91,11 @@ export default function HomeScreen() {
 
             <NotificationModal
                 visible={showNotifications}
-                onClose={() => setShowNotifications(false)}
+                notifications={notifications}
+                onClose={() => {
+                    setShowNotifications(false);
+                    markAllSeen();
+                }}
             />
         </View>
     );
