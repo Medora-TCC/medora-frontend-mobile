@@ -3,19 +3,15 @@
     "title": "Meu perfil",
     "memberSince": "Paciente desde {{date}}",
     "edit": "Editar",
+    "loadError": "Não foi possível carregar seu perfil.",
+    "retry": "Tentar novamente",
     "sections": {
       "personalData": {
         "title": "Dados pessoais",
         "cpf": "CPF",
         "birthDate": "Data de nascimento",
         "phone": "Telefone",
-        "insurance": "Convênio"
-      },
-      "address": {
-        "title": "Endereço",
-        "street": "Logradouro",
-        "neighborhood": "Bairro",
-        "city": "Cidade"
+        "phone2": "Segundo telefone"
       }
     },
     "menu": {
@@ -31,12 +27,6 @@
   "settings": {
     "title": "Configurações",
     "sections": {
-      "notifications": {
-        "title": "Notificações",
-        "push": "Notificações push",
-        "email": "E-mail",
-        "reminders": "Lembretes de consulta"
-      },
       "appearance": {
         "title": "Aparência",
         "theme": "Tema",
@@ -49,18 +39,12 @@
       },
       "account": {
         "title": "Conta",
-        "changePassword": "Alterar senha",
-        "deleteAccount": "Excluir conta"
+        "changePassword": "Alterar senha"
       }
     }
   },
   "privacy": {
     "title": "Privacidade",
-    "consents": {
-      "title": "Consentimentos",
-      "marketing": "Receber comunicações de marketing",
-      "analytics": "Permitir analytics e melhorias de uso"
-    },
     "security": {
       "title": "Segurança",
       "recoveryCodes": "Códigos de recuperação"
@@ -69,15 +53,6 @@
       "title": "Documentos legais",
       "privacy": "Política de Privacidade",
       "terms": "Termos de Uso"
-    },
-    "actions": {
-      "title": "Minha conta",
-      "download": "Baixar meus dados",
-      "delete": "Excluir minha conta"
-    },
-    "download": {
-      "alertTitle": "Solicitação enviada",
-      "alertMessage": "Você receberá um e-mail com seus dados em até 7 dias."
     }
   },
   "recoveryCodes": {
@@ -156,10 +131,15 @@
   "edit": {
     "title": "Editar perfil",
     "name": "Nome completo",
-    "email": "E-mail",
-    "state": "UF",
+    "socialName": "Nome social",
     "save": "Salvar alterações",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "lockedFields": "E-mail, CPF e data de nascimento não podem ser alterados por aqui. Fale com o suporte se precisar corrigir.",
+    "errors": {
+      "name": "Informe seu nome.",
+      "phone": "Telefone inválido. Informe DDD e número.",
+      "save": "Não foi possível salvar. Tente novamente."
+    }
   },
   "logoutDialog": {
     "title": "Sair da conta",
@@ -167,15 +147,10 @@
     "confirm": "Sair",
     "cancel": "Cancelar"
   },
-  "deleteDialog": {
-    "title": "Excluir conta",
-    "message": "Esta ação é permanente e não pode ser desfeita. Todos os seus dados serão removidos.",
-    "passwordPlaceholder": "Digite sua senha para confirmar",
-    "confirm": "Excluir",
-    "cancel": "Cancelar"
-  },
   "payments": {
     "title": "Histórico de pagamentos",
+    "loadError": "Não foi possível carregar seus pagamentos.",
+    "retry": "Tentar novamente",
     "empty": {
       "title": "Sem pagamentos",
       "description": "Você ainda não realizou nenhum pagamento."
@@ -188,13 +163,16 @@
     },
     "method": {
       "card": "Cartão",
-      "pix": "PIX"
+      "pix": "PIX",
+      "cardEnding": "Cartão final {{lastFour}}"
     },
     "status": {
       "paid": "Pago",
       "pending": "Pendente",
       "refunded": "Reembolsado",
+      "canceled": "Cancelado",
       "failed": "Falhou"
-    }
+    },
+    "installments": "{{count}}x"
   }
 }

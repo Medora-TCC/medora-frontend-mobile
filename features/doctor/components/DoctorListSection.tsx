@@ -2,12 +2,12 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import X from "lucide-react-native/icons/x";
 import { Pressable, Text, View } from "react-native";
-import { Doctor } from "../types/doctor";
+import { Doctor, DoctorSortBy } from "../types/doctor";
 import { DoctorCard } from "./DoctorCard";
 
 type DoctorListSectionProps = {
     doctors: Doctor[];
-    sortBy: "distance" | "name";
+    sortBy: DoctorSortBy;
     showActiveFilters: boolean;
     onClearFilters: () => void;
     onSelectDoctor: (doctor: Doctor) => void;

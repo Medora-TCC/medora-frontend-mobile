@@ -3,19 +3,15 @@
     "title": "My profile",
     "memberSince": "Patient since {{date}}",
     "edit": "Edit",
+    "loadError": "We could not load your profile.",
+    "retry": "Try again",
     "sections": {
       "personalData": {
         "title": "Personal data",
         "cpf": "CPF",
         "birthDate": "Date of birth",
         "phone": "Phone",
-        "insurance": "Insurance"
-      },
-      "address": {
-        "title": "Address",
-        "street": "Street",
-        "neighborhood": "Neighborhood",
-        "city": "City"
+        "phone2": "Second phone"
       }
     },
     "menu": {
@@ -31,12 +27,6 @@
   "settings": {
     "title": "Settings",
     "sections": {
-      "notifications": {
-        "title": "Notifications",
-        "push": "Push notifications",
-        "email": "Email",
-        "reminders": "Appointment reminders"
-      },
       "appearance": {
         "title": "Appearance",
         "theme": "Theme",
@@ -49,18 +39,12 @@
       },
       "account": {
         "title": "Account",
-        "changePassword": "Change password",
-        "deleteAccount": "Delete account"
+        "changePassword": "Change password"
       }
     }
   },
   "privacy": {
     "title": "Privacy",
-    "consents": {
-      "title": "Consents",
-      "marketing": "Receive marketing communications",
-      "analytics": "Allow analytics and usage improvements"
-    },
     "security": {
       "title": "Security",
       "recoveryCodes": "Recovery codes"
@@ -69,15 +53,6 @@
       "title": "Legal documents",
       "privacy": "Privacy Policy",
       "terms": "Terms of Use"
-    },
-    "actions": {
-      "title": "My account",
-      "download": "Download my data",
-      "delete": "Delete my account"
-    },
-    "download": {
-      "alertTitle": "Request submitted",
-      "alertMessage": "You will receive an email with your data within 7 days."
     }
   },
   "recoveryCodes": {
@@ -156,10 +131,15 @@
   "edit": {
     "title": "Edit profile",
     "name": "Full name",
-    "email": "Email",
-    "state": "State",
+    "socialName": "Social name",
     "save": "Save changes",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "lockedFields": "Email, CPF and date of birth cannot be changed here. Contact support if you need to fix them.",
+    "errors": {
+      "name": "Enter your name.",
+      "phone": "Invalid phone. Enter area code and number.",
+      "save": "We could not save. Please try again."
+    }
   },
   "logoutDialog": {
     "title": "Sign out",
@@ -167,15 +147,10 @@
     "confirm": "Sign out",
     "cancel": "Cancel"
   },
-  "deleteDialog": {
-    "title": "Delete account",
-    "message": "This action is permanent and cannot be undone. All your data will be removed.",
-    "passwordPlaceholder": "Enter your password to confirm",
-    "confirm": "Delete",
-    "cancel": "Cancel"
-  },
   "payments": {
     "title": "Payment history",
+    "loadError": "We could not load your payments.",
+    "retry": "Try again",
     "empty": {
       "title": "No payments",
       "description": "You haven't made any payments yet."
@@ -188,13 +163,16 @@
     },
     "method": {
       "card": "Card",
-      "pix": "PIX"
+      "pix": "PIX",
+      "cardEnding": "Card ending in {{lastFour}}"
     },
     "status": {
       "paid": "Paid",
       "pending": "Pending",
       "refunded": "Refunded",
+      "canceled": "Canceled",
       "failed": "Failed"
-    }
+    },
+    "installments": "{{count}}x"
   }
 }

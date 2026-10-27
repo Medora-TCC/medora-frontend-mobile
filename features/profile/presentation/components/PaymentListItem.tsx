@@ -1,5 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { formatCurrency } from "@/shared/utils/currency";
 import CreditCard from "lucide-react-native/icons/credit-card";
 import QrCode from "lucide-react-native/icons/qr-code";
 import { useTranslation } from "react-i18next";
@@ -11,20 +12,12 @@ type PaymentListItemProps = {
   payment: Payment;
 };
 
-const formatAmount = (amount: number, currency: string) => {
-  try {
-    return new Intl.NumberFormat("pt-BR", {
-      style: "currency",
-      currency,
-    }).format(amount);
-  } catch {
-    return `${currency} ${amount.toFixed(2)}`;
-  }
-};
-
+// a data vem em UTC: mostra no fuso do aparelho
 const formatDate = (iso: string) => {
-  const [y, m, d] = iso.split("-");
-  return `${d}/${m}/${y}`;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
 };
 
 export const PaymentListItem = ({ payment }: PaymentListItemProps) => {
@@ -57,13 +50,18 @@ export const PaymentListItem = ({ payment }: PaymentListItemProps) => {
           className="text-xs mt-0.5"
           style={{ color: theme.textSecondary, fontFamily: fonts.body }}
         >
-          {payment.specialty} • {formatDate(payment.date)}
+          {[payment.specialty, formatDate(payment.date)].filter(Boolean).join(" • ")}
         </Text>
         <Text
           className="text-xs mt-0.5"
           style={{ color: theme.textMuted, fontFamily: fonts.body }}
         >
-          {t(isPix ? "payments.method.pix" : "payments.method.card")}
+          {isPix
+            ? t("payments.method.pix")
+            : payment.cardLastFour
+              ? t("payments.method.cardEnding", { lastFour: payment.cardLastFour })
+              : t("payments.method.card")}
+          {payment.installments > 1 ? ` • ${t("payments.installments", { count: payment.installments })}` : ""}
         </Text>
       </View>
 
@@ -72,7 +70,7 @@ export const PaymentListItem = ({ payment }: PaymentListItemProps) => {
           className="text-base"
           style={{ color: theme.textPrimary, fontFamily: fonts.bodySemiBold }}
         >
-          {formatAmount(payment.amount, payment.currency)}
+          {formatCurrency(payment.amount, payment.currency)}
         </Text>
         <PaymentStatusBadge status={payment.status} />
       </View>

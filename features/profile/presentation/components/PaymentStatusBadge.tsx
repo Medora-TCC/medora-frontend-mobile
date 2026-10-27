@@ -28,6 +28,11 @@ export const PaymentStatusBadge = ({ status }: PaymentStatusBadgeProps) => {
       fg: theme.textSecondary,
       key: "payments.status.refunded",
     },
+    [PaymentStatus.CANCELED]: {
+      bg: theme.surfaceRaised,
+      fg: theme.textSecondary,
+      key: "payments.status.canceled",
+    },
     [PaymentStatus.FAILED]: {
       bg: theme.dangerSubtle,
       fg: theme.dangerText,

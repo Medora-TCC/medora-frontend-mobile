@@ -18,15 +18,15 @@
   },
   "consent": {
     "title": "Before joining the consultation",
-    "intro": "For your safety, please read and accept the terms below before starting the teleconsultation:",
-    "points": {
-      "telemedicine": "This is a remote medical consultation over video. It does not replace in-person care and must not be used in emergencies — in that case, seek the nearest emergency service.",
-      "privacy": "Your health data will be handled confidentially, in accordance with Medora's Privacy Policy.",
-      "confidentiality": "The session will not be recorded, and both you and the professional must keep the consultation content confidential.",
-      "noPrescription": "Prescriptions are not issued through the chat. The professional will use the appropriate module for that."
-    },
+    "intro": "For your safety, please read and accept the term below before starting the teleconsultation:",
+    "version": "Term version {{version}}",
     "accept": "Accept and join",
-    "decline": "Decline"
+    "decline": "Decline",
+    "acceptError": "We could not record your acceptance. Please try again.",
+    "unavailable": "The telemedicine term for this appointment can no longer be accepted. Contact support if the appointment has not happened yet.",
+    "loadError": "We could not load the telemedicine term. Check your connection.",
+    "retry": "Try again",
+    "back": "Back"
   },
   "chat": {
     "title": "Chat",

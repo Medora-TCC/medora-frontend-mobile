@@ -45,8 +45,8 @@ export const AppointmentListScreen = () => {
     router.push({ pathname: "/(appointment)/pay", params: { id } } as never);
   };
 
-  const handleJoinRoom = () => {
-    router.push("/(appointment)/teleconsultation" as never);
+  const handleJoinRoom = (id: string) => {
+    router.push({ pathname: "/(appointment)/teleconsultation", params: { id } } as never);
   };
 
   return (
@@ -126,7 +126,7 @@ export const AppointmentListScreen = () => {
               key={a.id}
               appointment={a}
               onPress={() => handleOpenDetails(a.id)}
-              onJoinRoom={handleJoinRoom}
+              onJoinRoom={() => handleJoinRoom(a.id)}
               onPay={() => handlePay(a.id)}
               onRate={
                 a.status === AppointmentStatus.Completed ? () => rateFlow.open(a) : undefined
