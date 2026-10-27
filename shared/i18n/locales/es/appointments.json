@@ -11,7 +11,8 @@
     "actions": {
       "continue": "Continuar",
       "back": "Volver",
-      "confirm": "Confirmar Cita"
+      "confirm": "Confirmar Cita",
+      "viewAppointments": "Ver mis consultas"
     },
 
     "consultation": {
@@ -65,7 +66,8 @@
       "paymentNotFound": "Consulta no encontrada.",
       "paymentInvalid": "Los datos del pago no son válidos. Revísalos e inténtalo de nuevo.",
       "paymentUncertain": "No pudimos confirmar el pago. Revisa Mis Consultas antes de intentarlo de nuevo.",
-      "missingDoctor": "Elige un médico para agendar."
+      "missingDoctor": "Elige un médico para agendar.",
+      "paymentUnavailable": "El servicio de pago no está disponible en este momento. Inténtalo de nuevo en unos instantes."
     }
   },
 
@@ -102,7 +104,21 @@
       "confirm": "Pagar"
     },
 
+    "notice": {
+      "scheduled": "El pago aún no se ha realizado. Paga para que el médico pueda confirmar la consulta.",
+      "awaitingPayment": "Estamos esperando el pago de esta consulta.",
+      "awaitingConfirmation": "El monto está reservado en tu tarjeta y solo se cobrará cuando el médico confirme. Si la rechaza, no se cobra nada.",
+      "confirmed": "Consulta confirmada y pagada. Entra a la sala a la hora de la consulta.",
+      "rescheduleNeeded": "Necesitamos reprogramar esta consulta. Si pagaste, el monto se devuelve.",
+      "canceled": "Consulta cancelada. Si había una reserva o un cobro en tu tarjeta, el monto fue liberado o devuelto."
+    },
+
     "detail": {
+      "issueStatus": {
+        "open": "Problema reportado. La plataforma lo está revisando y te avisará.",
+        "refunded": "Revisamos tu reporte: el valor de la consulta fue devuelto a tu tarjeta.",
+        "released": "Revisamos tu reporte y no encontramos fallas en la consulta."
+      },
       "title": "Detalles de la cita",
       "viewProfile": "Ver perfil",
       "notFound": "Cita no encontrada",
@@ -115,6 +131,7 @@
         "reason": "Motivo"
       },
       "actions": {
+        "reportIssue": "Reportar un problema",
         "joinRoom": "Entrar a la sala",
         "rate": "Evaluar consulta",
         "editRating": "Editar evaluación",
@@ -146,6 +163,21 @@
       "confirm": "Cancelar cita"
     },
 
+    "issueDialog": {
+      "title": "Reportar un problema",
+      "prompt": "¿Qué pasó en esta teleconsulta?",
+      "cancel": "Cancelar",
+      "submit": "Enviar reporte",
+      "note": "Elige una de las opciones. No compartas datos de salud. Mientras lo revisamos, el pago al médico queda retenido.",
+      "reasons": {
+        "DoctorNoShow": "El médico no se presentó",
+        "CallDropped": "La llamada se cortó y no volvió",
+        "AudioOrVideoProblem": "Problema de audio o video",
+        "DoctorLate": "El médico llegó muy tarde",
+        "EndedEarly": "La consulta terminó antes de tiempo"
+      }
+    },
+
     "rateDialog": {
       "title": "Evaluar consulta",
       "promptBefore": "¿Cómo fue tu experiencia con ",
@@ -155,6 +187,7 @@
     },
 
     "errors": {
+      "reportIssue": "No se pudo enviar el reporte. Inténtalo de nuevo.",
       "cancelTooLate": "Faltan menos de 24 horas para la consulta, por lo que ya no se puede cancelar.",
       "cancel": "No se pudo cancelar. Inténtalo de nuevo.",
       "rate": "No fue posible enviar la evaluación. Inténtalo de nuevo."

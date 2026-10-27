@@ -33,15 +33,24 @@ export async function tokenizeCard(payment: AppointmentPaymentData): Promise<Tok
  */
 export const cardPaymentErrorKey = (error: unknown): string => {
   if (error instanceof CardTokenError) {
-    return error.reason === "invalidCard"
-      ? "appointment.errors.cardRejected"
-      : "appointment.errors.cardUnavailable";
+    switch (error.reason) {
+      case "invalidCard":
+        return "appointment.errors.cardRejected";
+      case "network":
+        // o Mercado Pago não respondeu ou deu erro: o serviço está fora do ar ou o aparelho sem internet
+        return "appointment.errors.paymentUnavailable";
+      default:
+        // notConfigured: falta a Public Key no app (problema de configuração, não do paciente)
+        return "appointment.errors.cardUnavailable";
+    }
   }
 
   if (error instanceof PaymentError) {
     switch (error.reason) {
       case "declined":
         return "appointment.errors.paymentDeclined";
+      case "unavailable":
+        return "appointment.errors.paymentUnavailable";
       case "notPayable":
         return "appointment.errors.paymentNotPayable";
       case "notFound":
@@ -55,3 +64,8 @@ export const cardPaymentErrorKey = (error: unknown): string => {
 
   return "appointment.errors.submit";
 };
+
+// Nas falhas "uncertain" o servidor pode ter concluído a reserva: o paciente deve conferir Minhas Consultas
+// antes de tentar de novo, para não pagar duas vezes.
+export const isPaymentOutcomeUnknown = (error: unknown): boolean =>
+  error instanceof PaymentError && error.reason === "uncertain";

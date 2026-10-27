@@ -1,4 +1,5 @@
 import * as SecureStore from "expo-secure-store";
+import { Platform } from "react-native";
 
 export const REFRESH_TOKEN_KEY = "medora.session.refreshToken";
 
@@ -8,26 +9,51 @@ const OPTIONS: SecureStore.SecureStoreOptions = {
   keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
 };
 
-export async function saveRefreshToken(token: string): Promise<void> {
-  await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, token, OPTIONS);
+// O expo-secure-store não existe no navegador (a versão web dele é vazia). Na web, a sessão fica
+// no sessionStorage: some quando a aba fecha. Não tem a proteção do cofre do celular, então a web
+// serve para desenvolvimento e demonstração; o app de verdade guarda os tokens no cofre nativo.
+const isWeb = Platform.OS === "web";
+
+const webStorage = (): Storage | null => {
+  try {
+    return globalThis.sessionStorage ?? null;
+  } catch {
+    return null;
+  }
+};
+
+async function setItem(key: string, value: string): Promise<void> {
+  if (isWeb) {
+    webStorage()?.setItem(key, value);
+    return;
+  }
+
+  await SecureStore.setItemAsync(key, value, OPTIONS);
 }
 
-export async function readRefreshToken(): Promise<string | null> {
-  return SecureStore.getItemAsync(REFRESH_TOKEN_KEY, OPTIONS);
+async function getItem(key: string): Promise<string | null> {
+  if (isWeb) return webStorage()?.getItem(key) ?? null;
+
+  return SecureStore.getItemAsync(key, OPTIONS);
 }
 
-export async function clearRefreshToken(): Promise<void> {
-  await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY, OPTIONS);
+async function deleteItem(key: string): Promise<void> {
+  if (isWeb) {
+    webStorage()?.removeItem(key);
+    return;
+  }
+
+  await SecureStore.deleteItemAsync(key, OPTIONS);
 }
 
-export async function saveTrustedDeviceToken(token: string): Promise<void> {
-  await SecureStore.setItemAsync(TRUSTED_DEVICE_KEY, token, OPTIONS);
-}
+export const saveRefreshToken = (token: string): Promise<void> => setItem(REFRESH_TOKEN_KEY, token);
 
-export async function readTrustedDeviceToken(): Promise<string | null> {
-  return SecureStore.getItemAsync(TRUSTED_DEVICE_KEY, OPTIONS);
-}
+export const readRefreshToken = (): Promise<string | null> => getItem(REFRESH_TOKEN_KEY);
 
-export async function clearTrustedDeviceToken(): Promise<void> {
-  await SecureStore.deleteItemAsync(TRUSTED_DEVICE_KEY, OPTIONS);
-}
+export const clearRefreshToken = (): Promise<void> => deleteItem(REFRESH_TOKEN_KEY);
+
+export const saveTrustedDeviceToken = (token: string): Promise<void> => setItem(TRUSTED_DEVICE_KEY, token);
+
+export const readTrustedDeviceToken = (): Promise<string | null> => getItem(TRUSTED_DEVICE_KEY);
+
+export const clearTrustedDeviceToken = (): Promise<void> => deleteItem(TRUSTED_DEVICE_KEY);

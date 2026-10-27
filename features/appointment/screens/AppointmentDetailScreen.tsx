@@ -13,15 +13,18 @@ import MapPin from "lucide-react-native/icons/map-pin";
 import Video from "lucide-react-native/icons/video";
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
+import { ReportIssueDialog } from "../components/ReportIssueDialog";
+import { AppointmentStatusNotice } from "../components/AppointmentStatusNotice";
 import { AppointmentStatusBadge } from "../components/list/AppointmentStatusBadge";
 import { useCancelAppointment } from "../hooks/useCancelAppointment";
 import { useMyAppointments } from "../hooks/useMyAppointments";
 import { useRateDoctor } from "../hooks/useRateDoctor";
+import { useReportIssue } from "../hooks/useReportIssue";
 import { ConsultationType } from "../types/appointment";
-import { AppointmentStatus, canJoinRoomStatus, isPayableStatus } from "../types/myAppointment";
+import { AppointmentStatus, canJoinRoomStatus, canReportIssue, isPayableStatus } from "../types/myAppointment";
 
 export const AppointmentDetailScreen = () => {
   const theme = useTheme();
@@ -31,12 +34,16 @@ export const AppointmentDetailScreen = () => {
   const params = useLocalSearchParams<{ id?: string }>();
 
   // não existe GET de uma consulta só: busca a lista e procura pelo id
-  const { appointments, status, cancel } = useMyAppointments();
+  const { appointments, status, refresh, refreshing, cancel } = useMyAppointments();
   const cancelFlow = useCancelAppointment(cancel, t);
   const rateFlow = useRateDoctor(t);
 
   const found = appointments.find((a) => a.id === params.id);
   const appointment = found && { ...found, userRating: rateFlow.ratingOf(found) };
+
+  // o relato vem do servidor: depois de reabrir o app, o paciente vê o andamento em vez do botão
+  const isTeleconsultation = found?.consultationType === ConsultationType.TELEMEDICINE;
+  const issueFlow = useReportIssue(t, found?.id, !!found && isTeleconsultation && canReportIssue(found, Number.POSITIVE_INFINITY));
 
   if (!appointment && status === "loading") {
     return (
@@ -78,6 +85,15 @@ export const AppointmentDetailScreen = () => {
   const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status);
   const canPay = isOnline && isPayableStatus(appointment.status);
   const canRate = appointment.status === AppointmentStatus.Completed;
+  const issue = issueFlow.issue;
+  const canReport = isOnline && issueFlow.loaded && !issue && canReportIssue(appointment);
+  const issueStatusKey = !issue
+    ? null
+    : issue.status === "Open"
+      ? "open"
+      : issue.resolution === "PatientRefunded"
+        ? "refunded"
+        : "released";
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
@@ -108,9 +124,13 @@ export const AppointmentDetailScreen = () => {
       <ScrollView
         className="flex-1 px-4 pt-4"
         contentContainerStyle={{ paddingBottom: 24 }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={theme.primary} colors={[theme.primary]} />
+        }
       >
         <View className="mb-4">
           <AppointmentStatusBadge status={appointment.status} />
+          <AppointmentStatusNotice status={appointment.status} isOnline={isOnline} />
         </View>
 
         <Pressable
@@ -249,6 +269,21 @@ export const AppointmentDetailScreen = () => {
               variant="primary"
             />
           )}
+          {canReport && (
+            <Button
+              title={t("myAppointments.detail.actions.reportIssue")}
+              onPress={() => issueFlow.open(appointment)}
+              variant="outline"
+            />
+          )}
+          {!!issueStatusKey && (
+            <Text
+              className="text-sm text-center"
+              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+            >
+              {t(`myAppointments.detail.issueStatus.${issueStatusKey}`)}
+            </Text>
+          )}
           {canCancel && (
             <Button
               title={t("myAppointments.detail.actions.cancel")}
@@ -275,6 +310,15 @@ export const AppointmentDetailScreen = () => {
         onSubmit={rateFlow.confirm}
         submitting={rateFlow.submitting}
         error={rateFlow.error}
+      />
+
+      <ReportIssueDialog
+        visible={!!issueFlow.target}
+        appointment={issueFlow.target}
+        onClose={issueFlow.close}
+        onSubmit={issueFlow.confirm}
+        submitting={issueFlow.submitting}
+        error={issueFlow.error}
       />
     </View>
   );
