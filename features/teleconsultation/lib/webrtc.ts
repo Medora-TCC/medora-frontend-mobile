@@ -23,3 +23,4 @@ export const mediaDevices = mod?.mediaDevices ?? null;
 
 export type MediaStream = import("react-native-webrtc").MediaStream;
 export type RTCSessionDescription = import("react-native-webrtc").RTCSessionDescription;
+export type RTCIceCandidate = import("react-native-webrtc").RTCIceCandidate;
