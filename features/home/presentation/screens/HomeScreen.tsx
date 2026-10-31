@@ -10,7 +10,9 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { HomeBottomNav } from "../components/HomeBottomNav";
+import { HomeDoctorsRow } from "../components/HomeDoctorsRow";
 import { HomeSpecialtiesSection } from "../components/HomeSpecialtiesSection";
+import { useHomeDoctors } from "../../hooks/useHomeDoctors";
 import { useNotifications } from "../../hooks/useNotifications";
 
 export default function HomeScreen() {
@@ -21,6 +23,7 @@ export default function HomeScreen() {
     const { isAuthenticated } = useAuth();
     const { appointments } = useMyAppointments({ enabled: isAuthenticated });
     const { notifications, hasUnread, markAllSeen } = useNotifications(appointments, isAuthenticated);
+    const { nearby, recent } = useHomeDoctors(appointments);
     const upcomingAppointment = useMemo(
         () => (isAuthenticated ? splitAppointments(appointments).upcoming[0] : undefined),
         [appointments, isAuthenticated]
@@ -82,6 +85,12 @@ export default function HomeScreen() {
                 {upcomingAppointment && (
                     <HomeUpcomingAppointmentCard appointment={upcomingAppointment} />
                 )}
+                <HomeDoctorsRow title="Consultar de novo" doctors={recent} />
+                <HomeDoctorsRow
+                    title="Médicos perto de você"
+                    doctors={nearby}
+                    detailOf={(doctor) => `${doctor.distance?.toLocaleString("pt-BR")} km`}
+                />
                 <View className="h-4" />
             </ScrollView>
 
