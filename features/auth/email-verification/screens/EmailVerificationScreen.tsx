@@ -207,7 +207,7 @@ export const EmailVerificationScreen = () => {
         <Button
           title={t("emailVerification.verify")}
           onPress={handleVerify}
-          disabled={isVerifying}
+          disabled={isVerifying} loading={isVerifying}
         />
         <Button
           title={t("emailVerification.backToLogin")}

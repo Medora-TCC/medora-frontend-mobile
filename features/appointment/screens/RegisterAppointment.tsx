@@ -21,6 +21,7 @@ import { payAppointment } from "../api/payment";
 import { StepConfirmation } from "../components/steps/StepConfirmation";
 import { StepPayment } from "../components/steps/StepPayment";
 import { StepSchedule } from "../components/steps/StepSchedule";
+import { AppointmentSummary } from "../components/AppointmentSummaryCard";
 
 import { useRegisterAppointmentForm } from "../hooks/useRegisterAppointmentForm";
 import { ConsultationType } from "../types/appointment";
@@ -34,7 +35,12 @@ export const RegisterAppointmentScreen = () => {
   const { t } = useTranslation("appointments");
 
   // o médico vem da tela de busca ou do detalhe
-  const params = useLocalSearchParams<{ doctorId?: string; doctorName?: string }>();
+  const params = useLocalSearchParams<{
+    doctorId?: string;
+    doctorName?: string;
+    doctorSpecialty?: string;
+    price?: string;
+  }>();
   const doctorId = params.doctorId ?? "";
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -78,6 +84,17 @@ export const RegisterAppointmentScreen = () => {
   const currentStepKey = steps[safeStep].key;
   const isLastStep = safeStep === steps.length - 1;
 
+  const summary: AppointmentSummary | undefined = params.doctorName
+    ? {
+        doctorName: params.doctorName,
+        doctorSpecialty: params.doctorSpecialty,
+        date: schedule.selectedDate?.split("-").reverse().join("/"),
+        time: schedule.selectedTime,
+        // médico sem teleconsulta não tem preço
+        price: Number.isFinite(Number(params.price)) && params.price ? Number(params.price) : undefined,
+      }
+    : undefined;
+
   const handleContinue = () => {
     if (isSubmitting) return;
 
@@ -93,6 +110,8 @@ export const RegisterAppointmentScreen = () => {
   };
 
   const handleBack = () => {
+    if (isSubmitting) return;
+
     setSubmitError(undefined);
 
     // a consulta já existe: mudar o horário agora criaria outra; o pagamento segue em Minhas Consultas
@@ -188,7 +207,7 @@ export const RegisterAppointmentScreen = () => {
           {t("appointment.title")}
         </Text>
 
-        {!!params.doctorName && (
+        {!!params.doctorName && currentStepKey !== "payment" && (
           <Text
             className="text-sm text-center mb-4 -mt-2"
             style={{ color: theme.textSecondary, fontFamily: fonts.body }}
@@ -217,6 +236,7 @@ export const RegisterAppointmentScreen = () => {
             data={payment}
             onChange={setPayment}
             errors={errorsPayment}
+            summary={summary}
           />
         )}
 
@@ -242,15 +262,17 @@ export const RegisterAppointmentScreen = () => {
           title={
             outcomeUnknown
               ? t("appointment.actions.viewAppointments")
-              : isLastStep
-                ? t("appointment.actions.confirm")
-                : t("appointment.actions.continue")
+              : isSubmitting
+                ? t(isTelemedicine ? "appointment.actions.processingPayment" : "appointment.actions.scheduling")
+                : isLastStep
+                  ? t("appointment.actions.confirm")
+                  : t("appointment.actions.continue")
           }
           onPress={outcomeUnknown ? () => router.replace("/(appointment)/list") : handleContinue}
-          disabled={isSubmitting}
+          loading={isSubmitting}
         />
 
-        <Pressable className="items-center mt-3 py-2" onPress={handleBack}>
+        <Pressable className="items-center mt-3 py-2" onPress={handleBack} disabled={isSubmitting}>
           <Text className="text-sm" style={{ color: theme.textSecondary }}>
             {t("appointment.actions.back")}
           </Text>

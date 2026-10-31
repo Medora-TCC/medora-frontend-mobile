@@ -145,7 +145,7 @@ export const RegisterScreen = () => {
         <Button
           title={isLastStep ? t("register.actions.createAccount") : t("register.actions.continue")}
           onPress={handleContinue}
-          disabled={isSubmitting}/>
+          disabled={isSubmitting} loading={isSubmitting}/>
 
         <Pressable className="items-center mt-3 py-2" onPress={handleBack}>
           <Text className="text-sm" style={{ color: theme.textSecondary }}>

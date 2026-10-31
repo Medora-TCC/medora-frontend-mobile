@@ -12,7 +12,9 @@
       "continue": "Continuar",
       "back": "Voltar",
       "confirm": "Confirmar Agendamento",
-      "viewAppointments": "Ver minhas consultas"
+      "viewAppointments": "Ver minhas consultas",
+      "processingPayment": "Processando pagamento...",
+      "scheduling": "Agendando..."
     },
 
     "consultation": {
@@ -29,6 +31,12 @@
       "loadError": "Não foi possível carregar os horários.",
       "retry": "Tentar novamente",
       "noSlots": "Nenhum horário livre nos próximos 30 dias para essa modalidade."
+    },
+
+    "summary": {
+      "title": "Sua consulta",
+      "when": "{{date}} às {{time}}",
+      "price": "Valor: {{price}}"
     },
 
     "payment": {

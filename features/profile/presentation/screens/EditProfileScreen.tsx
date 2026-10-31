@@ -128,7 +128,7 @@ const EditProfileForm = ({ patient }: { patient: Patient }) => {
         )}
 
         <View className="gap-3 mt-2">
-          <Button title={t("edit.save")} onPress={handleSave} disabled={saving} />
+          <Button title={t("edit.save")} onPress={handleSave} disabled={saving} loading={saving} />
           <Button title={t("edit.cancel")} variant="secondary" onPress={() => router.back()} disabled={saving} />
         </View>
       </ScrollView>

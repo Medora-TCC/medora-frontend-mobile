@@ -181,7 +181,7 @@ export const ProfilePatientScreen = () => {
             <Button
               title={t("logoutDialog.confirm")}
               onPress={handleLogoutConfirm}
-              disabled={isLoggingOut}
+              disabled={isLoggingOut} loading={isLoggingOut}
             />
           </>
         }

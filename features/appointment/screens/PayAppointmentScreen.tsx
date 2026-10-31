@@ -3,12 +3,14 @@ import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import ChevronLeft from "lucide-react-native/icons/chevron-left";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 
 import { payAppointment } from "../api/payment";
 import { StepPayment } from "../components/steps/StepPayment";
+import { AppointmentSummary } from "../components/AppointmentSummaryCard";
+import { useMyAppointments } from "../hooks/useMyAppointments";
 import { EMPTY_PAYMENT } from "../hooks/useRegisterAppointmentForm";
 import { AppointmentPaymentData } from "../types/appointment";
 import { validatePayment } from "../validation/appointment.validation";
@@ -28,6 +30,12 @@ export const PayAppointmentScreen = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   // a resposta do pagamento se perdeu: não dá para saber se foi cobrado, então não oferece nova tentativa
   const [outcomeUnknown, setOutcomeUnknown] = useState(false);
+
+  const { appointments } = useMyAppointments();
+  const summary = useMemo<AppointmentSummary | undefined>(() => {
+    const appointment = appointments.find((item) => item.id === params.id);
+    return appointment && { doctorName: appointment.doctorName, date: appointment.date, time: appointment.time };
+  }, [appointments, params.id]);
 
   const handlePay = async () => {
     if (isSubmitting || !params.id) return;
@@ -75,6 +83,7 @@ export const PayAppointmentScreen = () => {
       >
         <Pressable
           onPress={() => router.back()}
+          disabled={isSubmitting}
           accessibilityRole="button"
           accessibilityLabel={tCommon("a11y.back")}
           className="h-11 w-11 items-center justify-center rounded-full -ml-2"
@@ -90,7 +99,7 @@ export const PayAppointmentScreen = () => {
       </View>
 
       <ScrollView className="flex-1 px-4 pt-6" style={{ backgroundColor: theme.surface }}>
-        <StepPayment data={payment} onChange={setPayment} errors={errors} />
+        <StepPayment data={payment} onChange={setPayment} errors={errors} summary={summary} />
 
         <View className="h-24" />
       </ScrollView>
@@ -107,9 +116,16 @@ export const PayAppointmentScreen = () => {
         )}
 
         <Button
-          title={outcomeUnknown ? t("appointment.actions.viewAppointments") : t("myAppointments.pay.confirm")}
+          title={
+            outcomeUnknown
+              ? t("appointment.actions.viewAppointments")
+              : isSubmitting
+                ? t("appointment.actions.processingPayment")
+                : t("myAppointments.pay.confirm")
+          }
           onPress={outcomeUnknown ? () => router.replace("/(appointment)/list") : handlePay}
-          disabled={isSubmitting || !params.id}
+          loading={isSubmitting}
+          disabled={!params.id}
         />
       </View>
     </KeyboardAvoidingView>

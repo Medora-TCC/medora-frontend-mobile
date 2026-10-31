@@ -99,7 +99,12 @@ export const FindDoctorScreen = () => {
     const handleScheduleConsultation = (doctor: Doctor) => {
         router.push({
             pathname: "/(appointment)/book",
-            params: { doctorId: doctor.id, doctorName: doctor.name },
+            params: {
+                    doctorId: doctor.id,
+                    doctorName: doctor.name,
+                    doctorSpecialty: doctor.specialty,
+                    price: doctor.teleconsultationPrice,
+                },
         });
     };
 

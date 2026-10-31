@@ -12,7 +12,9 @@
       "continue": "Continue",
       "back": "Back",
       "confirm": "Confirm Appointment",
-      "viewAppointments": "View my appointments"
+      "viewAppointments": "View my appointments",
+      "processingPayment": "Processing payment...",
+      "scheduling": "Scheduling..."
     },
 
     "consultation": {
@@ -29,6 +31,12 @@
       "loadError": "Could not load the available times.",
       "retry": "Try again",
       "noSlots": "No free times in the next 30 days for this type of visit."
+    },
+
+    "summary": {
+      "title": "Your appointment",
+      "when": "{{date}} at {{time}}",
+      "price": "Price: {{price}}"
     },
 
     "payment": {

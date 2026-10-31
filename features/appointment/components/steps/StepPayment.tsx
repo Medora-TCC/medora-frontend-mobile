@@ -14,14 +14,16 @@ import {
 } from "@/shared/utils/masks";
 
 import { AppointmentPaymentData } from "../../types/appointment";
+import { AppointmentSummary, AppointmentSummaryCard } from "../AppointmentSummaryCard";
 
 type Props = {
   data: AppointmentPaymentData;
   onChange: (data: AppointmentPaymentData) => void;
   errors: Record<string, string>;
+  summary?: AppointmentSummary;
 };
 
-export const StepPayment = ({ data, onChange, errors }: Props) => {
+export const StepPayment = ({ data, onChange, errors, summary }: Props) => {
   const theme = useTheme();
   const { t } = useTranslation("appointments");
 
@@ -32,6 +34,8 @@ export const StepPayment = ({ data, onChange, errors }: Props) => {
 
   return (
     <View>
+      {summary && <AppointmentSummaryCard summary={summary} />}
+
       <Text
         className="text-2xl mb-1"
         style={{ color: theme.textPrimary, fontFamily: fonts.heading }}

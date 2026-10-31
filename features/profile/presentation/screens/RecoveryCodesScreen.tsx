@@ -182,12 +182,12 @@ export const RecoveryCodesScreen = () => {
 
         <View className="gap-3">
           {step === "intro" && (
-            <Button title={t("recoveryCodes.intro.generate")} onPress={handleStart} disabled={submitting} />
+            <Button title={t("recoveryCodes.intro.generate")} onPress={handleStart} disabled={submitting} loading={submitting} />
           )}
 
           {step === "verify" && (
             <>
-              <Button title={t("recoveryCodes.verify.confirm")} onPress={handleConfirm} disabled={submitting} />
+              <Button title={t("recoveryCodes.verify.confirm")} onPress={handleConfirm} disabled={submitting} loading={submitting} />
               {!challenge?.useAuthenticationApp && (
                 <Button
                   title={t("recoveryCodes.verify.resend")}

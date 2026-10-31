@@ -329,7 +329,7 @@ export const MfaScreen = () => {
         <Button
           title={t("mfa.verify")}
           onPress={handleVerify}
-          disabled={isVerifying || (!recoveryMode && challenge === null)}
+          disabled={isVerifying || (!recoveryMode && challenge === null)} loading={isVerifying}
         />
         <Button
           title={t("mfa.backToLogin")}

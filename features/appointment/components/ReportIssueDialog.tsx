@@ -52,7 +52,7 @@ export const ReportIssueDialog = ({
             title={t("myAppointments.issueDialog.submit")}
             onPress={() => reason && onSubmit(reason)}
             variant="primary"
-            disabled={!reason || submitting}
+            disabled={!reason || submitting} loading={submitting}
           />
         </>
       }
