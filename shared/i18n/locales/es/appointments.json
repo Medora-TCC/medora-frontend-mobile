@@ -28,6 +28,13 @@
       "availableSlots": "Horarios disponibles",
       "durationInfo": "Cada consulta dura aproximadamente 30 minutos.",
       "date": "Fecha",
+      "sort": {
+        "label": "Ordenar por",
+        "soonest": "Más próximas",
+        "farthest": "Más lejanas",
+        "newest": "Más recientes",
+        "oldest": "Más antiguas"
+      },
       "loadError": "No se pudieron cargar los horarios.",
       "retry": "Reintentar",
       "noSlots": "No hay horarios libres en los próximos 30 días para esta modalidad."

@@ -11,10 +11,11 @@ import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native"
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
 import { AppointmentCard } from "../components/list/AppointmentCard";
+import { AppointmentSortOptions, AppointmentSortOrder } from "../components/list/AppointmentSortOptions";
 import { useCancelAppointment } from "../hooks/useCancelAppointment";
 import { useRateDoctor } from "../hooks/useRateDoctor";
 import { splitAppointments, useMyAppointments } from "../hooks/useMyAppointments";
-import { AppointmentStatus } from "../types/myAppointment";
+import { AppointmentStatus, MyAppointment } from "../types/myAppointment";
 
 type TabKey = "upcoming" | "history";
 
@@ -25,6 +26,11 @@ export const AppointmentListScreen = () => {
 
   const { appointments, status, reload, refresh, refreshing, cancel } = useMyAppointments();
   const [activeTab, setActiveTab] = useState<TabKey>("upcoming");
+  // cada aba guarda a sua ordem: agendadas pela mais próxima, histórico pela mais recente
+  const [sortOrder, setSortOrder] = useState<Record<TabKey, AppointmentSortOrder>>({
+    upcoming: "asc",
+    history: "desc",
+  });
 
   const cancelFlow = useCancelAppointment(cancel, t, () => setActiveTab("history"));
   const rateFlow = useRateDoctor(t);
@@ -35,7 +41,14 @@ export const AppointmentListScreen = () => {
     [appointments, ratingOf],
   );
 
-  const list = activeTab === "upcoming" ? upcoming : history;
+  const list = useMemo(() => {
+    const direction = sortOrder[activeTab] === "asc" ? 1 : -1;
+    const startOf = (a: MyAppointment) => (a.startDateTime ? Date.parse(a.startDateTime) : 0);
+
+    return [...(activeTab === "upcoming" ? upcoming : history)].sort(
+      (a, b) => direction * (startOf(a) - startOf(b)),
+    );
+  }, [activeTab, sortOrder, upcoming, history]);
 
   const handleOpenDetails = (id: string) => {
     router.push({ pathname: "/(appointment)/[id]", params: { id } } as never);
@@ -121,18 +134,36 @@ export const AppointmentListScreen = () => {
             </Text>
           </View>
         ) : (
-          list.map((a) => (
-            <AppointmentCard
-              key={a.id}
-              appointment={a}
-              onPress={() => handleOpenDetails(a.id)}
-              onJoinRoom={() => handleJoinRoom(a.id)}
-              onPay={() => handlePay(a.id)}
-              onRate={
-                a.status === AppointmentStatus.Completed ? () => rateFlow.open(a) : undefined
+          <>
+            <AppointmentSortOptions
+              label={t("myAppointments.list.sort.label")}
+              options={
+                activeTab === "upcoming"
+                  ? [
+                      { key: "asc", label: t("myAppointments.list.sort.soonest") },
+                      { key: "desc", label: t("myAppointments.list.sort.farthest") },
+                    ]
+                  : [
+                      { key: "desc", label: t("myAppointments.list.sort.newest") },
+                      { key: "asc", label: t("myAppointments.list.sort.oldest") },
+                    ]
               }
+              selected={sortOrder[activeTab]}
+              onSelect={(order) => setSortOrder((current) => ({ ...current, [activeTab]: order }))}
             />
-          ))
+            {list.map((a) => (
+              <AppointmentCard
+                key={a.id}
+                appointment={a}
+                onPress={() => handleOpenDetails(a.id)}
+                onJoinRoom={() => handleJoinRoom(a.id)}
+                onPay={() => handlePay(a.id)}
+                onRate={
+                  a.status === AppointmentStatus.Completed ? () => rateFlow.open(a) : undefined
+                }
+              />
+            ))}
+          </>
         )}
       </ScrollView>
 

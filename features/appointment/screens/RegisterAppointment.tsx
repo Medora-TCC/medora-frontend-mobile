@@ -199,7 +199,7 @@ export const RegisterAppointmentScreen = () => {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={{ backgroundColor: theme.surfaceAlt }}
     >
-      <View className="px-4 pt-4 pb-2" style={{ backgroundColor: theme.surface }}>
+      <View className="px-4 pt-12 pb-2" style={{ backgroundColor: theme.surface }}>
         <Text
           className="text-xl text-center mb-4"
           style={{ color: theme.textPrimary, fontFamily: fonts.heading }}

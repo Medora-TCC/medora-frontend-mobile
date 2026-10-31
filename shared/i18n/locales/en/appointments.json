@@ -28,6 +28,13 @@
       "availableSlots": "Available times",
       "durationInfo": "Each appointment lasts about 30 minutes.",
       "date": "Date",
+      "sort": {
+        "label": "Sort by",
+        "soonest": "Soonest",
+        "farthest": "Latest",
+        "newest": "Newest",
+        "oldest": "Oldest"
+      },
       "loadError": "Could not load the available times.",
       "retry": "Try again",
       "noSlots": "No free times in the next 30 days for this type of visit."
