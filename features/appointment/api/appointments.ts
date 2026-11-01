@@ -36,6 +36,7 @@ interface PatientAppointmentOutput {
   appointmentId: number;
   startDateTime: string;
   endDateTime: string;
+  meetingCode?: string;
   // "dd/MM/yyyy HH:mm" no fuso do médico
   localStartDateTime: string;
   status: AppointmentStatus;
@@ -65,6 +66,7 @@ const toMyAppointment = (item: PatientAppointmentOutput, now: number): MyAppoint
     doctorName: item.doctorName,
     date,
     time,
+    meetingCode: item.meetingCode,
     startDateTime: item.startDateTime,
     consultationType: item.type === "Online" ? ConsultationType.TELEMEDICINE : ConsultationType.IN_PERSON,
     status: item.status,

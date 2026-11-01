@@ -19,6 +19,8 @@ export const isWebRTCAvailable = mod !== null;
 
 export const RTCView = mod?.RTCView ?? null;
 export const RTCPeerConnection = mod?.RTCPeerConnection ?? null;
+export const RTCIceCandidate = mod?.RTCIceCandidate ?? null;
+export const RTCSessionDescription = mod?.RTCSessionDescription ?? null;
 export const mediaDevices = mod?.mediaDevices ?? null;
 
 export type MediaStream = import("react-native-webrtc").MediaStream;

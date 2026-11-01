@@ -17,6 +17,10 @@ import { useChat } from "../hooks/useChat";
 import { useTelemedicineConsent } from "../hooks/useTelemedicineConsent";
 import { useTeleconsultation } from "../hooks/useTeleconsultation";
 
+import * as SecureStore from "expo-secure-store";
+import { getAccessToken } from "@/shared/auth/tokenStore";
+import { BASE_URL } from "@/shared/api/http";
+
 export const TeleconsultationScreen = () => {
   const router = useRouter();
   const { t } = useTranslation("teleconsultation");
@@ -25,11 +29,13 @@ export const TeleconsultationScreen = () => {
   // não existe GET de uma consulta só: busca a lista e procura pelo id (como no detalhe)
   const { appointments } = useMyAppointments();
   const appointment = appointments.find((a) => a.id === params.id);
+  console.log(appointment);
   const doctorName = appointment?.doctorName ?? "";
   const doctorSpecialty = appointment?.doctorSpecialty ?? "";
 
   const consent = useTelemedicineConsent(params.id);
   const consented = consent.state === "accepted";
+  const meetingCode = appointment?.meetingCode;
 
   const {
     localStream,
@@ -40,7 +46,12 @@ export const TeleconsultationScreen = () => {
     toggleMic,
     toggleCamera,
     endCall,
-  } = useTeleconsultation({ enabled: consented });
+  } = useTeleconsultation({
+    enabled: consented && !!meetingCode,
+    meetingCode: meetingCode ?? "",
+    apiBase: BASE_URL, 
+    getAccessToken: getAccessToken,
+  });
 
   const [showChat, setShowChat] = useState(false);
   const { messages, sendMessage } = useChat();
