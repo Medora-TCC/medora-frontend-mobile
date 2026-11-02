@@ -11,7 +11,7 @@ import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native"
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
 import { AppointmentCard } from "../components/list/AppointmentCard";
-import { AppointmentSortOptions, AppointmentSortOrder } from "../components/list/AppointmentSortOptions";
+import { AppointmentSortKey, AppointmentSortOptions } from "../components/list/AppointmentSortOptions";
 import { useCancelAppointment } from "../hooks/useCancelAppointment";
 import { useRateDoctor } from "../hooks/useRateDoctor";
 import { splitAppointments, useMyAppointments } from "../hooks/useMyAppointments";
@@ -26,11 +26,7 @@ export const AppointmentListScreen = () => {
 
   const { appointments, status, reload, refresh, refreshing, cancel } = useMyAppointments();
   const [activeTab, setActiveTab] = useState<TabKey>("upcoming");
-  // cada aba guarda a sua ordem: agendadas pela mais próxima, histórico pela mais recente
-  const [sortOrder, setSortOrder] = useState<Record<TabKey, AppointmentSortOrder>>({
-    upcoming: "asc",
-    history: "desc",
-  });
+  const [sortKey, setSortKey] = useState<AppointmentSortKey>("date");
 
   const cancelFlow = useCancelAppointment(cancel, t, () => setActiveTab("history"));
   const rateFlow = useRateDoctor(t);
@@ -42,13 +38,18 @@ export const AppointmentListScreen = () => {
   );
 
   const list = useMemo(() => {
-    const direction = sortOrder[activeTab] === "asc" ? 1 : -1;
+    const source = activeTab === "upcoming" ? upcoming : history;
+
+    if (sortKey === "name") {
+      return [...source].sort((a, b) => a.doctorName.localeCompare(b.doctorName, undefined, { sensitivity: "base" }));
+    }
+
+    // "mais recentes" = mais perto de hoje: nas agendadas a próxima primeiro, no histórico a última que passou
+    const direction = activeTab === "upcoming" ? 1 : -1;
     const startOf = (a: MyAppointment) => (a.startDateTime ? Date.parse(a.startDateTime) : 0);
 
-    return [...(activeTab === "upcoming" ? upcoming : history)].sort(
-      (a, b) => direction * (startOf(a) - startOf(b)),
-    );
-  }, [activeTab, sortOrder, upcoming, history]);
+    return [...source].sort((a, b) => direction * (startOf(a) - startOf(b)));
+  }, [activeTab, sortKey, upcoming, history]);
 
   const handleOpenDetails = (id: string) => {
     router.push({ pathname: "/(appointment)/[id]", params: { id } } as never);
@@ -137,19 +138,12 @@ export const AppointmentListScreen = () => {
           <>
             <AppointmentSortOptions
               label={t("myAppointments.list.sort.label")}
-              options={
-                activeTab === "upcoming"
-                  ? [
-                      { key: "asc", label: t("myAppointments.list.sort.soonest") },
-                      { key: "desc", label: t("myAppointments.list.sort.farthest") },
-                    ]
-                  : [
-                      { key: "desc", label: t("myAppointments.list.sort.newest") },
-                      { key: "asc", label: t("myAppointments.list.sort.oldest") },
-                    ]
-              }
-              selected={sortOrder[activeTab]}
-              onSelect={(order) => setSortOrder((current) => ({ ...current, [activeTab]: order }))}
+              options={[
+                { key: "date", label: t("myAppointments.list.sort.date") },
+                { key: "name", label: t("myAppointments.list.sort.name") },
+              ]}
+              selected={sortKey}
+              onSelect={setSortKey}
             />
             {list.map((a) => (
               <AppointmentCard

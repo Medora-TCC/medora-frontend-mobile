@@ -96,10 +96,8 @@
       },
       "sort": {
         "label": "Ordenar por",
-        "soonest": "Mais próximas",
-        "farthest": "Mais distantes",
-        "newest": "Mais recentes",
-        "oldest": "Mais antigas"
+        "date": "Mais recentes",
+        "name": "Ordem alfabética"
       },
       "loadError": "Não foi possível carregar suas consultas.",
       "retry": "Tentar novamente"

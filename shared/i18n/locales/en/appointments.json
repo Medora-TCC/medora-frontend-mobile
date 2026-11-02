@@ -96,10 +96,8 @@
       },
       "sort": {
         "label": "Sort by",
-        "soonest": "Soonest",
-        "farthest": "Latest",
-        "newest": "Newest",
-        "oldest": "Oldest"
+        "date": "Most recent",
+        "name": "Alphabetical"
       },
       "loadError": "Could not load your appointments.",
       "retry": "Try again"
