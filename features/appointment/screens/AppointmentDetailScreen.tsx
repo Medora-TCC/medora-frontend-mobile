@@ -130,7 +130,11 @@ export const AppointmentDetailScreen = () => {
       >
         <View className="mb-4">
           <AppointmentStatusBadge status={appointment.status} />
-          <AppointmentStatusNotice status={appointment.status} isOnline={isOnline} />
+          <AppointmentStatusNotice
+            status={appointment.status}
+            cancellationReason={appointment.cancellationReason}
+            isOnline={isOnline}
+          />
         </View>
 
         <Pressable
