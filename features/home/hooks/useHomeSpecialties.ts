@@ -42,7 +42,7 @@ export const useHomeSpecialties = () => {
                     key: String(id),
                     title: name,
                     icon: (color: string) => createElement(specialtyIcon(name), { size: 20, color }),
-                    onPress: () => router.push({ pathname: "/(doctor)/find", params: { specialty: name } }),
+                    onPress: () => router.navigate({ pathname: "/(tabs)/find", params: { specialty: name } }),
                 })),
         [data, doctorCount],
     );

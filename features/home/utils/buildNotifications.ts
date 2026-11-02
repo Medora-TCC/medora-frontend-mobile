@@ -31,7 +31,7 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
 
     const base = {
         time: whenLabel(appointment, now),
-        href: "/(appointment)/list" as const,
+        href: "/(tabs)/list" as const,
         at: start,
         urgent: false,
     };

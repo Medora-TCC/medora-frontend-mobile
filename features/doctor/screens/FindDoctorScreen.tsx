@@ -4,7 +4,7 @@ import { Input } from "@/shared/components/Input";
 import { Loading } from "@/shared/components/Loading";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { DoctorListSection } from "../components/DoctorListSection";
 import { FilterModal } from "../components/FilterModal";
@@ -34,6 +34,11 @@ export const FindDoctorScreen = () => {
 
     const [searchText, setSearchText] = useState("");
     const [selectedSpecialty, setSelectedSpecialty] = useState<string>(params.specialty || "");
+
+    // a busca é uma aba e continua montada: a especialidade escolhida no início chega por parâmetro
+    useEffect(() => {
+        if (params.specialty !== undefined) setSelectedSpecialty(params.specialty);
+    }, [params.specialty]);
     const [filterPresential, setFilterPresential] = useState(false);
     const [filterTeleconsultation, setFilterTeleconsultation] = useState(false);
     const [filterFavorites, setFilterFavorites] = useState(false);

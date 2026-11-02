@@ -58,7 +58,7 @@ export const PayAppointmentScreen = () => {
         installments: Number.parseInt(payment.installments, 10) || 1,
       });
 
-      router.replace("/(appointment)/list");
+      router.replace("/(tabs)/list");
     } catch (error) {
       setOutcomeUnknown(isPaymentOutcomeUnknown(error));
       setSubmitError(t(cardPaymentErrorKey(error)));
@@ -123,7 +123,7 @@ export const PayAppointmentScreen = () => {
                 ? t("appointment.actions.processingPayment")
                 : t("myAppointments.pay.confirm")
           }
-          onPress={outcomeUnknown ? () => router.replace("/(appointment)/list") : handlePay}
+          onPress={outcomeUnknown ? () => router.replace("/(tabs)/list") : handlePay}
           loading={isSubmitting}
           disabled={!params.id}
         />

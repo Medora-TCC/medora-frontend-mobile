@@ -115,7 +115,7 @@ export const RegisterAppointmentScreen = () => {
 
     // a consulta já existe: mudar o horário agora criaria outra; o pagamento segue em Minhas Consultas
     if (createdAppointmentId !== undefined) {
-      router.replace("/(appointment)/list");
+      router.replace("/(tabs)/list");
     } else if (currentStep === 0) {
       router.back();
     } else {
@@ -157,7 +157,7 @@ export const RegisterAppointmentScreen = () => {
         });
       }
 
-      router.replace("/(appointment)/list");
+      router.replace("/(tabs)/list");
     } catch (error) {
       if (isSlotTaken(error)) {
         reloadAvailability();
@@ -274,7 +274,7 @@ export const RegisterAppointmentScreen = () => {
                   ? t("appointment.actions.confirm")
                   : t("appointment.actions.continue")
           }
-          onPress={outcomeUnknown ? () => router.replace("/(appointment)/list") : handleContinue}
+          onPress={outcomeUnknown ? () => router.replace("/(tabs)/list") : handleContinue}
           loading={isSubmitting}
         />
 

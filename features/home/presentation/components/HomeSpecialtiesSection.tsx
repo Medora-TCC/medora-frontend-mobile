@@ -6,5 +6,5 @@ export const HomeSpecialtiesSection = () => {
     const { specialties } = useHomeSpecialties();
 
     // O "+" abre a busca sem filtro, onde aparecem todas as especialidades
-    return <SpecialtyCardGrid items={specialties} onSeeAll={() => router.push("/(doctor)/find")} />;
+    return <SpecialtyCardGrid items={specialties} onSeeAll={() => router.navigate({ pathname: "/(tabs)/find", params: { specialty: "" } })} />;
 };

@@ -58,7 +58,7 @@ export default function RootLayout() {
             <AuthProvider>
               <PatientProvider>
                 <SessionTimeoutShell>
-                  <Stack screenOptions={{ headerShown: false }} />
+                  <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }} />
                 </SessionTimeoutShell>
               </PatientProvider>
             </AuthProvider>
