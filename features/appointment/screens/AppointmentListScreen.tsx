@@ -2,7 +2,7 @@ import { HomeBottomNav } from "@/features/home/presentation/components/HomeBotto
 import { useTheme } from "@/providers/ThemeProvider";
 import { Loading } from "@/shared/components/Loading";
 import { PillTabs } from "@/shared/components/PillTabs";
-import { TopBar } from "@/shared/components/TopBar";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
@@ -65,7 +65,7 @@ export const AppointmentListScreen = () => {
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
-      <TopBar title={t("myAppointments.list.title")} />
+      <ScreenHeader title={t("myAppointments.list.title")} showBack={false} />
 
       <View className="px-4 pb-4 pt-4" style={{ backgroundColor: theme.surface }}>
         <PillTabs<TabKey>

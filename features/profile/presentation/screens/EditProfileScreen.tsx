@@ -12,7 +12,7 @@ import { updateProfileErrorMessage } from "../../api/profile";
 import { usePatient } from "../../state/PatientProvider";
 import { Patient } from "../../types/patient";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { useTheme } from "@/providers/ThemeProvider";
 
 const digits = (value: string) => value.replaceAll(/\D/g, "");

@@ -8,7 +8,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { usePatient } from "../../state/PatientProvider";
 import { OptionPickerDialog } from "../components/OptionPickerDialog";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 
 type LanguageOption = "pt" | "en" | "es";
 

@@ -2,10 +2,10 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
 import { Loading } from "@/shared/components/Loading";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import CalendarDays from "lucide-react-native/icons/calendar-days";
-import ChevronLeft from "lucide-react-native/icons/chevron-left";
 import ChevronRight from "lucide-react-native/icons/chevron-right";
 import Clock from "lucide-react-native/icons/clock";
 import FileText from "lucide-react-native/icons/file-text";
@@ -30,7 +30,6 @@ export const AppointmentDetailScreen = () => {
   const theme = useTheme();
   const router = useRouter();
   const { t } = useTranslation("appointments");
-  const { t: tCommon } = useTranslation("common");
   const params = useLocalSearchParams<{ id?: string }>();
 
   // não existe GET de uma consulta só: busca a lista e procura pelo id
@@ -97,29 +96,7 @@ export const AppointmentDetailScreen = () => {
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
-      <View
-        className="flex-row items-center gap-2 px-4 pb-4 pt-12"
-        style={{
-          backgroundColor: theme.surface,
-          borderBottomColor: theme.border,
-          borderBottomWidth: 1,
-        }}
-      >
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel={tCommon("a11y.back")}
-          className="h-11 w-11 items-center justify-center rounded-full -ml-2"
-        >
-          <ChevronLeft size={24} color={theme.textPrimary} />
-        </Pressable>
-        <Text
-          className="text-xl flex-1"
-          style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
-        >
-          {t("myAppointments.detail.title")}
-        </Text>
-      </View>
+      <ScreenHeader title={t("myAppointments.detail.title")} />
 
       <ScrollView
         className="flex-1 px-4 pt-4"

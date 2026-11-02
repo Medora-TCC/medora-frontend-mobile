@@ -1,6 +1,8 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Stepper } from "@/shared/components/Stepper";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
+import { ScreenFooter } from "@/shared/components/ScreenFooter";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -198,17 +200,12 @@ export const RegisterAppointmentScreen = () => {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={{ backgroundColor: theme.surfaceAlt }}
     >
-      <View className="px-4 pt-12 pb-2" style={{ backgroundColor: theme.surface }}>
-        <Text
-          className="text-xl text-center mb-4"
-          style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
-        >
-          {t("appointment.title")}
-        </Text>
+      <ScreenHeader title={t("appointment.title")} onBack={handleBack} />
 
+      <View className="px-4 pt-3 pb-2" style={{ backgroundColor: theme.surface }}>
         {!!params.doctorName && currentStepKey !== "payment" && (
           <Text
-            className="text-sm text-center mb-4 -mt-2"
+            className="text-sm text-center mb-3"
             style={{ color: theme.textSecondary, fontFamily: fonts.body }}
           >
             {params.doctorName}
@@ -253,7 +250,7 @@ export const RegisterAppointmentScreen = () => {
         <View className="h-24" />
       </ScrollView>
 
-      <View className="px-4 pt-3 pb-6" style={{ backgroundColor: theme.surface }}>
+      <ScreenFooter>
         {!!submitError && (
           <Text
             accessibilityRole="alert"
@@ -283,7 +280,7 @@ export const RegisterAppointmentScreen = () => {
             {t("appointment.actions.back")}
           </Text>
         </Pressable>
-      </View>
+      </ScreenFooter>
     </KeyboardAvoidingView>
   );
 };

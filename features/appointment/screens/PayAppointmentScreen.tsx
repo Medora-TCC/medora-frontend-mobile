@@ -1,11 +1,11 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
-import { fonts } from "@/shared/theme/constants/fonts";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
+import { ScreenFooter } from "@/shared/components/ScreenFooter";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import ChevronLeft from "lucide-react-native/icons/chevron-left";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
 
 import { payAppointment } from "../api/payment";
 import { StepPayment } from "../components/steps/StepPayment";
@@ -21,7 +21,6 @@ export const PayAppointmentScreen = () => {
   const theme = useTheme();
   const router = useRouter();
   const { t } = useTranslation("appointments");
-  const { t: tCommon } = useTranslation("common");
   const params = useLocalSearchParams<{ id?: string }>();
 
   const [payment, setPayment] = useState<AppointmentPaymentData>({ ...EMPTY_PAYMENT });
@@ -73,30 +72,12 @@ export const PayAppointmentScreen = () => {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={{ backgroundColor: theme.surfaceAlt }}
     >
-      <View
-        className="flex-row items-center gap-2 px-4 pb-4 pt-12"
-        style={{
-          backgroundColor: theme.surface,
-          borderBottomColor: theme.border,
-          borderBottomWidth: 1,
+      <ScreenHeader
+        title={t("myAppointments.pay.title")}
+        onBack={() => {
+          if (!isSubmitting) router.back();
         }}
-      >
-        <Pressable
-          onPress={() => router.back()}
-          disabled={isSubmitting}
-          accessibilityRole="button"
-          accessibilityLabel={tCommon("a11y.back")}
-          className="h-11 w-11 items-center justify-center rounded-full -ml-2"
-        >
-          <ChevronLeft size={24} color={theme.textPrimary} />
-        </Pressable>
-        <Text
-          className="text-xl flex-1"
-          style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
-        >
-          {t("myAppointments.pay.title")}
-        </Text>
-      </View>
+      />
 
       <ScrollView className="flex-1 px-4 pt-6" style={{ backgroundColor: theme.surface }}>
         <StepPayment data={payment} onChange={setPayment} errors={errors} summary={summary} />
@@ -104,7 +85,7 @@ export const PayAppointmentScreen = () => {
         <View className="h-24" />
       </ScrollView>
 
-      <View className="px-4 pt-3 pb-6" style={{ backgroundColor: theme.surface }}>
+      <ScreenFooter>
         {!!submitError && (
           <Text
             accessibilityRole="alert"
@@ -127,7 +108,7 @@ export const PayAppointmentScreen = () => {
           loading={isSubmitting}
           disabled={!params.id}
         />
-      </View>
+      </ScreenFooter>
     </KeyboardAvoidingView>
   );
 };

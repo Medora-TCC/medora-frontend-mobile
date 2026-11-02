@@ -1,4 +1,4 @@
-import { ScreenHeader } from "@/features/profile/presentation/components/ScreenHeader";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { useTheme } from "@/providers/ThemeProvider";
 import { InlineLink } from "@/shared/components/InlineLink";
 import { fonts } from "@/shared/theme/constants/fonts";

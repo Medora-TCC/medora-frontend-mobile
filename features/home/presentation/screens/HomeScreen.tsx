@@ -9,6 +9,7 @@ import Bell from "lucide-react-native/icons/bell";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { HomeBottomNav } from "../components/HomeBottomNav";
 import { HomeDoctorsRow } from "../components/HomeDoctorsRow";
 import { HomeSpecialtiesSection } from "../components/HomeSpecialtiesSection";
@@ -17,6 +18,7 @@ import { useNotifications } from "../../hooks/useNotifications";
 
 export default function HomeScreen() {
     const theme = useTheme();
+    const insets = useSafeAreaInsets();
     const { t } = useTranslation("common");
     const [showNotifications, setShowNotifications] = useState(false);
     const { patient } = usePatient();
@@ -32,8 +34,14 @@ export default function HomeScreen() {
     return (
         <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
             <View
-                className="relative px-4 pb-6 pt-16"
-                style={{ backgroundColor: theme.surface, borderBottomColor: theme.border, borderBottomWidth: 1 }}
+                className="relative px-4 pb-6"
+                // mesma distância da barra do celular que o cabeçalho das outras telas
+                style={{
+                    paddingTop: insets.top + 8,
+                    backgroundColor: theme.surface,
+                    borderBottomColor: theme.border,
+                    borderBottomWidth: 1,
+                }}
             >
                 <View
                     className="absolute left-0 right-0 top-0 h-1"

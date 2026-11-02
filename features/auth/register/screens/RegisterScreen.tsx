@@ -3,12 +3,13 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { ApiError } from "@/shared/api/http";
 import { Button } from "@/shared/components/Button";
 import { Stepper } from "@/shared/components/Stepper";
+import { ScreenFooter } from "@/shared/components/ScreenFooter";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 
-import { fonts } from "@/shared/theme/constants/fonts";
 import { StepAccess } from "../components/steps/StepAccess";
 import { StepPersonalData } from "../components/steps/StepPersonalData";
 import { useRegisterForm } from "../hooks/useRegisterForm";
@@ -108,11 +109,9 @@ export const RegisterScreen = () => {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={{ backgroundColor: theme.surfaceAlt }}
     >
-      <View className="flex px-4 pt-4 pb-2" style={{ backgroundColor: theme.surface }}>
-        <Text className="text-xl text-center mb-4" style={{ color: theme.textPrimary, fontFamily: fonts.heading }}>
-          {t("register.title")}
-        </Text>
+      <ScreenHeader title={t("register.title")} onBack={handleBack} />
 
+      <View className="px-4 pt-3 pb-2" style={{ backgroundColor: theme.surface }}>
         <Stepper steps={steps} currentStep={currentStep} />
       </View>
 
@@ -124,7 +123,7 @@ export const RegisterScreen = () => {
         <View className="h-24" />
       </ScrollView>
 
-      <View className="px-4 pt-3 pb-6" style={{ backgroundColor: theme.surface }}>
+      <ScreenFooter>
         {!!submitError && (
           <Text
             accessibilityRole="alert"
@@ -145,7 +144,7 @@ export const RegisterScreen = () => {
             {t("register.actions.back")}
           </Text>
         </Pressable>
-      </View>
+      </ScreenFooter>
     </KeyboardAvoidingView>
   );
 };
