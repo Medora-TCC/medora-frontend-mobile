@@ -96,6 +96,7 @@
       },
       "sort": {
         "label": "Sort by",
+        "soonest": "Soonest",
         "date": "Most recent",
         "name": "Alphabetical"
       },

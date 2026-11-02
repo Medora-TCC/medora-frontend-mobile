@@ -44,7 +44,7 @@ export const AppointmentListScreen = () => {
       return [...source].sort((a, b) => a.doctorName.localeCompare(b.doctorName, undefined, { sensitivity: "base" }));
     }
 
-    // "mais recentes" = mais perto de hoje: nas agendadas a próxima primeiro, no histórico a última que passou
+    // pela data: nas agendadas a mais próxima primeiro, no histórico a mais recente
     const direction = activeTab === "upcoming" ? 1 : -1;
     const startOf = (a: MyAppointment) => (a.startDateTime ? Date.parse(a.startDateTime) : 0);
 
@@ -139,7 +139,10 @@ export const AppointmentListScreen = () => {
             <AppointmentSortOptions
               label={t("myAppointments.list.sort.label")}
               options={[
-                { key: "date", label: t("myAppointments.list.sort.date") },
+                {
+                  key: "date",
+                  label: t(activeTab === "upcoming" ? "myAppointments.list.sort.soonest" : "myAppointments.list.sort.date"),
+                },
                 { key: "name", label: t("myAppointments.list.sort.name") },
               ]}
               selected={sortKey}
