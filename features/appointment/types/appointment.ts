@@ -24,12 +24,7 @@ export type AppointmentPaymentData = {
   installments: string;
 };
 
-export type AppointmentConfirmationData = {
-  enableReminder: boolean;
-};
-
 export type RegisterAppointmentForm = {
   schedule: AppointmentScheduleData;
   payment: AppointmentPaymentData;
-  confirmation: AppointmentConfirmationData;
 };

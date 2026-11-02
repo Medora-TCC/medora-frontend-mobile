@@ -54,14 +54,12 @@ export const RegisterAppointmentScreen = () => {
     currentStep,
     schedule,
     payment,
-    confirmation,
     errorsSchedule,
     errorsPayment,
     availability,
     availabilityStatus,
     setSchedule,
     setPayment,
-    setConfirmation,
     setErrorsSchedule,
     nextStep,
     prevStep,
@@ -90,8 +88,9 @@ export const RegisterAppointmentScreen = () => {
         doctorSpecialty: params.doctorSpecialty,
         date: schedule.selectedDate?.split("-").reverse().join("/"),
         time: schedule.selectedTime,
-        // médico sem teleconsulta não tem preço
-        price: Number.isFinite(Number(params.price)) && params.price ? Number(params.price) : undefined,
+        consultationType: schedule.consultationType,
+        // o preço é o da teleconsulta; a presencial é acertada no consultório
+        price: isTelemedicine && params.price && Number.isFinite(Number(params.price)) ? Number(params.price) : undefined,
       }
     : undefined;
 
@@ -124,7 +123,7 @@ export const RegisterAppointmentScreen = () => {
     }
   };
 
-  // o lembrete ainda não existe no backend; o pagamento só vale para teleconsulta
+  // o pagamento só vale para teleconsulta
   const handleSubmit = async () => {
     if (!schedule.selectedDate || !schedule.selectedTime) return;
 
@@ -241,7 +240,14 @@ export const RegisterAppointmentScreen = () => {
         )}
 
         {currentStepKey === "confirmation" && (
-          <StepConfirmation data={confirmation} onChange={setConfirmation} />
+          <StepConfirmation
+            summary={
+              summary && {
+                ...summary,
+                cardLastDigits: isTelemedicine ? payment.cardNumber.replace(/\D/g, "").slice(-4) : undefined,
+              }
+            }
+          />
         )}
 
         <View className="h-24" />

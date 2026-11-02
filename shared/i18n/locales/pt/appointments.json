@@ -36,6 +36,7 @@
     "summary": {
       "title": "Sua consulta",
       "when": "{{date}} às {{time}}",
+      "card": "Cartão final {{digits}}",
       "price": "Valor: {{price}}"
     },
 
@@ -53,8 +54,7 @@
 
     "confirmation": {
       "title": "Confirmar Agendamento",
-      "cancellationPolicy": "O cancelamento pode ser feito até 24 horas antes da consulta. Depois disso, não é mais possível cancelar pelo app.",
-      "reminder": "Receber lembrete antes da consulta"
+      "cancellationPolicy": "O cancelamento pode ser feito até 24 horas antes da consulta. Depois disso, não é mais possível cancelar pelo app."
     },
 
     "errors": {

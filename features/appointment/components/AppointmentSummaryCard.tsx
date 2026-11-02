@@ -3,6 +3,7 @@ import { fonts } from "@/shared/theme/constants/fonts";
 import { formatCurrency } from "@/shared/utils/currency";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
+import { ConsultationType } from "../types/appointment";
 
 export type AppointmentSummary = {
   doctorName: string;
@@ -10,16 +11,19 @@ export type AppointmentSummary = {
   // "dd/MM/yyyy" e "HH:mm"
   date?: string;
   time?: string;
+  consultationType?: ConsultationType;
   price?: number;
+  // últimos dígitos do cartão, só na confirmação
+  cardLastDigits?: string;
 };
 
 type Props = { summary: AppointmentSummary };
 
-// Lembra para quem e quando é a consulta na hora de digitar o cartão
+// Lembra para quem e quando é a consulta no pagamento e na confirmação
 export const AppointmentSummaryCard = ({ summary }: Props) => {
   const theme = useTheme();
   const { t } = useTranslation("appointments");
-  const { doctorName, doctorSpecialty, date, time, price } = summary;
+  const { doctorName, doctorSpecialty, date, time, consultationType, price, cardLastDigits } = summary;
 
   return (
     <View
@@ -43,6 +47,22 @@ export const AppointmentSummaryCard = ({ summary }: Props) => {
       {!!date && !!time && (
         <Text className="text-sm mt-1" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
           {t("appointment.summary.when", { date, time })}
+        </Text>
+      )}
+
+      {!!consultationType && (
+        <Text className="text-sm mt-1" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
+          {t(
+            consultationType === ConsultationType.TELEMEDICINE
+              ? "appointment.consultation.telemedicine"
+              : "appointment.consultation.inPerson",
+          )}
+        </Text>
+      )}
+
+      {!!cardLastDigits && (
+        <Text className="text-sm mt-1" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
+          {t("appointment.summary.card", { digits: cardLastDigits })}
         </Text>
       )}
 

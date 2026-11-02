@@ -12,7 +12,6 @@ import {
 } from "@/features/doctor/api/availability";
 
 import {
-  AppointmentConfirmationData,
   AppointmentPaymentData,
   AppointmentScheduleData,
   ConsultationType,
@@ -65,10 +64,6 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
   });
 
   const [payment, setPayment] = useState<AppointmentPaymentData>({ ...EMPTY_PAYMENT });
-
-  const [confirmation, setConfirmation] = useState<AppointmentConfirmationData>({
-    enableReminder: true,
-  });
 
   const [errorsSchedule, setErrorsSchedule] = useState<Record<string, string>>({});
   const [errorsPayment, setErrorsPayment] = useState<Record<string, string>>({});
@@ -141,7 +136,6 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
     currentStep,
     schedule,
     payment,
-    confirmation,
     errorsSchedule,
     errorsPayment,
     availability,
@@ -149,7 +143,6 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
 
     setSchedule,
     setPayment,
-    setConfirmation,
     setErrorsSchedule,
 
     nextStep,

@@ -36,6 +36,7 @@
     "summary": {
       "title": "Your appointment",
       "when": "{{date}} at {{time}}",
+      "card": "Card ending in {{digits}}",
       "price": "Price: {{price}}"
     },
 
@@ -53,8 +54,7 @@
 
     "confirmation": {
       "title": "Confirm Appointment",
-      "cancellationPolicy": "You can cancel up to 24 hours before the appointment. After that, it can no longer be cancelled in the app.",
-      "reminder": "Send a reminder before the appointment"
+      "cancellationPolicy": "You can cancel up to 24 hours before the appointment. After that, it can no longer be cancelled in the app."
     },
 
     "errors": {

@@ -36,6 +36,7 @@
     "summary": {
       "title": "Tu consulta",
       "when": "{{date}} a las {{time}}",
+      "card": "Tarjeta terminada en {{digits}}",
       "price": "Valor: {{price}}"
     },
 
@@ -53,8 +54,7 @@
 
     "confirmation": {
       "title": "Confirmar Cita",
-      "cancellationPolicy": "Puedes cancelar hasta 24 horas antes de la consulta. Después, ya no es posible cancelar desde la app.",
-      "reminder": "Enviar un recordatorio antes de la cita"
+      "cancellationPolicy": "Puedes cancelar hasta 24 horas antes de la consulta. Después, ya no es posible cancelar desde la app."
     },
 
     "errors": {
