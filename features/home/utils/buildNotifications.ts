@@ -32,6 +32,8 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
     const base = {
         time: whenLabel(appointment, now),
         href: "/(appointment)/list" as const,
+        at: start,
+        urgent: false,
     };
     const when = `${appointment.date} às ${appointment.time}`;
     const isAhead = start > now;
@@ -58,6 +60,7 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
         return {
             ...base,
             id: `soon:${appointment.id}`,
+            urgent: true,
             title: start - now <= HOUR_MS ? "Sua consulta começa em breve" : "Lembrete de consulta",
             description: online
                 ? `Teleconsulta com ${appointment.doctorName} às ${appointment.time}. A sala abre pelo card no início.`
@@ -90,6 +93,7 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
             return {
                 ...base,
                 id: `reschedule:${appointment.id}`,
+                urgent: true,
                 title: "Consulta precisa ser remarcada",
                 description: `O horário de ${when} com ${appointment.doctorName} não vai acontecer. Escolha um novo horário.`,
                 icon: "alert",
@@ -101,6 +105,7 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
                 return {
                     ...base,
                     id: `pay:${appointment.id}`,
+                    urgent: true,
                     title: "Pagamento pendente",
                     description: `Pague a teleconsulta com ${appointment.doctorName} para garantir o horário de ${when}.`,
                     icon: "card",
@@ -123,6 +128,8 @@ const fromPayment = (payment: Payment, now: number): NotificationItem | undefine
         time: formatPaymentDay(payment.date),
         href: "/(profile)/payments" as const,
         icon: "card" as const,
+        at: Date.parse(payment.date),
+        urgent: false,
     };
 
     if (payment.status === PaymentStatus.REFUNDED) {
@@ -139,6 +146,7 @@ const fromPayment = (payment: Payment, now: number): NotificationItem | undefine
         return {
             ...base,
             id: `failed:${payment.id}`,
+            urgent: true,
             title: "Pagamento não aprovado",
             description: `O pagamento da consulta com ${payment.doctorName} não foi aprovado. Tente outro cartão.`,
             tone: "danger",
@@ -151,20 +159,19 @@ const fromPayment = (payment: Payment, now: number): NotificationItem | undefine
 const isDefined = <T,>(value: T | undefined): value is T => value !== undefined;
 
 // Não há notificações no backend: elas saem do estado atual das consultas e dos pagamentos.
-// Primeiro o que pede ação ou está perto de acontecer, depois o resto.
+// Primeiro o que pede ação, do mais próximo ao mais distante; depois o resto, do mais recente ao mais antigo.
 export const buildNotifications = (
     appointments: MyAppointment[],
     payments: Payment[],
     now = Date.now(),
 ): NotificationItem[] => {
-    const fromAppointments = [...appointments]
-        .sort((a, b) => startOf(a) - startOf(b))
-        .map((appointment) => fromAppointment(appointment, now))
-        .filter(isDefined);
-    const fromPayments = payments.map((payment) => fromPayment(payment, now)).filter(isDefined);
+    const all = [
+        ...appointments.map((appointment) => fromAppointment(appointment, now)),
+        ...payments.map((payment) => fromPayment(payment, now)),
+    ].filter(isDefined);
 
-    const urgent = fromAppointments.filter((n) => n.id.startsWith("soon:") || n.tone === "warning");
-    const others = fromAppointments.filter((n) => !urgent.includes(n));
+    const urgent = all.filter((n) => n.urgent).sort((a, b) => a.at - b.at);
+    const updates = all.filter((n) => !n.urgent).sort((a, b) => b.at - a.at);
 
-    return [...urgent, ...fromPayments.filter((n) => n.tone === "danger"), ...others, ...fromPayments.filter((n) => n.tone !== "danger")];
+    return [...urgent, ...updates];
 };

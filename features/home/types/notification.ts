@@ -9,5 +9,9 @@ export type NotificationItem = {
     icon: "calendar" | "alert" | "check" | "card";
     tone: NotificationTone;
     href: "/(appointment)/list" | "/(profile)/payments";
+    // pede uma ação do paciente (pagar, remarcar, entrar na consulta): vai para a seção de cima
+    urgent: boolean;
+    // data da consulta ou do pagamento, usada para ordenar
+    at: number;
     unread?: boolean;
 };
