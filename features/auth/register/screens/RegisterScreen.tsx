@@ -10,7 +10,6 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } fro
 
 import { fonts } from "@/shared/theme/constants/fonts";
 import { StepAccess } from "../components/steps/StepAccess";
-import { StepAddress } from "../components/steps/StepAddress";
 import { StepPersonalData } from "../components/steps/StepPersonalData";
 import { useRegisterForm } from "../hooks/useRegisterForm";
 
@@ -22,12 +21,10 @@ export const RegisterScreen = () => {
   const {
     currentStep,
     personalData,
-    address,
     access,
     errorsStep1,
-    errorsStep3,
+    errorsAccess,
     setPersonalData,
-    setAddress,
     setAccess,
     handleBlurStep1,
     validateCurrentStep,
@@ -40,7 +37,6 @@ export const RegisterScreen = () => {
 
   const steps = [
     { label: t("register.steps.personalData") },
-    { label: t("register.steps.address") },
     { label: t("register.steps.access") },
   ];
 
@@ -72,7 +68,6 @@ export const RegisterScreen = () => {
     }
   };
 
-  // endereço e plano de saúde ainda não existem no cadastro do backend: não são enviados
   const handleSubmit = async () => {
     if (!personalData.sex || !personalData.race) return;
 
@@ -124,9 +119,7 @@ export const RegisterScreen = () => {
       <ScrollView className="flex-1 px-4 pt-6" style={{ backgroundColor: theme.surface }}>
         {currentStep === 0 && (<StepPersonalData data={personalData} onChange={setPersonalData} errors={errorsStep1} onBlurField={handleBlurStep1}/>)}
 
-        {currentStep === 1 && (<StepAddress data={address} onChange={setAddress} />)}
-
-        {currentStep === 2 && (<StepAccess data={access} onChange={setAccess} errors={errorsStep3}/>)}
+        {currentStep === 1 && (<StepAccess data={access} onChange={setAccess} errors={errorsAccess}/>)}
 
         <View className="h-24" />
       </ScrollView>
