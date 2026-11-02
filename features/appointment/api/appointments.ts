@@ -1,7 +1,7 @@
 import { AvailabilityType, toAvailabilityType } from "@/features/doctor/api/availability";
 import { ApiError, request } from "@/shared/api/http";
 import { ConsultationType } from "../types/appointment";
-import { AppointmentStatus, CANCELLABLE_STATUSES, MyAppointment } from "../types/myAppointment";
+import { AppointmentStatus, CANCELLABLE_STATUSES, CancellationReason, MyAppointment } from "../types/myAppointment";
 
 export interface ScheduleAppointmentInput {
   doctorId: string;
@@ -39,6 +39,7 @@ interface PatientAppointmentOutput {
   // "dd/MM/yyyy HH:mm" no fuso do médico
   localStartDateTime: string;
   status: AppointmentStatus;
+  cancellationReason: CancellationReason | null;
   type: AvailabilityType;
   doctorId: string;
   doctorName: string;
@@ -68,6 +69,7 @@ const toMyAppointment = (item: PatientAppointmentOutput, now: number): MyAppoint
     startDateTime: item.startDateTime,
     consultationType: item.type === "Online" ? ConsultationType.TELEMEDICINE : ConsultationType.IN_PERSON,
     status: item.status,
+    cancellationReason: item.cancellationReason ?? undefined,
     cancellable:
       CANCELLABLE_STATUSES.includes(item.status) &&
       Date.parse(item.startDateTime) - now >= PATIENT_CANCEL_NOTICE_MS,

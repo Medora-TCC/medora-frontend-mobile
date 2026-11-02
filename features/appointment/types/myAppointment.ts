@@ -13,6 +13,9 @@ export enum AppointmentStatus {
   Absent = "Absent",
 }
 
+// por que a consulta foi cancelada; ConfirmationExpired: o médico não confirmou em 3 dias e a reserva foi liberada
+export type CancellationReason = "CanceledByPatient" | "CanceledByDoctor" | "RejectedByDoctor" | "ConfirmationExpired";
+
 export type MyAppointment = {
   id: string;
   doctorId: string;
@@ -25,6 +28,7 @@ export type MyAppointment = {
   startDateTime?: string;
   consultationType: ConsultationType;
   status: AppointmentStatus;
+  cancellationReason?: CancellationReason;
   reason?: string;
   location?: string;
   userRating?: number;

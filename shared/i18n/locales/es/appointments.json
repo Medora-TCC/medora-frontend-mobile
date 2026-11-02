@@ -126,10 +126,11 @@
     "notice": {
       "scheduled": "El pago aún no se ha realizado. Paga para que el médico pueda confirmar la consulta.",
       "awaitingPayment": "Estamos esperando el pago de esta consulta.",
-      "awaitingConfirmation": "El monto está reservado en tu tarjeta y solo se cobrará cuando el médico confirme. Si la rechaza, no se cobra nada.",
+      "awaitingConfirmation": "El monto está reservado en tu tarjeta y solo se cobrará cuando el médico confirme. Tiene hasta 3 días (nunca después de la hora de la consulta); si la rechaza o no responde, no se cobra nada.",
       "confirmed": "Consulta confirmada y pagada. Entra a la sala a la hora de la consulta.",
       "rescheduleNeeded": "Necesitamos reprogramar esta consulta. Si pagaste, el monto se devuelve.",
-      "canceled": "Consulta cancelada. Si había una reserva o un cobro en tu tarjeta, el monto fue liberado o devuelto."
+      "canceled": "Consulta cancelada. Si había una reserva o un cobro en tu tarjeta, el monto fue liberado o devuelto.",
+      "confirmationExpired": "El médico no confirmó a tiempo y la consulta fue cancelada. El monto reservado en tu tarjeta fue liberado, sin cobro."
     },
 
     "detail": {

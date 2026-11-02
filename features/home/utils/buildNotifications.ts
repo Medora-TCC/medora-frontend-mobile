@@ -42,7 +42,10 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
             ...base,
             id: `canceled:${appointment.id}`,
             title: "Consulta cancelada",
-            description: `A consulta com ${appointment.doctorName} de ${when} foi cancelada.`,
+            description:
+                appointment.cancellationReason === "ConfirmationExpired"
+                    ? `${appointment.doctorName} não confirmou a consulta de ${when} a tempo. O valor reservado foi liberado no seu cartão.`
+                    : `A consulta com ${appointment.doctorName} de ${when} foi cancelada.`,
             icon: "alert",
             tone: "danger",
         };
