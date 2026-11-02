@@ -101,12 +101,14 @@ export const HomeUpcomingAppointmentCard = ({ appointment }: HomeUpcomingAppoint
                                     >
                                         {appointment.doctorName}
                                     </Text>
-                                    <Text
-                                        className="mt-0.5 text-xs"
-                                        style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-                                    >
-                                        {appointment.doctorSpecialty}
-                                    </Text>
+                                    {!!appointment.doctorSpecialty && (
+                                        <Text
+                                            className="mt-0.5 text-xs"
+                                            style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+                                        >
+                                            {appointment.doctorSpecialty}
+                                        </Text>
+                                    )}
                                 </View>
 
                                 <View style={{ alignItems: "flex-end" }}>
@@ -134,18 +136,20 @@ export const HomeUpcomingAppointmentCard = ({ appointment }: HomeUpcomingAppoint
                         </View>
                     </View>
 
-                    {canJoinRoom ? (
-                        <Button
-                            title={t("myAppointments.card.joinRoom")}
-                            onPress={() =>
-                                router.push({
-                                    pathname: "/(appointment)/teleconsultation",
-                                    params: { id: appointment.id },
-                                } as never)
-                            }
-                            variant="primary"
-                        />
-                    ) : (
+                    {/* na teleconsulta liberada, entrar na sala vem primeiro, mas o detalhe continua à mão */}
+                    <View className="gap-2">
+                        {canJoinRoom && (
+                            <Button
+                                title={t("myAppointments.card.joinRoom")}
+                                onPress={() =>
+                                    router.push({
+                                        pathname: "/(appointment)/teleconsultation",
+                                        params: { id: appointment.id },
+                                    } as never)
+                                }
+                                variant="primary"
+                            />
+                        )}
                         <Button
                             title={t("myAppointments.card.details")}
                             onPress={() =>
@@ -154,9 +158,9 @@ export const HomeUpcomingAppointmentCard = ({ appointment }: HomeUpcomingAppoint
                                     params: { id: appointment.id },
                                 } as never)
                             }
-                            variant="primary"
+                            variant={canJoinRoom ? "outline" : "primary"}
                         />
-                    )}
+                    </View>
                 </View>
             </View>
         </View>

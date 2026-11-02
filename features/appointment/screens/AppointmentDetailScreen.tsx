@@ -163,12 +163,14 @@ export const AppointmentDetailScreen = () => {
             >
               {appointment.doctorName}
             </Text>
-            <Text
-              className="text-sm mt-0.5"
-              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-            >
-              {appointment.doctorSpecialty}
-            </Text>
+            {!!appointment.doctorSpecialty && (
+              <Text
+                className="text-sm mt-0.5"
+                style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+              >
+                {appointment.doctorSpecialty}
+              </Text>
+            )}
             <Text
               className="text-xs mt-1"
               style={{ color: theme.primaryText, fontFamily: fonts.bodySemiBold }}
