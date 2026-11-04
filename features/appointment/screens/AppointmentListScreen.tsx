@@ -2,7 +2,7 @@ import { HomeBottomNav } from "@/features/home/presentation/components/HomeBotto
 import { useTheme } from "@/providers/ThemeProvider";
 import { Loading } from "@/shared/components/Loading";
 import { PillTabs } from "@/shared/components/PillTabs";
-import { TopBar } from "@/shared/components/TopBar";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
@@ -11,10 +11,11 @@ import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native"
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
 import { RateAppointmentDialog } from "../components/RateAppointmentDialog";
 import { AppointmentCard } from "../components/list/AppointmentCard";
+import { AppointmentSortKey, AppointmentSortOptions } from "../components/list/AppointmentSortOptions";
 import { useCancelAppointment } from "../hooks/useCancelAppointment";
 import { useRateDoctor } from "../hooks/useRateDoctor";
 import { splitAppointments, useMyAppointments } from "../hooks/useMyAppointments";
-import { AppointmentStatus } from "../types/myAppointment";
+import { AppointmentStatus, MyAppointment } from "../types/myAppointment";
 
 type TabKey = "upcoming" | "history";
 
@@ -25,6 +26,7 @@ export const AppointmentListScreen = () => {
 
   const { appointments, status, reload, refresh, refreshing, cancel } = useMyAppointments();
   const [activeTab, setActiveTab] = useState<TabKey>("upcoming");
+  const [sortKey, setSortKey] = useState<AppointmentSortKey>("date");
 
   const cancelFlow = useCancelAppointment(cancel, t, () => setActiveTab("history"));
   const rateFlow = useRateDoctor(t);
@@ -35,7 +37,19 @@ export const AppointmentListScreen = () => {
     [appointments, ratingOf],
   );
 
-  const list = activeTab === "upcoming" ? upcoming : history;
+  const list = useMemo(() => {
+    const source = activeTab === "upcoming" ? upcoming : history;
+
+    if (sortKey === "name") {
+      return [...source].sort((a, b) => a.doctorName.localeCompare(b.doctorName, undefined, { sensitivity: "base" }));
+    }
+
+    // pela data: nas agendadas a mais próxima primeiro, no histórico a mais recente
+    const direction = activeTab === "upcoming" ? 1 : -1;
+    const startOf = (a: MyAppointment) => (a.startDateTime ? Date.parse(a.startDateTime) : 0);
+
+    return [...source].sort((a, b) => direction * (startOf(a) - startOf(b)));
+  }, [activeTab, sortKey, upcoming, history]);
 
   const handleOpenDetails = (id: string) => {
     router.push({ pathname: "/(appointment)/[id]", params: { id } } as never);
@@ -51,7 +65,7 @@ export const AppointmentListScreen = () => {
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
-      <TopBar title={t("myAppointments.list.title")} />
+      <ScreenHeader title={t("myAppointments.list.title")} showBack={false} />
 
       <View className="px-4 pb-4 pt-4" style={{ backgroundColor: theme.surface }}>
         <PillTabs<TabKey>
@@ -121,18 +135,32 @@ export const AppointmentListScreen = () => {
             </Text>
           </View>
         ) : (
-          list.map((a) => (
-            <AppointmentCard
-              key={a.id}
-              appointment={a}
-              onPress={() => handleOpenDetails(a.id)}
-              onJoinRoom={() => handleJoinRoom(a.id)}
-              onPay={() => handlePay(a.id)}
-              onRate={
-                a.status === AppointmentStatus.Completed ? () => rateFlow.open(a) : undefined
-              }
+          <>
+            <AppointmentSortOptions
+              label={t("myAppointments.list.sort.label")}
+              options={[
+                {
+                  key: "date",
+                  label: t(activeTab === "upcoming" ? "myAppointments.list.sort.soonest" : "myAppointments.list.sort.date"),
+                },
+                { key: "name", label: t("myAppointments.list.sort.name") },
+              ]}
+              selected={sortKey}
+              onSelect={setSortKey}
             />
-          ))
+            {list.map((a) => (
+              <AppointmentCard
+                key={a.id}
+                appointment={a}
+                onPress={() => handleOpenDetails(a.id)}
+                onJoinRoom={() => handleJoinRoom(a.id)}
+                onPay={() => handlePay(a.id)}
+                onRate={
+                  a.status === AppointmentStatus.Completed ? () => rateFlow.open(a) : undefined
+                }
+              />
+            ))}
+          </>
         )}
       </ScrollView>
 

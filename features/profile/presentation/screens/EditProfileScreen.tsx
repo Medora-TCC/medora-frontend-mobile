@@ -12,7 +12,7 @@ import { updateProfileErrorMessage } from "../../api/profile";
 import { usePatient } from "../../state/PatientProvider";
 import { Patient } from "../../types/patient";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { useTheme } from "@/providers/ThemeProvider";
 
 const digits = (value: string) => value.replaceAll(/\D/g, "");
@@ -128,7 +128,7 @@ const EditProfileForm = ({ patient }: { patient: Patient }) => {
         )}
 
         <View className="gap-3 mt-2">
-          <Button title={t("edit.save")} onPress={handleSave} disabled={saving} />
+          <Button title={t("edit.save")} onPress={handleSave} disabled={saving} loading={saving} />
           <Button title={t("edit.cancel")} variant="secondary" onPress={() => router.back()} disabled={saving} />
         </View>
       </ScrollView>

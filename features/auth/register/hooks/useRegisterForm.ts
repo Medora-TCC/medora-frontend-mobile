@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { StepPersonalData } from "../components/steps/StepPersonalData";
-import { validateStep1, validateStep3 } from "../../validation/register.validation";
+import { validateStep1, validateAccess } from "../../validation/register.validation";
 
 export const useRegisterForm = (t: (key: string) => string) => {
   const [currentStep, setCurrentStep] = useState(0);
@@ -12,25 +12,15 @@ export const useRegisterForm = (t: (key: string) => string) => {
     telephone: "",
   });
 
-  const [address, setAddress] = useState({
-    zipCode: "",
-    street: "",
-    number: "",
-    neighborhood: "",
-    city: "",
-    state: "",
-  });
-
   const [access, setAccess] = useState({
     email: "",
     password: "",
     confirmPassword: "",
-    healthInsurance: "",
     acceptedTerms: false,
   });
 
   const [errorsStep1, setErrorsStep1] = useState<Record<string, string>>({});
-  const [errorsStep3, setErrorsStep3] = useState<Record<string, string>>({});
+  const [errorsAccess, setErrorsAccess] = useState<Record<string, string>>({});
 
   const handleBlurStep1 = (field: keyof typeof personalData) => {
     const validation = validateStep1(personalData, t);
@@ -51,13 +41,13 @@ export const useRegisterForm = (t: (key: string) => string) => {
       }
     }
 
-  if (currentStep === 2) {
-    const validation = validateStep3(access, t);
-  
-    setErrorsStep3(validation);
-  
-    if (Object.keys(validation).length > 0) return false;
-  }
+    if (currentStep === 1) {
+      const validation = validateAccess(access, t);
+
+      setErrorsAccess(validation);
+
+      if (Object.keys(validation).length > 0) return false;
+    }
 
     return true;
   };
@@ -69,13 +59,11 @@ export const useRegisterForm = (t: (key: string) => string) => {
   return {
     currentStep,
     personalData,
-    address,
     access,
     errorsStep1,
-    errorsStep3,
+    errorsAccess,
 
     setPersonalData,
-    setAddress,
     setAccess,
 
     handleBlurStep1,

@@ -8,7 +8,7 @@ import { specialtyIcon } from "../utils/specialtyIcon";
 export const useHomeSpecialties = () => {
     // se a API falhar, vem [] e a seção fica vazia (mesmo comportamento dos chips da busca)
     const data = useSpecialties();
-    const [inUse, setInUse] = useState<Set<string> | null>(null);
+    const [doctorCount, setDoctorCount] = useState<Map<string, number> | null>(null);
 
     // Mesma regra dos chips da busca: só aparece especialidade que tem algum médico,
     // senão o card abre uma lista vazia. Sem localização aqui para não pedir permissão no início.
@@ -17,7 +17,13 @@ export const useHomeSpecialties = () => {
 
         listDoctors()
             .then((doctors) => {
-                if (active) setInUse(new Set(doctors.flatMap((doctor) => doctor.specialties)));
+                if (!active) return;
+
+                const counts = new Map<string, number>();
+                doctors
+                    .flatMap((doctor) => doctor.specialties)
+                    .forEach((name) => counts.set(name, (counts.get(name) ?? 0) + 1));
+                setDoctorCount(counts);
             })
             .catch(() => {});
 
@@ -29,14 +35,16 @@ export const useHomeSpecialties = () => {
     const specialties = useMemo<SpecialtyItem[]>(
         () =>
             data
-                .filter(({ name }) => !inUse || inUse.has(name))
+                .filter(({ name }) => !doctorCount || doctorCount.has(name))
+                // A API devolve em ordem alfabética; a home mostra primeiro as que têm mais médicos
+                .sort((a, b) => (doctorCount?.get(b.name) ?? 0) - (doctorCount?.get(a.name) ?? 0))
                 .map(({ id, name }) => ({
                     key: String(id),
                     title: name,
                     icon: (color: string) => createElement(specialtyIcon(name), { size: 20, color }),
-                    onPress: () => router.push({ pathname: "/(doctor)/find", params: { specialty: name } }),
+                    onPress: () => router.navigate({ pathname: "/(tabs)/find", params: { specialty: name } }),
                 })),
-        [data, inUse],
+        [data, doctorCount],
     );
 
     return { specialties };

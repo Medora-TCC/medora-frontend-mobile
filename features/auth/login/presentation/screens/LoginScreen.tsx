@@ -175,7 +175,7 @@ export const LoginScreen = () => {
       <Button
         title={t("login.submit")}
         onPress={handleSubmit}
-        disabled={isSubmitting || locked}
+        disabled={isSubmitting || locked} loading={isSubmitting}
       />
 
       <View className="flex-row justify-center mt-6">

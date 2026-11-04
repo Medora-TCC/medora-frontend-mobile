@@ -13,6 +13,9 @@ export enum AppointmentStatus {
   Absent = "Absent",
 }
 
+// por que a consulta foi cancelada; ConfirmationExpired: o médico não confirmou em 3 dias e a reserva foi liberada
+export type CancellationReason = "CanceledByPatient" | "CanceledByDoctor" | "RejectedByDoctor" | "ConfirmationExpired";
+
 export type MyAppointment = {
   id: string;
   doctorId: string;
@@ -25,6 +28,7 @@ export type MyAppointment = {
   startDateTime?: string;
   consultationType: ConsultationType;
   status: AppointmentStatus;
+  cancellationReason?: CancellationReason;
   reason?: string;
   location?: string;
   userRating?: number;
@@ -68,9 +72,10 @@ const ISSUE_REPORTABLE_STATUSES: AppointmentStatus[] = [
   AppointmentStatus.Completed,
 ];
 
-// teleconsulta paga que já começou e ainda está no prazo; o servidor confere o resto
+// teleconsulta paga que já começou (ou já foi concluída) e ainda está no prazo; o servidor confere o resto
 export const canReportIssue = (appointment: MyAppointment, windowMs = ISSUE_REPORT_WINDOW_MS, now = Date.now()) => {
   if (!appointment.startDateTime || !ISSUE_REPORTABLE_STATUSES.includes(appointment.status)) return false;
   const start = new Date(appointment.startDateTime).getTime();
-  return start <= now && now - start <= windowMs;
+  const started = start <= now || appointment.status === AppointmentStatus.Completed;
+  return started && now - start <= windowMs;
 };

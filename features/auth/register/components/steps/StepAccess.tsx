@@ -14,7 +14,6 @@ export type StepAccess = {
   email: string;
   password: string;
   confirmPassword: string;
-  healthInsurance: string;
   acceptedTerms: boolean;
 };
 
@@ -88,10 +87,6 @@ export const StepAccess = ({ data, onChange, errors = {} }: Props) => {
           secureTextEntry={!showConfirm}
           rightElement={ <PasswordToggle isVisible={showConfirm} onToggle={() => setShowConfirm((p) => !p)} /> }
         />
-      </FormField>
-
-      <FormField label={t("register.step3.healthInsurance")} error={errors.healthInsurance}>
-        <Input value={data.healthInsurance} onChangeText={setString("healthInsurance")} />
       </FormField>
 
       <TermsCheckbox checked={data.acceptedTerms} onChange={setBoolean("acceptedTerms")} error={errors.acceptedTerms}>

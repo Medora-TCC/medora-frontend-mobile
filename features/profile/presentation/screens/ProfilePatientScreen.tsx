@@ -4,7 +4,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Dialog } from "@/shared/components/Dialog";
 import { Loading } from "@/shared/components/Loading";
-import { TopBar } from "@/shared/components/TopBar";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { maskCPF, maskPhone } from "@/shared/utils/masks";
 import { useRouter } from "expo-router";
@@ -54,7 +54,7 @@ export const ProfilePatientScreen = () => {
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
-      <TopBar title={t("profile.title")} />
+      <ScreenHeader title={t("profile.title")} showBack={false} />
 
       <ScrollView
         className="flex-1 px-4 pt-4"
@@ -181,7 +181,7 @@ export const ProfilePatientScreen = () => {
             <Button
               title={t("logoutDialog.confirm")}
               onPress={handleLogoutConfirm}
-              disabled={isLoggingOut}
+              disabled={isLoggingOut} loading={isLoggingOut}
             />
           </>
         }

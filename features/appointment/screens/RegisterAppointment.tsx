@@ -1,6 +1,8 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Stepper } from "@/shared/components/Stepper";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
+import { ScreenFooter } from "@/shared/components/ScreenFooter";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,6 +23,7 @@ import { payAppointment } from "../api/payment";
 import { StepConfirmation } from "../components/steps/StepConfirmation";
 import { StepPayment } from "../components/steps/StepPayment";
 import { StepSchedule } from "../components/steps/StepSchedule";
+import { AppointmentSummary } from "../components/AppointmentSummaryCard";
 
 import { useRegisterAppointmentForm } from "../hooks/useRegisterAppointmentForm";
 import { ConsultationType } from "../types/appointment";
@@ -34,7 +37,12 @@ export const RegisterAppointmentScreen = () => {
   const { t } = useTranslation("appointments");
 
   // o médico vem da tela de busca ou do detalhe
-  const params = useLocalSearchParams<{ doctorId?: string; doctorName?: string }>();
+  const params = useLocalSearchParams<{
+    doctorId?: string;
+    doctorName?: string;
+    doctorSpecialty?: string;
+    price?: string;
+  }>();
   const doctorId = params.doctorId ?? "";
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,14 +56,12 @@ export const RegisterAppointmentScreen = () => {
     currentStep,
     schedule,
     payment,
-    confirmation,
     errorsSchedule,
     errorsPayment,
     availability,
     availabilityStatus,
     setSchedule,
     setPayment,
-    setConfirmation,
     setErrorsSchedule,
     nextStep,
     prevStep,
@@ -78,6 +84,18 @@ export const RegisterAppointmentScreen = () => {
   const currentStepKey = steps[safeStep].key;
   const isLastStep = safeStep === steps.length - 1;
 
+  const summary: AppointmentSummary | undefined = params.doctorName
+    ? {
+        doctorName: params.doctorName,
+        doctorSpecialty: params.doctorSpecialty,
+        date: schedule.selectedDate?.split("-").reverse().join("/"),
+        time: schedule.selectedTime,
+        consultationType: schedule.consultationType,
+        // o preço é o da teleconsulta; a presencial é acertada no consultório
+        price: isTelemedicine && params.price && Number.isFinite(Number(params.price)) ? Number(params.price) : undefined,
+      }
+    : undefined;
+
   const handleContinue = () => {
     if (isSubmitting) return;
 
@@ -93,11 +111,13 @@ export const RegisterAppointmentScreen = () => {
   };
 
   const handleBack = () => {
+    if (isSubmitting) return;
+
     setSubmitError(undefined);
 
     // a consulta já existe: mudar o horário agora criaria outra; o pagamento segue em Minhas Consultas
     if (createdAppointmentId !== undefined) {
-      router.replace("/(appointment)/list");
+      router.replace("/(tabs)/list");
     } else if (currentStep === 0) {
       router.back();
     } else {
@@ -105,7 +125,7 @@ export const RegisterAppointmentScreen = () => {
     }
   };
 
-  // o lembrete ainda não existe no backend; o pagamento só vale para teleconsulta
+  // o pagamento só vale para teleconsulta
   const handleSubmit = async () => {
     if (!schedule.selectedDate || !schedule.selectedTime) return;
 
@@ -139,7 +159,7 @@ export const RegisterAppointmentScreen = () => {
         });
       }
 
-      router.replace("/(appointment)/list");
+      router.replace("/(tabs)/list");
     } catch (error) {
       if (isSlotTaken(error)) {
         reloadAvailability();
@@ -180,17 +200,12 @@ export const RegisterAppointmentScreen = () => {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={{ backgroundColor: theme.surfaceAlt }}
     >
-      <View className="px-4 pt-4 pb-2" style={{ backgroundColor: theme.surface }}>
-        <Text
-          className="text-xl text-center mb-4"
-          style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
-        >
-          {t("appointment.title")}
-        </Text>
+      <ScreenHeader title={t("appointment.title")} onBack={handleBack} />
 
-        {!!params.doctorName && (
+      <View className="px-4 pt-3 pb-2" style={{ backgroundColor: theme.surface }}>
+        {!!params.doctorName && currentStepKey !== "payment" && (
           <Text
-            className="text-sm text-center mb-4 -mt-2"
+            className="text-sm text-center mb-3"
             style={{ color: theme.textSecondary, fontFamily: fonts.body }}
           >
             {params.doctorName}
@@ -217,17 +232,25 @@ export const RegisterAppointmentScreen = () => {
             data={payment}
             onChange={setPayment}
             errors={errorsPayment}
+            summary={summary}
           />
         )}
 
         {currentStepKey === "confirmation" && (
-          <StepConfirmation data={confirmation} onChange={setConfirmation} />
+          <StepConfirmation
+            summary={
+              summary && {
+                ...summary,
+                cardLastDigits: isTelemedicine ? payment.cardNumber.replace(/\D/g, "").slice(-4) : undefined,
+              }
+            }
+          />
         )}
 
         <View className="h-24" />
       </ScrollView>
 
-      <View className="px-4 pt-3 pb-6" style={{ backgroundColor: theme.surface }}>
+      <ScreenFooter>
         {!!submitError && (
           <Text
             accessibilityRole="alert"
@@ -242,20 +265,22 @@ export const RegisterAppointmentScreen = () => {
           title={
             outcomeUnknown
               ? t("appointment.actions.viewAppointments")
-              : isLastStep
-                ? t("appointment.actions.confirm")
-                : t("appointment.actions.continue")
+              : isSubmitting
+                ? t(isTelemedicine ? "appointment.actions.processingPayment" : "appointment.actions.scheduling")
+                : isLastStep
+                  ? t("appointment.actions.confirm")
+                  : t("appointment.actions.continue")
           }
-          onPress={outcomeUnknown ? () => router.replace("/(appointment)/list") : handleContinue}
-          disabled={isSubmitting}
+          onPress={outcomeUnknown ? () => router.replace("/(tabs)/list") : handleContinue}
+          loading={isSubmitting}
         />
 
-        <Pressable className="items-center mt-3 py-2" onPress={handleBack}>
+        <Pressable className="items-center mt-3 py-2" onPress={handleBack} disabled={isSubmitting}>
           <Text className="text-sm" style={{ color: theme.textSecondary }}>
             {t("appointment.actions.back")}
           </Text>
         </Pressable>
-      </View>
+      </ScreenFooter>
     </KeyboardAvoidingView>
   );
 };

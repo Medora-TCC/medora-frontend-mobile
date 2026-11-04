@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { usePaymentsHistory } from "../../hooks/usePaymentsHistory";
 import { PaymentListItem } from "../components/PaymentListItem";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 
 type PeriodKey = "all" | "last30" | "last90" | "year";
 

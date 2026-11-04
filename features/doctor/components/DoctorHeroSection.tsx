@@ -4,6 +4,7 @@ import ArrowLeft from "lucide-react-native/icons/arrow-left";
 import Heart from "lucide-react-native/icons/heart";
 import { useTranslation } from "react-i18next";
 import { Image, Pressable, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Doctor } from "../types/doctor";
 type DoctorHeroSectionProps = {
     doctor: Doctor;
@@ -18,6 +19,8 @@ export const DoctorHeroSection = ({
 }: DoctorHeroSectionProps) => {
     const theme = useTheme();
     const { t } = useTranslation("common");
+    // os botões ficam sobre a foto, logo abaixo da barra do celular
+    const insets = useSafeAreaInsets();
 
     return (
         <View className="relative">
@@ -42,8 +45,8 @@ export const DoctorHeroSection = ({
                 onPress={onBack}
                 accessibilityRole="button"
                 accessibilityLabel={t("a11y.back")}
-                className="absolute left-4 top-6 h-10 w-10 items-center justify-center rounded-full"
-                style={{ backgroundColor: theme.surface }}
+                className="absolute left-4 h-10 w-10 items-center justify-center rounded-full"
+                style={{ top: insets.top + 8, backgroundColor: theme.surface }}
             >
                 <ArrowLeft size={20} color={theme.textPrimary} />
             </Pressable>
@@ -53,8 +56,8 @@ export const DoctorHeroSection = ({
                 onPress={() => onToggleFavorite(doctor.id)}
                 accessibilityRole="button"
                 accessibilityLabel={t(doctor.isFavorite ? "a11y.unfavorite" : "a11y.favorite")}
-                className="absolute right-4 top-6 h-10 w-10 items-center justify-center rounded-full"
-                style={{ backgroundColor: theme.surface }}
+                className="absolute right-4 h-10 w-10 items-center justify-center rounded-full"
+                style={{ top: insets.top + 8, backgroundColor: theme.surface }}
             >
                 <Heart
                     size={20}

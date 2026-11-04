@@ -71,7 +71,7 @@ export const ConsentDialog = ({ state, term, submitting, failed, onAccept, onDec
               {t("consent.acceptError")}
             </Text>
           )}
-          <Button title={t("consent.accept")} onPress={onAccept} disabled={submitting} />
+          <Button title={t("consent.accept")} onPress={onAccept} disabled={submitting} loading={submitting} />
           <Button title={t("consent.decline")} variant="outline" onPress={onDecline} disabled={submitting} />
         </View>
       }

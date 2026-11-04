@@ -71,12 +71,15 @@ export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate, onPa
             )}
           </View>
 
-          <Text
-            className="text-sm mt-0.5"
-            style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-          >
-            {appointment.doctorSpecialty}
-          </Text>
+          {/* a lista de consultas não traz a especialidade; sem ela, a linha não ocupa espaço */}
+          {!!appointment.doctorSpecialty && (
+            <Text
+              className="text-sm mt-0.5"
+              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+            >
+              {appointment.doctorSpecialty}
+            </Text>
+          )}
 
           <View className="flex-row items-center gap-4 mt-2">
             <View className="flex-row items-center gap-1.5">

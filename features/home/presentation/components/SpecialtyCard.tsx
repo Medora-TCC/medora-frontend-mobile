@@ -1,6 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { Pressable, Text, View } from "react-native";
+import { hyphenateSpecialty } from "../../utils/specialtyIcon";
 
 type SpecialtyCardProps = {
     title: string;
@@ -17,28 +18,31 @@ export const SpecialtyCard = ({ title, icon, onPress, testID }: SpecialtyCardPro
             testID={testID}
             onPress={onPress}
             accessibilityRole="button"
-            className="min-h-24 flex-1 items-center rounded-xl border px-2 py-3"
-            style={{
-                backgroundColor: theme.surface,
+            accessibilityLabel={title}
+            accessibilityHint="Abre a busca de médicos"
+            className="min-h-24 flex-1 items-center justify-center rounded-xl border px-1 py-2"
+            style={({ pressed }) => ({
+                backgroundColor: pressed ? theme.primarySubtle : theme.surface,
                 borderColor: theme.borderHover,
-            }}
+            })}
         >
             <View
                 className="h-10 w-10 items-center justify-center rounded-full"
-                style={{ backgroundColor: theme.primary }}
+                style={{ backgroundColor: theme.primarySubtle, borderColor: theme.border, borderWidth: 1 }}
             >
-                {typeof icon === "function" ? icon(theme.textInverse) : icon}
+                {typeof icon === "function" ? icon(theme.primaryText) : icon}
             </View>
 
+            {/* No máximo 2 linhas para todos os cards terem a mesma altura */}
             <Text
-                className="mt-2 text-center text-sm"
-                numberOfLines={1}
+                className="mt-1.5 text-center text-sm"
+                numberOfLines={2}
                 adjustsFontSizeToFit
                 minimumFontScale={0.85}
-                ellipsizeMode="tail"
+                android_hyphenationFrequency="normal"
                 style={{ color: theme.textPrimary, fontFamily: fonts.bodySemiBold }}
             >
-                {title}
+                {hyphenateSpecialty(title)}
             </Text>
         </Pressable>
     );

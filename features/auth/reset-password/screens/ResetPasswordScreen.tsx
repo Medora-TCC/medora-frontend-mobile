@@ -151,7 +151,7 @@ export const ResetPasswordScreen = () => {
       <Button
         title={t("resetPassword.submit")}
         onPress={handleSubmit}
-        disabled={isSubmitting}
+        disabled={isSubmitting} loading={isSubmitting}
       />
     </View>
   );

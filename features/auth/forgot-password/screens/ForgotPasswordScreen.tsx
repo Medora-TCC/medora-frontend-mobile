@@ -103,7 +103,7 @@ export const ForgotPasswordScreen = () => {
       <Button
         title={t("forgotPassword.submit")}
         onPress={handleSubmit}
-        disabled={isSubmitting}
+        disabled={isSubmitting} loading={isSubmitting}
       />
 
       <View className="flex-row justify-center mt-6">

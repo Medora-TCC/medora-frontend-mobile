@@ -8,7 +8,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 
 const SUPPORT_EMAIL = "ContatoMedora@gmail.com";
 const FAQ_KEYS = ["schedule", "cancel", "telemedicine", "payments", "records"] as const;

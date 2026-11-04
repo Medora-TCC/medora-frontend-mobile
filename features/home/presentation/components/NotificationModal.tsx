@@ -6,7 +6,7 @@ import CalendarDays from "lucide-react-native/icons/calendar-days";
 import CircleAlert from "lucide-react-native/icons/circle-alert";
 import CircleCheck from "lucide-react-native/icons/circle-check";
 import CreditCard from "lucide-react-native/icons/credit-card";
-import { FlatList, Pressable, Text, View } from "react-native";
+import { Pressable, SectionList, Text, View } from "react-native";
 import { NotificationItem, NotificationTone } from "../../types/notification";
 
 type NotificationModalProps = {
@@ -33,6 +33,12 @@ export const NotificationModal = ({ visible, notifications, onClose }: Notificat
         danger: { accent: theme.danger, background: theme.dangerSubtle },
     };
 
+    // o que pede ação fica em cima; o resto vem do mais recente para o mais antigo
+    const sections = [
+        { title: "Pede sua atenção", data: notifications.filter((item) => item.urgent) },
+        { title: "Atualizações", data: notifications.filter((item) => !item.urgent) },
+    ].filter((section) => section.data.length > 0);
+
     const handleOpen = (item: NotificationItem) => {
         onClose();
         router.push(item.href);
@@ -40,9 +46,18 @@ export const NotificationModal = ({ visible, notifications, onClose }: Notificat
 
     return (
         <Dialog visible={visible} onClose={onClose} title="Notificações">
-            <FlatList
-                data={notifications}
+            <SectionList
+                sections={sections}
                 keyExtractor={(item) => item.id}
+                stickySectionHeadersEnabled={false}
+                renderSectionHeader={({ section }) => (
+                    <Text
+                        className="mb-2 mt-1 text-xs uppercase tracking-wider"
+                        style={{ color: theme.textMuted, fontFamily: fonts.bodySemiBold }}
+                    >
+                        {section.title}
+                    </Text>
+                )}
                 showsVerticalScrollIndicator={false}
                 style={{ maxHeight: 420 }}
                 contentContainerStyle={{ paddingBottom: 8 }}
