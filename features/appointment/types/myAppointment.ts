@@ -25,6 +25,7 @@ export type MyAppointment = {
   // "dd/MM/yyyy" e "HH:mm", no fuso do médico
   date: string;
   time: string;
+  meetingCode?: string;
   startDateTime?: string;
   consultationType: ConsultationType;
   status: AppointmentStatus;
