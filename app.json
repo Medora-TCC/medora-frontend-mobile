@@ -83,7 +83,9 @@
             "minSdkVersion": 28
           }
         }
-      ]
+      ],
+      "expo-image",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
