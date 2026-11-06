@@ -30,9 +30,10 @@ export const SettingsScreen = () => {
   const language = i18n.language as LanguageOption;
   const [picker, setPicker] = useState<"theme" | "language" | null>(null);
 
-  // a troca de senha usa o mesmo fluxo do "esqueci a senha": código por e-mail e nova senha
+  // a troca de senha usa o mesmo fluxo do "esqueci a senha" (código por e-mail e nova senha),
+  // com textos próprios pelo context "change"
   const handleChangePassword = () =>
-    router.push({ pathname: "/(auth)/forgot-password", params: patient ? { email: patient.email } : {} });
+    router.push({ pathname: "/(auth)/forgot-password", params: patient ? { email: patient.email, context: "change" } : { context: "change" } });
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>

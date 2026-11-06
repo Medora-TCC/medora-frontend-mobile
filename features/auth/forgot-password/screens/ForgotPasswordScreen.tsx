@@ -18,8 +18,11 @@ export const ForgotPasswordScreen = () => {
   const theme = useTheme();
   const { t } = useTranslation("auth");
 
-  // vindo de "Alterar senha" no perfil, o e-mail já chega preenchido
-  const params = useLocalSearchParams<{ email?: string }>();
+  // vindo de "Alterar senha" nas configurações (context "change"), o e-mail já chega preenchido
+  // e os textos são de troca de senha, não de recuperação
+  const params = useLocalSearchParams<{ email?: string; context?: "change" }>();
+  const isChange = params.context === "change";
+  const copy = isChange ? "changePassword" : "forgotPassword";
   const [email, setEmail] = useState(params.email ?? "");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -42,7 +45,7 @@ export const ForgotPasswordScreen = () => {
 
       router.replace({
         pathname: "/(auth)/email-verification" as never,
-        params: { email: trimmed, context: "reset" },
+        params: { email: trimmed, context: isChange ? "change" : "reset" },
       } as never);
     } catch (err) {
       setError(
@@ -77,14 +80,14 @@ export const ForgotPasswordScreen = () => {
           className="mt-4 text-2xl"
           style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
         >
-          {t("forgotPassword.title")}
+          {t(`${copy}.title`)}
         </Text>
 
         <Text
           className="mt-1 text-sm text-center"
           style={{ color: theme.textSecondary, fontFamily: fonts.body }}
         >
-          {t("forgotPassword.subtitle")}
+          {t(`${copy}.subtitle`)}
         </Text>
       </View>
 
@@ -92,6 +95,7 @@ export const ForgotPasswordScreen = () => {
         <Input
           value={email}
           onChangeText={setEmail}
+          editable={!isChange}
           error={!!error}
           placeholder={t("forgotPassword.emailPlaceholder")}
           autoCapitalize="none"
@@ -106,6 +110,7 @@ export const ForgotPasswordScreen = () => {
         disabled={isSubmitting} loading={isSubmitting}
       />
 
+      {!isChange && (
       <View className="flex-row justify-center mt-6">
         <Text style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
           {t("forgotPassword.rememberPassword")}{" "}
@@ -117,6 +122,7 @@ export const ForgotPasswordScreen = () => {
           {t("forgotPassword.backToLogin")}
         </Text>
       </View>
+      )}
     </View>
   );
 };
