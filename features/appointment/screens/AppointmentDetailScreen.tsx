@@ -79,6 +79,8 @@ export const AppointmentDetailScreen = () => {
   }
 
   const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
+  // a última linha visível do cartão não leva divisória
+  const showLocation = !!appointment.location && !isOnline;
   const canCancel = !!appointment.cancellable;
   // só entra na sala quem tem a consulta confirmada, ou seja, paga e aceita pelo médico
   const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status);
@@ -181,17 +183,18 @@ export const AppointmentDetailScreen = () => {
               )
             }
             label={t("myAppointments.detail.fields.type")}
+            last={!showLocation}
             value={t(
               isOnline
                 ? "appointment.consultation.telemedicine"
                 : "appointment.consultation.inPerson"
             )}
           />
-          {!!(appointment.location) && !isOnline && (
+          {showLocation && (
             <DetailRow
               icon={<MapPin size={18} color={theme.primary} />}
               label={t("myAppointments.detail.fields.location")}
-              value={appointment.location}
+              value={appointment.location!}
               last
             />
           )}
