@@ -17,3 +17,6 @@ export const countMonths = (start: string, end?: string, now = new Date()) => {
   const to = end ? toYearMonth(end) : { year: now.getFullYear(), month: now.getMonth() + 1 };
   return Math.max(1, (to.year - from.year) * 12 + (to.month - from.month) + 1);
 };
+
+// anos completos desde a primeira experiência
+export const yearsSince = (start: string, now = new Date()) => Math.floor(countMonths(start, undefined, now) / 12);

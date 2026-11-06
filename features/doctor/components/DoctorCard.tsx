@@ -165,7 +165,7 @@ export const DoctorCard = ({
             {/* Consultation Button */}
             <View className="px-4 pb-4">
                 <Button
-                    title="Consulta"
+                    title={t("schedule")}
                     onPress={onSchedule}
                     variant="primary"
                 />

@@ -7,15 +7,17 @@
   "header": {
     "consultations": "{{count}} appointments",
     "reviews": "{{count}} reviews",
-    "rqe": "RQE {{number}}"
+    "rqe": "RQE {{number}}",
+    "years": "{{count}} years of experience"
   },
   "sections": {
     "about": "About",
     "specialties": "Specialties",
-    "experience": "Experience",
+    "experience": "Professional experience",
     "education": "Education",
     "languages": "Languages",
-    "consultationTypes": "Appointments"
+    "consultationTypes": "Appointments",
+    "documents": "Professional credentials"
   },
   "about": {
     "more": "see more",
@@ -98,5 +100,8 @@
         "action": "Try again"
       }
     }
+  },
+  "documents": {
+    "rqe": "RQE · {{specialty}}"
   }
 }

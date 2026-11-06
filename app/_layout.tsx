@@ -91,7 +91,13 @@ export default function RootLayout() {
               <PatientProvider>
                 <SessionTimeoutShell>
                   <NavigationTheme>
-                    <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }} />
+                    <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }}>
+                      {/* perfil do médico sobe como folha por cima da tela anterior, que fica visível atrás */}
+                      <Stack.Screen
+                        name="(doctor)"
+                        options={{ presentation: "transparentModal", animation: "slide_from_bottom", contentStyle: { backgroundColor: "transparent" } }}
+                      />
+                    </Stack>
                   </NavigationTheme>
                 </SessionTimeoutShell>
               </PatientProvider>

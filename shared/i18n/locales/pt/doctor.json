@@ -7,15 +7,17 @@
   "header": {
     "consultations": "{{count}} consultas",
     "reviews": "{{count}} avaliações",
-    "rqe": "RQE {{number}}"
+    "rqe": "RQE {{number}}",
+    "years": "{{count}} anos de experiência"
   },
   "sections": {
     "about": "Sobre",
     "specialties": "Especialidades",
-    "experience": "Experiência",
+    "experience": "Experiência profissional",
     "education": "Formação acadêmica",
     "languages": "Idiomas",
-    "consultationTypes": "Atendimento"
+    "consultationTypes": "Atendimento",
+    "documents": "Documentação profissional"
   },
   "about": {
     "more": "ver mais",
@@ -98,5 +100,8 @@
         "action": "Tentar novamente"
       }
     }
+  },
+  "documents": {
+    "rqe": "RQE · {{specialty}}"
   }
 }

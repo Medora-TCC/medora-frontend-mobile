@@ -190,6 +190,10 @@ export async function getDoctorDetail(doctorId: string): Promise<Doctor> {
 // do exemplo só vem o que o backend ainda não manda; nome, endereço e preço continuam os reais
 const pickSample = (output: GetDoctorDetailOutput): Partial<GetDoctorDetailOutput> => ({
   crm: output.crm ?? DOCTOR_PROFILE_SAMPLE.crm,
+  // RQE de exemplo na especialidade principal
+  specialties: output.specialties.map((item, index) =>
+    typeof item === "string" ? { name: item, priority: index, rqe: index === 0 ? "78910" : null } : item,
+  ),
   bio: DOCTOR_PROFILE_SAMPLE.bio,
   languages: output.languages ?? DOCTOR_PROFILE_SAMPLE.languages,
   rating: output.rating ?? DOCTOR_PROFILE_SAMPLE.rating,
