@@ -1,0 +1,54 @@
+{
+  "notFound": "Doctor not found.",
+  "loadError": "Could not load the doctor.",
+  "back": "Back",
+  "retry": "Try again",
+  "schedule": "Book appointment",
+  "header": {
+    "consultations": "{{count}} appointments",
+    "reviews": "{{count}} reviews",
+    "rqe": "RQE {{number}}"
+  },
+  "sections": {
+    "about": "About",
+    "specialties": "Specialties",
+    "experience": "Experience",
+    "education": "Education",
+    "languages": "Languages",
+    "consultationTypes": "Appointments"
+  },
+  "about": {
+    "more": "see more",
+    "less": "see less"
+  },
+  "period": {
+    "present": "Present",
+    "year": "{{count}} yr",
+    "years": "{{count}} yrs",
+    "month": "{{count}} mo",
+    "months": "{{count}} mos"
+  },
+  "educationTypes": {
+    "Graduation": "Medical degree",
+    "MedicalResidency": "Medical residency",
+    "LatoSensu": "Postgraduate certificate",
+    "Masters": "Master's degree",
+    "Doctorate": "Doctorate",
+    "Postdoctorate": "Postdoctoral"
+  },
+  "languageNames": {
+    "pt": "Portuguese",
+    "en": "English",
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "it": "Italian"
+  },
+  "consultation": {
+    "inPerson": "In person",
+    "telemedicine": "Telemedicine",
+    "videoCall": "Video call appointment",
+    "noAddress": "Address not provided"
+  },
+  "suggested": "Other doctors"
+}

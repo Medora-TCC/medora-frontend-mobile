@@ -1,0 +1,54 @@
+{
+  "notFound": "Médico no encontrado.",
+  "loadError": "No se pudo cargar el médico.",
+  "back": "Volver",
+  "retry": "Intentar de nuevo",
+  "schedule": "Agendar consulta",
+  "header": {
+    "consultations": "{{count}} consultas",
+    "reviews": "{{count}} reseñas",
+    "rqe": "RQE {{number}}"
+  },
+  "sections": {
+    "about": "Acerca de",
+    "specialties": "Especialidades",
+    "experience": "Experiencia",
+    "education": "Formación académica",
+    "languages": "Idiomas",
+    "consultationTypes": "Atención"
+  },
+  "about": {
+    "more": "ver más",
+    "less": "ver menos"
+  },
+  "period": {
+    "present": "actualidad",
+    "year": "{{count}} año",
+    "years": "{{count}} años",
+    "month": "{{count}} mes",
+    "months": "{{count}} meses"
+  },
+  "educationTypes": {
+    "Graduation": "Grado en Medicina",
+    "MedicalResidency": "Residencia médica",
+    "LatoSensu": "Posgrado lato sensu",
+    "Masters": "Maestría",
+    "Doctorate": "Doctorado",
+    "Postdoctorate": "Posdoctorado"
+  },
+  "languageNames": {
+    "pt": "Portugués",
+    "en": "Inglés",
+    "es": "Español",
+    "fr": "Francés",
+    "de": "Alemán",
+    "it": "Italiano"
+  },
+  "consultation": {
+    "inPerson": "Presencial",
+    "telemedicine": "Teleconsulta",
+    "videoCall": "Consulta por videollamada",
+    "noAddress": "Dirección no informada"
+  },
+  "suggested": "Otros médicos"
+}

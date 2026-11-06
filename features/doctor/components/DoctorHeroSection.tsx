@@ -3,44 +3,43 @@ import { Avatar } from "@/shared/components/Avatar";
 import ArrowLeft from "lucide-react-native/icons/arrow-left";
 import Heart from "lucide-react-native/icons/heart";
 import { useTranslation } from "react-i18next";
-import { Image, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Doctor } from "../types/doctor";
+
 type DoctorHeroSectionProps = {
     doctor: Doctor;
     onBack: () => void;
     onToggleFavorite: (doctorId: string) => void;
 };
 
-export const DoctorHeroSection = ({
-    doctor,
-    onBack,
-    onToggleFavorite,
-}: DoctorHeroSectionProps) => {
+const BANNER_HEIGHT = 112;
+const AVATAR_OVERLAP = 48;
+
+// capa colorida com a foto (ou iniciais) sobreposta embaixo, como no LinkedIn
+export const DoctorHeroSection = ({ doctor, onBack, onToggleFavorite }: DoctorHeroSectionProps) => {
     const theme = useTheme();
     const { t } = useTranslation("common");
-    // os botões ficam sobre a foto, logo abaixo da barra do celular
+    // os botões ficam sobre a capa, logo abaixo da barra do celular
     const insets = useSafeAreaInsets();
 
     return (
-        <View className="relative">
-            {/* Hero Image (sem foto cadastrada, mostra as iniciais) */}
-            {doctor.image ? (
-                <Image
-                    source={{ uri: doctor.image }}
-                    className="w-full"
-                    style={{ height: 240 }}
-                />
-            ) : (
+        <View>
+            <View
+                className="w-full overflow-hidden"
+                style={{ height: insets.top + BANNER_HEIGHT, backgroundColor: theme.primary }}
+            >
+                {/* círculos decorativos para a capa não ficar chapada */}
                 <View
-                    className="w-full items-center justify-center"
-                    style={{ height: 240, backgroundColor: theme.primarySubtle }}
-                >
-                    <Avatar name={doctor.name} size="xl" bordered />
-                </View>
-            )}
+                    className="absolute rounded-full"
+                    style={{ width: 220, height: 220, right: -60, top: -80, backgroundColor: theme.textInverse, opacity: 0.08 }}
+                />
+                <View
+                    className="absolute rounded-full"
+                    style={{ width: 140, height: 140, left: -40, bottom: -70, backgroundColor: theme.textInverse, opacity: 0.08 }}
+                />
+            </View>
 
-            {/* Back Button */}
             <Pressable
                 onPress={onBack}
                 accessibilityRole="button"
@@ -51,7 +50,6 @@ export const DoctorHeroSection = ({
                 <ArrowLeft size={20} color={theme.textPrimary} />
             </Pressable>
 
-            {/* Favorite Button */}
             <Pressable
                 onPress={() => onToggleFavorite(doctor.id)}
                 accessibilityRole="button"
@@ -65,6 +63,12 @@ export const DoctorHeroSection = ({
                     fill={doctor.isFavorite ? theme.primary : "none"}
                 />
             </Pressable>
+
+            <View className="px-4" style={{ marginTop: -AVATAR_OVERLAP }}>
+                <View className="self-start rounded-full p-1" style={{ backgroundColor: theme.surface }}>
+                    <Avatar name={doctor.name} uri={doctor.image} size="xl" />
+                </View>
+            </View>
         </View>
     );
 };

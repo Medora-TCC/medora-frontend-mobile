@@ -1,14 +1,18 @@
 import { HomeBottomNav } from "@/features/home/presentation/components/HomeBottomNav";
 import { useTheme } from "@/providers/ThemeProvider";
-import { Button } from "@/shared/components/Button";
 import { Loading } from "@/shared/components/Loading";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { ConsultationTypesSection } from "../components/ConsultationTypesSection";
+import { DoctorAboutSection } from "../components/DoctorAboutSection";
+import { DoctorEducationSection } from "../components/DoctorEducationSection";
+import { DoctorExperienceSection } from "../components/DoctorExperienceSection";
 import { DoctorHeroSection } from "../components/DoctorHeroSection";
 import { DoctorInfoCard } from "../components/DoctorInfoCard";
-import { DoctorStatsSection } from "../components/DoctorStatsSection";
+import { DoctorLanguagesSection } from "../components/DoctorLanguagesSection";
+import { DoctorSpecialtiesSection } from "../components/DoctorSpecialtiesSection";
 import { SuggestedDoctors } from "../components/SuggestedDoctors";
 import { useDoctorDetail } from "../hooks/useDoctorDetail";
 import { useDoctors } from "../hooks/useDoctors";
@@ -17,6 +21,7 @@ import { Doctor } from "../types/doctor";
 export const DoctorDetailScreen = () => {
     const theme = useTheme();
     const router = useRouter();
+    const { t } = useTranslation("doctor");
     const params = useLocalSearchParams<{ id?: string }>();
 
     const { doctor, status, reload, toggleFavorite } = useDoctorDetail(params.id);
@@ -56,16 +61,14 @@ export const DoctorDetailScreen = () => {
                             className="text-sm text-center"
                             style={{ color: theme.textSecondary, fontFamily: fonts.body }}
                         >
-                            {status === "notFound"
-                                ? "Médico não encontrado."
-                                : "Não foi possível carregar o médico."}
+                            {t(status === "notFound" ? "notFound" : "loadError")}
                         </Text>
                         <Pressable
                             onPress={status === "notFound" ? () => router.back() : reload}
                             className="mt-2 py-2"
                         >
                             <Text className="text-sm" style={{ color: theme.primary, fontFamily: fonts.body }}>
-                                {status === "notFound" ? "Voltar" : "Tentar novamente"}
+                                {t(status === "notFound" ? "back" : "retry")}
                             </Text>
                         </Pressable>
                     </>
@@ -74,53 +77,31 @@ export const DoctorDetailScreen = () => {
         );
     }
 
+    const profile = doctor.profile;
+
+    // perfil no estilo LinkedIn: topo com capa e botão de agendar, depois blocos que só
+    // aparecem quando há dado (sobre, especialidades, experiência, formação, idiomas)
     return (
-        <KeyboardAvoidingView
-            className="flex-1"
-            behavior={Platform.OS === "ios" ? "padding" : "height"}
-            style={{ backgroundColor: theme.surfaceAlt }}
-        >
-            <ScrollView
-                className="flex-1"
-                style={{ backgroundColor: theme.surfaceAlt }}
-                contentContainerStyle={{ paddingBottom: 32 }}
-            >
-                {/* Hero Section */}
-                <DoctorHeroSection
-                    doctor={doctor}
-                    onBack={() => router.back()}
-                    onToggleFavorite={toggleFavorite}
-                />
-
-                {/* Info Card */}
-                <DoctorInfoCard doctor={doctor} />
-
-                {/* Stats */}
-                <DoctorStatsSection doctor={doctor} />
-
-                {/* Consultation Types */}
-                <ConsultationTypesSection doctor={doctor} />
-
-                {/* Schedule Button */}
-                <View className="px-4 mb-6">
-                    <Button
-                        title="Agendar Consulta"
-                        onPress={handleScheduleConsultation}
-                    />
+        <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
+            <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 24 }}>
+                <View className="mb-2" style={{ backgroundColor: theme.surface }}>
+                    <DoctorHeroSection doctor={doctor} onBack={() => router.back()} onToggleFavorite={toggleFavorite} />
+                    <DoctorInfoCard doctor={doctor} onSchedule={handleScheduleConsultation} />
                 </View>
 
-                {/* Suggested Doctors */}
-                <SuggestedDoctors
-                    currentDoctor={doctor}
-                    allDoctors={doctors}
-                    onSelectDoctor={handleSelectDoctor}
-                />
+                <DoctorAboutSection bio={profile?.bio} />
+                <DoctorSpecialtiesSection specialties={profile?.specialties.filter((s) => s.rqe) ?? []} />
+                <DoctorExperienceSection experiences={profile?.experiences ?? []} />
+                <DoctorEducationSection educations={profile?.educations ?? []} />
+                <DoctorLanguagesSection languages={profile?.languages ?? []} />
+                <ConsultationTypesSection doctor={doctor} />
+
+                <SuggestedDoctors currentDoctor={doctor} allDoctors={doctors} onSelectDoctor={handleSelectDoctor} />
             </ScrollView>
 
-            {/* Navbar (hidden on detail screen, optional) */}
-            <View className="px-4 pb-4 pt-4" style={{ paddingBottom: 8 }}>
+            <View className="px-4 pt-4" style={{ paddingBottom: 8 }}>
                 <HomeBottomNav activeKey="doctor" />
             </View>
-        </KeyboardAvoidingView>
+        </View>
     );
 };
