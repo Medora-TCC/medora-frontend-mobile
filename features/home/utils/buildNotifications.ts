@@ -1,6 +1,7 @@
 import { ConsultationType } from "@/features/appointment/types/appointment";
 import { AppointmentStatus, isPayableStatus, MyAppointment } from "@/features/appointment/types/myAppointment";
 import { Payment, PaymentStatus } from "@/features/profile/types/payment";
+import type { TFunction } from "i18next";
 import { NotificationItem } from "../types/notification";
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -16,26 +17,27 @@ const isSameDay = (a: Date, b: Date) =>
     a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
 // "Hoje 14:30", "Amanhã 09:00" ou "12/11 10:00"; o horário é o do médico, como no resto do app
-const whenLabel = (appointment: MyAppointment, now: number) => {
+const whenLabel = (appointment: MyAppointment, now: number, t: TFunction) => {
     const start = new Date(startOf(appointment));
     const tomorrow = new Date(now + DAY_MS);
 
-    if (isSameDay(start, new Date(now))) return `Hoje ${appointment.time}`;
-    if (isSameDay(start, tomorrow)) return `Amanhã ${appointment.time}`;
+    if (isSameDay(start, new Date(now))) return t("notifications.today", { time: appointment.time });
+    if (isSameDay(start, tomorrow)) return t("notifications.tomorrow", { time: appointment.time });
     return `${appointment.date.slice(0, 5)} ${appointment.time}`;
 };
 
-const fromAppointment = (appointment: MyAppointment, now: number): NotificationItem | undefined => {
+const fromAppointment = (appointment: MyAppointment, now: number, t: TFunction): NotificationItem | undefined => {
     const start = startOf(appointment);
     if (Number.isNaN(start)) return undefined;
 
     const base = {
-        time: whenLabel(appointment, now),
+        time: whenLabel(appointment, now, t),
         href: "/(tabs)/list" as const,
         at: start,
         urgent: false,
     };
-    const when = `${appointment.date} às ${appointment.time}`;
+    const when = t("notifications.when", { date: appointment.date, time: appointment.time });
+    const doctor = appointment.doctorName;
     const isAhead = start > now;
 
     if (appointment.status === AppointmentStatus.Canceled) {
@@ -43,11 +45,13 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
         return {
             ...base,
             id: `canceled:${appointment.id}`,
-            title: "Consulta cancelada",
-            description:
+            title: t("notifications.canceled.title"),
+            description: t(
                 appointment.cancellationReason === "ConfirmationExpired"
-                    ? `${appointment.doctorName} não confirmou a consulta de ${when} a tempo. O valor reservado foi liberado no seu cartão.`
-                    : `A consulta com ${appointment.doctorName} de ${when} foi cancelada.`,
+                    ? "notifications.canceled.expired"
+                    : "notifications.canceled.description",
+                { doctor, when },
+            ),
             icon: "alert",
             tone: "danger",
         };
@@ -61,10 +65,11 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
             ...base,
             id: `soon:${appointment.id}`,
             urgent: true,
-            title: start - now <= HOUR_MS ? "Sua consulta começa em breve" : "Lembrete de consulta",
-            description: online
-                ? `Teleconsulta com ${appointment.doctorName} às ${appointment.time}. A sala abre pelo card no início.`
-                : `Consulta com ${appointment.doctorName} às ${appointment.time}.`,
+            title: t(start - now <= HOUR_MS ? "notifications.soon.titleSoon" : "notifications.soon.titleReminder"),
+            description: t(online ? "notifications.soon.online" : "notifications.soon.inPerson", {
+                doctor,
+                time: appointment.time,
+            }),
             icon: "calendar",
             tone: "primary",
         };
@@ -75,8 +80,8 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
             return {
                 ...base,
                 id: `confirmed:${appointment.id}`,
-                title: "Consulta confirmada",
-                description: `Sua consulta com ${appointment.doctorName} está confirmada para ${when}.`,
+                title: t("notifications.confirmed.title"),
+                description: t("notifications.confirmed.description", { doctor, when }),
                 icon: "check",
                 tone: "success",
             };
@@ -84,8 +89,8 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
             return {
                 ...base,
                 id: `awaiting:${appointment.id}`,
-                title: "Aguardando confirmação",
-                description: `${appointment.doctorName} ainda vai confirmar a consulta de ${when}.`,
+                title: t("notifications.awaiting.title"),
+                description: t("notifications.awaiting.description", { doctor, when }),
                 icon: "calendar",
                 tone: "primary",
             };
@@ -94,8 +99,8 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
                 ...base,
                 id: `reschedule:${appointment.id}`,
                 urgent: true,
-                title: "Consulta precisa ser remarcada",
-                description: `O horário de ${when} com ${appointment.doctorName} não vai acontecer. Escolha um novo horário.`,
+                title: t("notifications.reschedule.title"),
+                description: t("notifications.reschedule.description", { doctor, when }),
                 icon: "alert",
                 tone: "warning",
             };
@@ -106,8 +111,8 @@ const fromAppointment = (appointment: MyAppointment, now: number): NotificationI
                     ...base,
                     id: `pay:${appointment.id}`,
                     urgent: true,
-                    title: "Pagamento pendente",
-                    description: `Pague a teleconsulta com ${appointment.doctorName} para garantir o horário de ${when}.`,
+                    title: t("notifications.pay.title"),
+                    description: t("notifications.pay.description", { doctor, when }),
                     icon: "card",
                     tone: "warning",
                 };
@@ -121,7 +126,7 @@ const formatPaymentDay = (iso: string) => {
     return `${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")}`;
 };
 
-const fromPayment = (payment: Payment, now: number): NotificationItem | undefined => {
+const fromPayment = (payment: Payment, now: number, t: TFunction): NotificationItem | undefined => {
     if (now - Date.parse(payment.date) > PAYMENT_WINDOW_MS) return undefined;
 
     const base = {
@@ -136,8 +141,8 @@ const fromPayment = (payment: Payment, now: number): NotificationItem | undefine
         return {
             ...base,
             id: `refunded:${payment.id}`,
-            title: "Reembolso feito",
-            description: `O pagamento da consulta com ${payment.doctorName} foi devolvido.`,
+            title: t("notifications.refunded.title"),
+            description: t("notifications.refunded.description", { doctor: payment.doctorName }),
             tone: "success",
         };
     }
@@ -147,8 +152,8 @@ const fromPayment = (payment: Payment, now: number): NotificationItem | undefine
             ...base,
             id: `failed:${payment.id}`,
             urgent: true,
-            title: "Pagamento não aprovado",
-            description: `O pagamento da consulta com ${payment.doctorName} não foi aprovado. Tente outro cartão.`,
+            title: t("notifications.failed.title"),
+            description: t("notifications.failed.description", { doctor: payment.doctorName }),
             tone: "danger",
         };
     }
@@ -163,11 +168,12 @@ const isDefined = <T,>(value: T | undefined): value is T => value !== undefined;
 export const buildNotifications = (
     appointments: MyAppointment[],
     payments: Payment[],
+    t: TFunction,
     now = Date.now(),
 ): NotificationItem[] => {
     const all = [
-        ...appointments.map((appointment) => fromAppointment(appointment, now)),
-        ...payments.map((payment) => fromPayment(payment, now)),
+        ...appointments.map((appointment) => fromAppointment(appointment, now, t)),
+        ...payments.map((payment) => fromPayment(payment, now, t)),
     ].filter(isDefined);
 
     const urgent = all.filter((n) => n.urgent).sort((a, b) => a.at - b.at);

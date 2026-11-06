@@ -12,17 +12,17 @@ type FindDoctorHeaderProps = {
 
 export const FindDoctorHeader = ({ onFilterPress, activeFiltersCount }: FindDoctorHeaderProps) => {
     const theme = useTheme();
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("doctor");
 
     return (
         <ScreenHeader
-            title="Encontre o Doutor"
+            title={t("search.title")}
             showBack={false}
             trailing={
                 <Pressable
                     onPress={onFilterPress}
                     accessibilityRole="button"
-                    accessibilityLabel={t("a11y.openFilters")}
+                    accessibilityLabel={t("common:a11y.openFilters")}
                     className="relative h-11 w-11 items-center justify-center rounded-full"
                 >
                     <Sliders size={24} color={theme.primary} />

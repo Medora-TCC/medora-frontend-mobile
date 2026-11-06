@@ -50,5 +50,53 @@
     "videoCall": "Video call appointment",
     "noAddress": "Address not provided"
   },
-  "suggested": "Other doctors"
+  "search": {
+    "title": "Find a doctor",
+    "placeholder": "Search specialty or doctor",
+    "specialties": "Specialties",
+    "suggested": "Suggested doctors",
+    "suggestedSubtitle": "With specialties in common",
+    "empty": "No doctors found",
+    "loadError": "Could not load the doctors.",
+    "filters": {
+      "title": "Filters",
+      "consultationType": "Appointment type",
+      "show": "Show",
+      "sortBy": "Sort by",
+      "apply": "Apply",
+      "clear": "Clear filters",
+      "allTypes": "All",
+      "presential": "In person",
+      "teleconsultation": "Telemedicine",
+      "allDoctors": "All",
+      "favorites": "Favorites",
+      "name": "Name",
+      "distance": "Distance",
+      "price": "Lowest price"
+    },
+    "card": {
+      "years": "{{count}} yrs",
+      "inPerson": "In person",
+      "tele": "Online",
+      "teleSuffix": "telemedicine"
+    },
+    "location": {
+      "denied": {
+        "text": "Allow location access to see how far the doctors are.",
+        "action": "Allow"
+      },
+      "blocked": {
+        "text": "Location access is blocked for the app.",
+        "action": "Open settings"
+      },
+      "disabled": {
+        "text": "Your device location is off. Turn it on to see how far the doctors are.",
+        "action": "Try again"
+      },
+      "unavailable": {
+        "text": "We couldn't get your location right now.",
+        "action": "Try again"
+      }
+    }
+  }
 }

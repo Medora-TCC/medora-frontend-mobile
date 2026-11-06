@@ -4,6 +4,7 @@ import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 type HomeDoctorsRowProps = {
@@ -16,6 +17,7 @@ type HomeDoctorsRowProps = {
 export const HomeDoctorsRow = ({ title, doctors, detailOf }: HomeDoctorsRowProps) => {
     const theme = useTheme();
     const router = useRouter();
+    const { t } = useTranslation("common");
 
     if (doctors.length === 0) return null;
 
@@ -62,7 +64,7 @@ export const HomeDoctorsRow = ({ title, doctors, detailOf }: HomeDoctorsRowProps
 
                             <View className="mt-3 w-full">
                                 <Button
-                                    title="Agendar"
+                                    title={t("home.book")}
                                     variant="outline"
                                     onPress={() =>
                                         router.push({

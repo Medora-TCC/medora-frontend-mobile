@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { MyAppointment } from "@/features/appointment/types/myAppointment";
 import { getMyPayments } from "@/features/profile/api/payments";
 import { Payment } from "@/features/profile/types/payment";
@@ -27,6 +28,7 @@ const writeSeen = async (ids: string[]) => {
 // As consultas vêm de quem já as carrega (o início); aqui só entram os pagamentos e o "já visto"
 export const useNotifications = (appointments: MyAppointment[], enabled: boolean) => {
     const [payments, setPayments] = useState<Payment[]>([]);
+    const { t } = useTranslation("common");
     const [seen, setSeen] = useState<string[] | null>(null);
 
     useEffect(() => {
@@ -53,8 +55,8 @@ export const useNotifications = (appointments: MyAppointment[], enabled: boolean
     const notifications = useMemo(() => {
         if (!enabled) return [];
         const seenIds = new Set(seen ?? []);
-        return buildNotifications(appointments, payments).map((item) => ({ ...item, unread: !seenIds.has(item.id) }));
-    }, [appointments, payments, seen, enabled]);
+        return buildNotifications(appointments, payments, t).map((item) => ({ ...item, unread: !seenIds.has(item.id) }));
+    }, [appointments, payments, seen, enabled, t]);
 
     // chamado ao fechar a lista: enquanto ela está aberta, o "Novo" continua aparecendo
     const markAllSeen = useCallback(() => {

@@ -54,9 +54,11 @@ export const Button = ({ title, onPress, variant = "primary", disabled = false, 
       }}
     >
       {loading && <ActivityIndicator size="small" color={styles.textColor} />}
-      {/* mesma fonte e tamanho em todo o app; uma linha só para não quebrar lado a lado */}
+      {/* mesma fonte e tamanho em todo o app; uma linha só, encolhendo um pouco se o texto (en/es) for maior que o botão */}
       <Text
         numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
         style={{ color: styles.textColor, fontFamily: fonts.bodySemiBold, fontSize: 15 }}
       >
         {title}

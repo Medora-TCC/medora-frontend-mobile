@@ -22,5 +22,66 @@
     "notifications": "Notificações",
     "togglePasswordVisibility": "Mostrar ou ocultar senha",
     "openFilters": "Abrir filtros"
+  },
+  "nav": {
+    "home": "Início",
+    "doctors": "Doutores",
+    "profile": "Perfil"
+  },
+  "home": {
+    "greeting": "Olá, {{name}}",
+    "greetingGuest": "Olá!",
+    "subtitle": "Encontre seu especialista com rapidez",
+    "bookTitle": "Agende sua consulta",
+    "moreSpecialties": "Mais especialidades",
+    "specialtyHint": "Abre a busca de médicos",
+    "seeAgain": "Consultar de novo",
+    "nearby": "Médicos perto de você",
+    "book": "Agendar"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "urgent": "Pede sua atenção",
+    "updates": "Atualizações",
+    "empty": "Sem notificações novas",
+    "new": "Novo",
+    "today": "Hoje {{time}}",
+    "tomorrow": "Amanhã {{time}}",
+    "when": "{{date}} às {{time}}",
+    "canceled": {
+      "title": "Consulta cancelada",
+      "expired": "{{doctor}} não confirmou a consulta de {{when}} a tempo. O valor reservado foi liberado no seu cartão.",
+      "description": "A consulta com {{doctor}} de {{when}} foi cancelada."
+    },
+    "soon": {
+      "titleSoon": "Sua consulta começa em breve",
+      "titleReminder": "Lembrete de consulta",
+      "online": "Teleconsulta com {{doctor}} às {{time}}. A sala abre 15 minutos antes, pelo card no início.",
+      "inPerson": "Consulta com {{doctor}} às {{time}}."
+    },
+    "confirmed": {
+      "title": "Consulta confirmada",
+      "description": "Sua consulta com {{doctor}} está confirmada para {{when}}."
+    },
+    "awaiting": {
+      "title": "Aguardando confirmação",
+      "description": "{{doctor}} ainda vai confirmar a consulta de {{when}}."
+    },
+    "reschedule": {
+      "title": "Consulta precisa ser remarcada",
+      "description": "O horário de {{when}} com {{doctor}} não vai acontecer. Escolha um novo horário."
+    },
+    "pay": {
+      "title": "Pagamento pendente",
+      "description": "Pague a teleconsulta com {{doctor}} para garantir o horário de {{when}}."
+    },
+    "refunded": {
+      "title": "Reembolso feito",
+      "description": "O pagamento da consulta com {{doctor}} foi devolvido."
+    },
+    "failed": {
+      "title": "Pagamento não aprovado",
+      "description": "O pagamento da consulta com {{doctor}} não foi aprovado. Tente outro cartão."
+    }
   }
 }

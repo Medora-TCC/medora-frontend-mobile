@@ -50,5 +50,53 @@
     "videoCall": "Consulta por videollamada",
     "noAddress": "Dirección no informada"
   },
-  "suggested": "Otros médicos"
+  "search": {
+    "title": "Encuentra al médico",
+    "placeholder": "Buscar especialidad o médico",
+    "specialties": "Especialidades",
+    "suggested": "Médicos sugeridos",
+    "suggestedSubtitle": "Con especialidades en común",
+    "empty": "No se encontraron médicos",
+    "loadError": "No se pudieron cargar los médicos.",
+    "filters": {
+      "title": "Filtros",
+      "consultationType": "Tipo de consulta",
+      "show": "Mostrar",
+      "sortBy": "Ordenar por",
+      "apply": "Aplicar",
+      "clear": "Limpiar filtros",
+      "allTypes": "Todas",
+      "presential": "Presencial",
+      "teleconsultation": "Teleconsulta",
+      "allDoctors": "Todos",
+      "favorites": "Favoritos",
+      "name": "Nombre",
+      "distance": "Distancia",
+      "price": "Menor precio"
+    },
+    "card": {
+      "years": "{{count}} años",
+      "inPerson": "Presencial",
+      "tele": "Tele",
+      "teleSuffix": "teleconsulta"
+    },
+    "location": {
+      "denied": {
+        "text": "Permite el acceso a la ubicación para ver la distancia de los médicos.",
+        "action": "Permitir"
+      },
+      "blocked": {
+        "text": "El acceso a la ubicación está bloqueado para la app.",
+        "action": "Abrir configuración"
+      },
+      "disabled": {
+        "text": "La ubicación del dispositivo está desactivada. Actívala para ver la distancia de los médicos.",
+        "action": "Intentar de nuevo"
+      },
+      "unavailable": {
+        "text": "No pudimos obtener tu ubicación ahora.",
+        "action": "Intentar de nuevo"
+      }
+    }
+  }
 }

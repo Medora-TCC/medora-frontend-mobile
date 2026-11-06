@@ -1,6 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import X from "lucide-react-native/icons/x";
+import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { Doctor, DoctorSortBy } from "../types/doctor";
 import { DoctorCard } from "./DoctorCard";
@@ -25,6 +26,7 @@ export const DoctorListSection = ({
     onToggleFavorite,
 }: DoctorListSectionProps) => {
     const theme = useTheme();
+    const { t } = useTranslation("doctor");
 
     return (
         <>
@@ -52,7 +54,7 @@ export const DoctorListSection = ({
                                 fontSize: 12,
                             }}
                         >
-                            Limpar filtros
+                            {t("search.filters.clear")}
                         </Text>
                     </Pressable>
                 </View>
@@ -81,7 +83,7 @@ export const DoctorListSection = ({
                             fontSize: 14,
                         }}
                     >
-                        Nenhum doutor encontrado
+                        {t("search.empty")}
                     </Text>
                 </View>
             )}
