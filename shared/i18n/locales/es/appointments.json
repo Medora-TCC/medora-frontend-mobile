@@ -149,7 +149,7 @@
         "location": "Ubicación",
         "reason": "Motivo"
       },
-      "roomOpensSoon": "La sala abre 15 minutos antes de la hora de la consulta.",
+      "roomOpensSoon": "La sala abre 5 minutos antes de la hora de la consulta.",
       "actions": {
         "reportIssue": "Reportar un problema",
         "joinRoom": "Entrar a la sala",

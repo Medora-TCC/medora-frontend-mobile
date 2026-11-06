@@ -61,8 +61,8 @@ export const isPayableStatus = (s: AppointmentStatus) => s === AppointmentStatus
 const canJoinRoomStatus = (s: AppointmentStatus) =>
   s === AppointmentStatus.Confirmed || s === AppointmentStatus.InProgress;
 
-// a sala abre 15 minutos antes do horário marcado
-export const JOIN_ROOM_EARLY_MS = 15 * 60 * 1000;
+// a sala abre 5 minutos antes do horário marcado, a mesma janela do backend
+export const JOIN_ROOM_EARLY_MS = 5 * 60 * 1000;
 
 // confirmada e já na janela de entrada; em andamento entra a qualquer momento
 export const isRoomOpen = (appointment: MyAppointment, now = Date.now()) => {

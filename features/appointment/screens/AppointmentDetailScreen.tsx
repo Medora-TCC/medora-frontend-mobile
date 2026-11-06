@@ -84,7 +84,7 @@ export const AppointmentDetailScreen = () => {
   // a última linha visível do cartão não leva divisória
   const showLocation = !!appointment.location && !isOnline;
   const canCancel = !!appointment.cancellable;
-  // só entra na sala quem tem a consulta confirmada (paga e aceita pelo médico), a partir de 15 min antes
+  // só entra na sala quem tem a consulta confirmada (paga e aceita pelo médico), a partir de 5 min antes
   const canJoinRoom = isOnline && isRoomOpen(appointment, now);
   const roomPending = isOnline && isRoomPending(appointment, now);
   const canPay = isOnline && isPayableStatus(appointment.status);

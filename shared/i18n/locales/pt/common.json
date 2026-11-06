@@ -56,7 +56,7 @@
     "soon": {
       "titleSoon": "Sua consulta começa em breve",
       "titleReminder": "Lembrete de consulta",
-      "online": "Teleconsulta com {{doctor}} às {{time}}. A sala abre 15 minutos antes, pelo card no início.",
+      "online": "Teleconsulta com {{doctor}} às {{time}}. A sala abre 5 minutos antes, pelo card no início.",
       "inPerson": "Consulta com {{doctor}} às {{time}}."
     },
     "confirmed": {

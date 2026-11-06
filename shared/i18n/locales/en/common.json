@@ -56,7 +56,7 @@
     "soon": {
       "titleSoon": "Your appointment starts soon",
       "titleReminder": "Appointment reminder",
-      "online": "Telemedicine with {{doctor}} at {{time}}. The room opens 15 minutes before, from the card on the home screen.",
+      "online": "Telemedicine with {{doctor}} at {{time}}. The room opens 5 minutes before, from the card on the home screen.",
       "inPerson": "Appointment with {{doctor}} at {{time}}."
     },
     "confirmed": {
