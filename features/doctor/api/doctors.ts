@@ -37,6 +37,7 @@ interface SpecialtyOutput {
 }
 
 interface EducationOutput {
+  id?: number;
   type: EducationType;
   course: string;
   institution: string;
@@ -46,6 +47,7 @@ interface EducationOutput {
 }
 
 interface ExperienceOutput {
+  id?: number;
   position: string;
   organization: string;
   location?: string | null;
@@ -54,8 +56,8 @@ interface ExperienceOutput {
   description?: string | null;
 }
 
-// os campos do currículo (crm, bio, formação...) ainda estão numa branch do backend;
-// ficam opcionais para a tela já usar quando o detalhe passar a mandá-los
+// crm, especialidades com RQE e avaliação ainda não vêm no detalhe; ficam opcionais
+// para a tela já usar quando o backend passar a mandá-los
 export interface GetDoctorDetailOutput {
   id: string;
   name: string;
@@ -171,11 +173,36 @@ const toProfile = (output: GetDoctorDetailOutput): DoctorProfile => ({
   experiences: (output.experiences ?? []).map(toExperience),
 });
 
+// mesmo formato do PublicProfileResponse do backend (branch feat/doctor-informations)
+interface PublicProfileOutput {
+  bio: string | null;
+  languages: string[];
+  educations: EducationOutput[];
+  experiences: ExperienceOutput[];
+}
+
+// Currículo do médico. No backend ele existe só para o próprio médico (GET me/public-profile);
+// para o paciente, a rota combinada é esta, com o id. Enquanto ela não existir o erro é ignorado
+// e as seções do currículo simplesmente não aparecem.
+const publicProfilePath = (doctorId: string) => `/api/v1/Doctor/${doctorId}/public-profile`;
+
+async function getPublicProfile(doctorId: string): Promise<PublicProfileOutput | undefined> {
+  try {
+    return await request<PublicProfileOutput>(publicProfilePath(doctorId));
+  } catch {
+    return undefined;
+  }
+}
+
 // EXPO_PUBLIC_DOCTOR_PROFILE_SAMPLE=true preenche o currículo com um exemplo enquanto o backend não manda
 const useProfileSample = process.env.EXPO_PUBLIC_DOCTOR_PROFILE_SAMPLE === "true";
 
 export async function getDoctorDetail(doctorId: string): Promise<Doctor> {
-  const output = await request<GetDoctorDetailOutput>(`/api/v1/Doctor/${doctorId}`);
+  const [detail, publicProfile] = await Promise.all([
+    request<GetDoctorDetailOutput>(`/api/v1/Doctor/${doctorId}`),
+    getPublicProfile(doctorId),
+  ]);
+  const output: GetDoctorDetailOutput = { ...detail, ...publicProfile };
   const merged = useProfileSample && !output.bio ? { ...output, ...pickSample(output) } : output;
   const names = merged.specialties.map((item) => (typeof item === "string" ? item : item.name));
 
