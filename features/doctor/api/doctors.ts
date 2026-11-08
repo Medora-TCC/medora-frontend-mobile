@@ -18,6 +18,9 @@ interface DoctorListItemOutput {
   // em metros; nulo sem localização do usuário ou sem endereço do médico
   distanceMeters: number | null;
   teleconsultationPrice: number | null;
+  // média de 1 a 5 com uma casa decimal; nula se o médico ainda não foi avaliado
+  ratingAverage: number | null;
+  ratingCount: number;
 }
 
 interface DoctorAddressOutput {
@@ -73,6 +76,9 @@ export interface GetDoctorDetailOutput {
   rating?: { average: number; total: number } | null;
   educations?: EducationOutput[] | null;
   experiences?: ExperienceOutput[] | null;
+  // média de 1 a 5 com uma casa decimal; nula se o médico ainda não foi avaliado
+  ratingAverage: number | null;
+  ratingCount: number;
 }
 
 export interface Specialty {
@@ -112,6 +118,8 @@ const toDoctor = (
     inPerson: boolean;
     online: boolean;
     teleconsultationPrice: number | null;
+    ratingAverage: number | null;
+    ratingCount: number;
   },
   location: string,
 ): Doctor => {
@@ -127,6 +135,8 @@ const toDoctor = (
     presentialConsultation: item.inPerson,
     teleconsultation: item.online,
     teleconsultationPrice: item.teleconsultationPrice ?? undefined,
+    ratingAverage: item.ratingAverage,
+    ratingCount: item.ratingCount,
   };
 };
 

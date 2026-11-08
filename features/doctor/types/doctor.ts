@@ -21,6 +21,9 @@ export type Doctor = {
     teleconsultationPrice?: number;
     // currículo do médico, só no detalhe; cada parte aparece quando o backend manda
     profile?: DoctorProfile;
+    // nula enquanto o médico não tiver avaliações
+    ratingAverage: number | null;
+    ratingCount: number;
 };
 
 export type EducationType =

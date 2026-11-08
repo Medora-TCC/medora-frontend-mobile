@@ -5,10 +5,12 @@ import { fonts } from "@/shared/theme/constants/fonts";
 import { formatCurrency } from "@/shared/utils/currency";
 import Heart from "lucide-react-native/icons/heart";
 import MapPin from "lucide-react-native/icons/map-pin";
+import Star from "lucide-react-native/icons/star";
 import Video from "lucide-react-native/icons/video";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
+import { formatRating } from "../utils/rating";
 
 type DoctorCardProps = {
     doctor: Doctor;
@@ -76,6 +78,35 @@ export const DoctorCard = ({
                     >
                         {doctor.specialty}
                     </Text>
+
+                    {/* Rating */}
+                    {doctor.ratingAverage != null && (
+                        <View
+                            className="flex-row items-center gap-1 mb-2"
+                            accessible
+                            accessibilityLabel={`Nota ${formatRating(doctor.ratingAverage)} de 5, ${doctor.ratingCount} ${doctor.ratingCount === 1 ? "avaliação" : "avaliações"}`}
+                        >
+                            <Star size={12} color={theme.warning} fill={theme.warning} />
+                            <Text
+                                style={{
+                                    color: theme.textPrimary,
+                                    fontFamily: fonts.body,
+                                    fontSize: 12,
+                                }}
+                            >
+                                {formatRating(doctor.ratingAverage)}
+                            </Text>
+                            <Text
+                                style={{
+                                    color: theme.textSecondary,
+                                    fontFamily: fonts.body,
+                                    fontSize: 11,
+                                }}
+                            >
+                                ({doctor.ratingCount.toLocaleString("pt-BR")})
+                            </Text>
+                        </View>
+                    )}
 
                     {/* Experience */}
                     {doctor.yearsOfExperience != null && (
