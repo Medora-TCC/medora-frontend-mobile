@@ -1,9 +1,11 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import Briefcase from "lucide-react-native/icons/briefcase";
+import Star from "lucide-react-native/icons/star";
 import Users from "lucide-react-native/icons/users";
 import { Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
+import { formatRating } from "../utils/rating";
 
 type DoctorStatsSectionProps = {
     doctor: Doctor;
@@ -27,6 +29,14 @@ export const DoctorStatsSection = ({ doctor }: DoctorStatsSectionProps) => {
             label: "Consultas",
             value: (doctor.totalConsultations || 0).toLocaleString("pt-BR"),
             icon: Users,
+        },
+        {
+            label:
+                doctor.ratingCount === 0
+                    ? "Sem avaliações"
+                    : `${doctor.ratingCount.toLocaleString("pt-BR")} ${doctor.ratingCount === 1 ? "avaliação" : "avaliações"}`,
+            value: doctor.ratingAverage == null ? "—" : formatRating(doctor.ratingAverage),
+            icon: Star,
         },
     ];
 
