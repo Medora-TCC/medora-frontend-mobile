@@ -1,6 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Avatar } from "@/shared/components/Avatar";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
 
@@ -17,6 +18,7 @@ export const SuggestedDoctors = ({
     onSelectDoctor,
 }: SuggestedDoctorsProps) => {
     const theme = useTheme();
+    const { t } = useTranslation("doctor");
 
     // Médicos com pelo menos uma especialidade em comum, exceto o atual
     const suggestedDoctors = allDoctors.filter(
@@ -34,13 +36,13 @@ export const SuggestedDoctors = ({
                     className="text-lg"
                     style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
                 >
-                    Médicos Sugeridos
+                    {t("search.suggested")}
                 </Text>
                 <Text
                     className="text-xs mt-1"
                     style={{ color: theme.textSecondary, fontFamily: fonts.body }}
                 >
-                    Com especialidades em comum
+                    {t("search.suggestedSubtitle")}
                 </Text>
             </View>
 

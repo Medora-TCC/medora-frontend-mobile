@@ -2,10 +2,10 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
 import { Loading } from "@/shared/components/Loading";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import CalendarDays from "lucide-react-native/icons/calendar-days";
-import ChevronLeft from "lucide-react-native/icons/chevron-left";
 import ChevronRight from "lucide-react-native/icons/chevron-right";
 import Clock from "lucide-react-native/icons/clock";
 import FileText from "lucide-react-native/icons/file-text";
@@ -24,19 +24,20 @@ import { useMyAppointments } from "../hooks/useMyAppointments";
 import { useRateDoctor } from "../hooks/useRateDoctor";
 import { useReportIssue } from "../hooks/useReportIssue";
 import { ConsultationType } from "../types/appointment";
-import { AppointmentStatus, canJoinRoomStatus, canReportIssue, isPayableStatus } from "../types/myAppointment";
+import { useNow } from "../hooks/useNow";
+import { AppointmentStatus, canReportIssue, isPayableStatus, isRoomOpen, isRoomPending } from "../types/myAppointment";
 
 export const AppointmentDetailScreen = () => {
   const theme = useTheme();
   const router = useRouter();
   const { t } = useTranslation("appointments");
-  const { t: tCommon } = useTranslation("common");
   const params = useLocalSearchParams<{ id?: string }>();
 
   // não existe GET de uma consulta só: busca a lista e procura pelo id
   const { appointments, status, refresh, refreshing, cancel } = useMyAppointments();
   const cancelFlow = useCancelAppointment(cancel, t);
   const rateFlow = useRateDoctor(t);
+  const now = useNow();
 
   const found = appointments.find((a) => a.id === params.id);
   const appointment = found && { ...found, userRating: rateFlow.ratingOf(found) };
@@ -80,9 +81,12 @@ export const AppointmentDetailScreen = () => {
   }
 
   const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
+  // a última linha visível do cartão não leva divisória
+  const showLocation = !!appointment.location && !isOnline;
   const canCancel = !!appointment.cancellable;
-  // só entra na sala quem tem a consulta confirmada, ou seja, paga e aceita pelo médico
-  const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status);
+  // só entra na sala quem tem a consulta confirmada (paga e aceita pelo médico), a partir de 5 min antes
+  const canJoinRoom = isOnline && isRoomOpen(appointment, now);
+  const roomPending = isOnline && isRoomPending(appointment, now);
   const canPay = isOnline && isPayableStatus(appointment.status);
   const canRate = appointment.status === AppointmentStatus.Completed;
   const issue = issueFlow.issue;
@@ -97,29 +101,7 @@ export const AppointmentDetailScreen = () => {
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
-      <View
-        className="flex-row items-center gap-2 px-4 pb-4 pt-12"
-        style={{
-          backgroundColor: theme.surface,
-          borderBottomColor: theme.border,
-          borderBottomWidth: 1,
-        }}
-      >
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel={tCommon("a11y.back")}
-          className="h-11 w-11 items-center justify-center rounded-full -ml-2"
-        >
-          <ChevronLeft size={24} color={theme.textPrimary} />
-        </Pressable>
-        <Text
-          className="text-xl flex-1"
-          style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
-        >
-          {t("myAppointments.detail.title")}
-        </Text>
-      </View>
+      <ScreenHeader title={t("myAppointments.detail.title")} />
 
       <ScrollView
         className="flex-1 px-4 pt-4"
@@ -130,7 +112,11 @@ export const AppointmentDetailScreen = () => {
       >
         <View className="mb-4">
           <AppointmentStatusBadge status={appointment.status} />
-          <AppointmentStatusNotice status={appointment.status} isOnline={isOnline} />
+          <AppointmentStatusNotice
+            status={appointment.status}
+            cancellationReason={appointment.cancellationReason}
+            isOnline={isOnline}
+          />
         </View>
 
         <Pressable
@@ -159,12 +145,14 @@ export const AppointmentDetailScreen = () => {
             >
               {appointment.doctorName}
             </Text>
-            <Text
-              className="text-sm mt-0.5"
-              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-            >
-              {appointment.doctorSpecialty}
-            </Text>
+            {!!appointment.doctorSpecialty && (
+              <Text
+                className="text-sm mt-0.5"
+                style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+              >
+                {appointment.doctorSpecialty}
+              </Text>
+            )}
             <Text
               className="text-xs mt-1"
               style={{ color: theme.primaryText, fontFamily: fonts.bodySemiBold }}
@@ -198,17 +186,18 @@ export const AppointmentDetailScreen = () => {
               )
             }
             label={t("myAppointments.detail.fields.type")}
+            last={!showLocation}
             value={t(
               isOnline
                 ? "appointment.consultation.telemedicine"
                 : "appointment.consultation.inPerson"
             )}
           />
-          {!!(appointment.location) && !isOnline && (
+          {showLocation && (
             <DetailRow
               icon={<MapPin size={18} color={theme.primary} />}
               label={t("myAppointments.detail.fields.location")}
-              value={appointment.location}
+              value={appointment.location!}
               last
             />
           )}
@@ -254,9 +243,16 @@ export const AppointmentDetailScreen = () => {
           {canJoinRoom && (
             <Button
               title={t("myAppointments.detail.actions.joinRoom")}
-              onPress={() => router.push("/(appointment)/teleconsultation" as never)}
+              onPress={() =>
+                router.push({ pathname: "/(appointment)/teleconsultation", params: { id: appointment.id } } as never)
+              }
               variant="primary"
             />
+          )}
+          {roomPending && (
+            <Text className="text-sm text-center" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
+              {t("myAppointments.detail.roomOpensSoon")}
+            </Text>
           )}
           {canRate && (
             <Button

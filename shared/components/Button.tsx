@@ -1,15 +1,17 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { Pressable, Text } from "react-native";
+import { ActivityIndicator, Pressable, Text } from "react-native";
 
 type ButtonProps = {
   title: string;
   onPress: () => void;
   variant?: "primary" | "secondary" | "outline";
   disabled?: boolean;
+  // chamada em andamento: mostra o carregando e bloqueia novos toques
+  loading?: boolean;
 };
 
-export const Button = ({ title, onPress, variant = "primary", disabled = false }: ButtonProps) => {
+export const Button = ({ title, onPress, variant = "primary", disabled = false, loading = false }: ButtonProps) => {
   const theme = useTheme();
 
   const getStyles = () => {
@@ -36,23 +38,28 @@ export const Button = ({ title, onPress, variant = "primary", disabled = false }
   };
 
   const styles = getStyles();
+  const blocked = disabled || loading;
 
   return (
     <Pressable
       onPress={onPress}
-      disabled={disabled}
+      disabled={blocked}
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      className="h-12 items-center justify-center rounded-lg border px-6"
+      accessibilityState={{ disabled: blocked, busy: loading }}
+      className="h-12 flex-row items-center justify-center gap-2 rounded-lg border px-6"
       style={{
         backgroundColor: styles.backgroundColor,
         borderColor: styles.borderColor,
-        opacity: disabled ? 0.5 : 1,
+        opacity: disabled && !loading ? 0.5 : 1,
       }}
     >
+      {loading && <ActivityIndicator size="small" color={styles.textColor} />}
+      {/* mesma fonte e tamanho em todo o app; uma linha só, encolhendo um pouco se o texto (en/es) for maior que o botão */}
       <Text
-        className="text-base"
-        style={{ color: styles.textColor, fontFamily: fonts.body }}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
+        style={{ color: styles.textColor, fontFamily: fonts.bodySemiBold, fontSize: 15 }}
       >
         {title}
       </Text>

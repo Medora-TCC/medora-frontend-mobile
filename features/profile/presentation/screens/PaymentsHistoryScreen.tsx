@@ -1,13 +1,14 @@
 import { useTheme } from "@/providers/ThemeProvider";
+import { Loading } from "@/shared/components/Loading";
 import { PillTabs } from "@/shared/components/PillTabs";
 import { fonts } from "@/shared/theme/constants/fonts";
 import CreditCard from "lucide-react-native/icons/credit-card";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, Text, View } from "react-native";
-import { PAYMENTS_MOCK } from "../../data/payments.mock";
+import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
+import { usePaymentsHistory } from "../../hooks/usePaymentsHistory";
 import { PaymentListItem } from "../components/PaymentListItem";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 
 type PeriodKey = "all" | "last30" | "last90" | "year";
 
@@ -30,10 +31,11 @@ export const PaymentsHistoryScreen = () => {
   const theme = useTheme();
   const { t } = useTranslation("profile");
   const [period, setPeriod] = useState<PeriodKey>("all");
+  const { payments, status, reload, refresh, refreshing } = usePaymentsHistory();
 
   const filtered = useMemo(
-    () => PAYMENTS_MOCK.filter((p) => filterByPeriod(p.date, period)),
-    [period]
+    () => payments.filter((p) => filterByPeriod(p.date, period)),
+    [payments, period]
   );
 
   return (
@@ -61,8 +63,29 @@ export const PaymentsHistoryScreen = () => {
       <ScrollView
         className="flex-1 px-4 pt-4"
         contentContainerStyle={{ paddingBottom: 24 }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={theme.primary} colors={[theme.primary]} />
+        }
       >
-        {filtered.length === 0 ? (
+        {status === "loading" && payments.length === 0 ? (
+          <View className="items-center justify-center py-16">
+            <Loading />
+          </View>
+        ) : status === "error" ? (
+          <View className="items-center justify-center py-16">
+            <Text
+              className="text-sm text-center"
+              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+            >
+              {t("payments.loadError")}
+            </Text>
+            <Pressable onPress={reload} className="mt-2 py-2">
+              <Text className="text-sm" style={{ color: theme.primary, fontFamily: fonts.body }}>
+                {t("payments.retry")}
+              </Text>
+            </Pressable>
+          </View>
+        ) : filtered.length === 0 ? (
           <View className="items-center justify-center pt-16 px-6">
             <View
               className="h-14 w-14 items-center justify-center rounded-full"

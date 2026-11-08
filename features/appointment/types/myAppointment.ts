@@ -13,6 +13,9 @@ export enum AppointmentStatus {
   Absent = "Absent",
 }
 
+// por que a consulta foi cancelada; ConfirmationExpired: o médico não confirmou em 3 dias e a reserva foi liberada
+export type CancellationReason = "CanceledByPatient" | "CanceledByDoctor" | "RejectedByDoctor" | "ConfirmationExpired";
+
 export type MyAppointment = {
   id: string;
   doctorId: string;
@@ -22,9 +25,11 @@ export type MyAppointment = {
   // "dd/MM/yyyy" e "HH:mm", no fuso do médico
   date: string;
   time: string;
+  meetingCode?: string;
   startDateTime?: string;
   consultationType: ConsultationType;
   status: AppointmentStatus;
+  cancellationReason?: CancellationReason;
   reason?: string;
   location?: string;
   userRating?: number;
@@ -53,8 +58,23 @@ export const CANCELLABLE_STATUSES: AppointmentStatus[] = [
 export const isPayableStatus = (s: AppointmentStatus) => s === AppointmentStatus.Scheduled;
 
 // só entra na sala quem tem a consulta confirmada (e, portanto, paga)
-export const canJoinRoomStatus = (s: AppointmentStatus) =>
+const canJoinRoomStatus = (s: AppointmentStatus) =>
   s === AppointmentStatus.Confirmed || s === AppointmentStatus.InProgress;
+
+// a sala abre 5 minutos antes do horário marcado, a mesma janela do backend
+export const JOIN_ROOM_EARLY_MS = 5 * 60 * 1000;
+
+// confirmada e já na janela de entrada; em andamento entra a qualquer momento
+export const isRoomOpen = (appointment: MyAppointment, now = Date.now()) => {
+  if (!canJoinRoomStatus(appointment.status)) return false;
+  if (appointment.status === AppointmentStatus.InProgress) return true;
+  if (!appointment.startDateTime) return false;
+  return now >= new Date(appointment.startDateTime).getTime() - JOIN_ROOM_EARLY_MS;
+};
+
+// confirmada, mas ainda fora da janela: a tela avisa quando a sala abre
+export const isRoomPending = (appointment: MyAppointment, now = Date.now()) =>
+  appointment.status === AppointmentStatus.Confirmed && !isRoomOpen(appointment, now);
 
 export const isScheduledStatus = (s: AppointmentStatus) => OPEN_STATUSES.includes(s);
 
@@ -68,9 +88,10 @@ const ISSUE_REPORTABLE_STATUSES: AppointmentStatus[] = [
   AppointmentStatus.Completed,
 ];
 
-// teleconsulta paga que já começou e ainda está no prazo; o servidor confere o resto
+// teleconsulta paga que já começou (ou já foi concluída) e ainda está no prazo; o servidor confere o resto
 export const canReportIssue = (appointment: MyAppointment, windowMs = ISSUE_REPORT_WINDOW_MS, now = Date.now()) => {
   if (!appointment.startDateTime || !ISSUE_REPORTABLE_STATUSES.includes(appointment.status)) return false;
   const start = new Date(appointment.startDateTime).getTime();
-  return start <= now && now - start <= windowMs;
+  const started = start <= now || appointment.status === AppointmentStatus.Completed;
+  return started && now - start <= windowMs;
 };

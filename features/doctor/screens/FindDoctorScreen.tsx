@@ -3,37 +3,58 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Input } from "@/shared/components/Input";
 import { Loading } from "@/shared/components/Loading";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useTranslation } from "react-i18next";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { DoctorListSection } from "../components/DoctorListSection";
 import { FilterModal } from "../components/FilterModal";
 import { FindDoctorHeader } from "../components/FindDoctorHeader";
 import { SpecialtyFilterSection } from "../components/SpecialtyFilterSection";
 import { useDoctors } from "../hooks/useDoctors";
 import { useSpecialties } from "../hooks/useSpecialties";
-import { Doctor } from "../types/doctor";
+import { Doctor, DoctorSortBy } from "../types/doctor";
+import { LocationIssue } from "../utils/userLocation";
+
+// Sem localização a lista funciona, mas sem distância: o aviso diz por quê e como resolver
+// a localização bloqueada só se resolve nas configurações do aparelho; os textos ficam em search.location
+const OPENS_SETTINGS: Record<LocationIssue, boolean> = {
+    denied: false,
+    blocked: true,
+    disabled: false,
+    unavailable: false,
+};
 
 export const FindDoctorScreen = () => {
     const theme = useTheme();
+    const { t } = useTranslation("doctor");
     const router = useRouter();
     const params = useLocalSearchParams<{ specialty?: string }>();
 
-    const { doctors, status, hasLocation, reload, toggleFavorite } = useDoctors();
+    const { doctors, status, hasLocation, locationIssue, reload, retryLocation, toggleFavorite } = useDoctors();
+    const locationNotice = locationIssue
+        ? {
+              text: t(`search.location.${locationIssue}.text`),
+              action: t(`search.location.${locationIssue}.action`),
+              opensSettings: OPENS_SETTINGS[locationIssue],
+          }
+        : undefined;
     const specialties = useSpecialties();
 
     const [searchText, setSearchText] = useState("");
     const [selectedSpecialty, setSelectedSpecialty] = useState<string>(params.specialty || "");
+
+    // a busca é uma aba e continua montada: a especialidade escolhida no início chega por parâmetro
+    useEffect(() => {
+        if (params.specialty !== undefined) setSelectedSpecialty(params.specialty);
+    }, [params.specialty]);
     const [filterPresential, setFilterPresential] = useState(false);
     const [filterTeleconsultation, setFilterTeleconsultation] = useState(false);
     const [filterFavorites, setFilterFavorites] = useState(false);
-    const [sortBy, setSortBy] = useState<"distance" | "name">("name");
+    // sem escolha do usuário, ordena por distância quando há localização (a lista já vem assim do backend)
+    const [chosenSortBy, setSortBy] = useState<DoctorSortBy | undefined>();
+    const sortBy: DoctorSortBy = chosenSortBy ?? (hasLocation ? "distance" : "name");
     const [showFilterModal, setShowFilterModal] = useState(false);
-
-    // Com a localização do usuário, a lista já vem ordenada por distância do backend
-    useEffect(() => {
-        if (hasLocation) setSortBy("distance");
-    }, [hasLocation]);
 
     // Só mostra chips de especialidades que têm algum médico na lista
     const availableSpecialties = useMemo(() => {
@@ -68,6 +89,13 @@ export const FindDoctorScreen = () => {
             result = [...result].sort(
                 (a, b) => (a.distance ?? Number.POSITIVE_INFINITY) - (b.distance ?? Number.POSITIVE_INFINITY)
             );
+        } else if (sortBy === "price") {
+            // só a teleconsulta tem preço no app: quem atende apenas presencial vai para o fim
+            result = [...result].sort(
+                (a, b) =>
+                    (a.teleconsultationPrice ?? Number.POSITIVE_INFINITY) -
+                        (b.teleconsultationPrice ?? Number.POSITIVE_INFINITY) || a.name.localeCompare(b.name)
+            );
         } else {
             result = [...result].sort((a, b) => a.name.localeCompare(b.name));
         }
@@ -85,7 +113,12 @@ export const FindDoctorScreen = () => {
     const handleScheduleConsultation = (doctor: Doctor) => {
         router.push({
             pathname: "/(appointment)/book",
-            params: { doctorId: doctor.id, doctorName: doctor.name },
+            params: {
+                    doctorId: doctor.id,
+                    doctorName: doctor.name,
+                    doctorSpecialty: doctor.specialty,
+                    price: doctor.teleconsultationPrice,
+                },
         });
     };
 
@@ -102,9 +135,9 @@ export const FindDoctorScreen = () => {
         if (filterPresential) count++;
         if (filterTeleconsultation) count++;
         if (filterFavorites) count++;
-        if (sortBy !== "name") count++;
+        if (chosenSortBy) count++;
         return count;
-    }, [filterPresential, filterTeleconsultation, filterFavorites, sortBy]);
+    }, [filterPresential, filterTeleconsultation, filterFavorites, chosenSortBy]);
 
     return (
         <KeyboardAvoidingView
@@ -123,7 +156,7 @@ export const FindDoctorScreen = () => {
                 {/* Search Input */}
                 <View className="mb-4">
                     <Input
-                        placeholder="Buscar especialidade ou doutor"
+                        placeholder={t("search.placeholder")}
                         value={searchText}
                         onChangeText={setSearchText}
                     />
@@ -136,6 +169,22 @@ export const FindDoctorScreen = () => {
                     onSelectSpecialty={setSelectedSpecialty}
                 />
 
+                {locationNotice && (
+                    <View className="mb-4 p-3 rounded-lg" style={{ backgroundColor: theme.surface }}>
+                        <Text className="text-xs" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
+                            {locationNotice.text}
+                        </Text>
+                        <Pressable
+                            onPress={locationNotice.opensSettings ? () => Linking.openSettings() : retryLocation}
+                            className="mt-1 py-1 self-start"
+                        >
+                            <Text className="text-xs" style={{ color: theme.primary, fontFamily: fonts.body }}>
+                                {locationNotice.action}
+                            </Text>
+                        </Pressable>
+                    </View>
+                )}
+
                 {/* Doctor List */}
                 {status === "loading" && doctors.length === 0 ? (
                     <View className="items-center justify-center py-16">
@@ -147,11 +196,11 @@ export const FindDoctorScreen = () => {
                             className="text-sm text-center"
                             style={{ color: theme.textSecondary, fontFamily: fonts.body }}
                         >
-                            Não foi possível carregar os médicos.
+                            {t("search.loadError")}
                         </Text>
                         <Pressable onPress={reload} className="mt-2 py-2">
                             <Text className="text-sm" style={{ color: theme.primary, fontFamily: fonts.body }}>
-                                Tentar novamente
+                                {t("retry")}
                             </Text>
                         </Pressable>
                     </View>
@@ -189,7 +238,7 @@ export const FindDoctorScreen = () => {
                     setFilterPresential(false);
                     setFilterTeleconsultation(false);
                     setFilterFavorites(false);
-                    setSortBy("name");
+                    setSortBy(undefined);
                 }}
             />
         </KeyboardAvoidingView>

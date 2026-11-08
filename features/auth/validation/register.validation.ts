@@ -5,7 +5,7 @@ import { StepPersonalData } from "../register/components/steps/StepPersonalData"
 
 const PASSWORD_CLASSES = [/[A-Z]/, /[a-z]/, /\d/, /[^a-zA-Z0-9]/];
 
-export const validateStep3 = (data: StepAccess, t: (key: string) => string) => {
+export const validateAccess = (data: StepAccess, t: (key: string) => string) => {
   const errors: Record<string, string> = {};
 
   if (!data.email) {

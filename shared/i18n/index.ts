@@ -6,6 +6,7 @@ import { fallbackLanguage, getDeviceLanguage } from "./config";
 import ptAppointments from "./locales/pt/appointments.json";
 import ptAuth from "./locales/pt/auth.json";
 import ptCommon from "./locales/pt/common.json";
+import ptDoctor from "./locales/pt/doctor.json";
 import ptPrivacy from "./locales/pt/privacyPolicy.json";
 import ptProfile from "./locales/pt/profile.json";
 import ptTeleconsultation from "./locales/pt/teleconsultation.json";
@@ -14,6 +15,7 @@ import ptTerms from "./locales/pt/terms.json";
 import enAppointments from "./locales/en/appointments.json";
 import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
+import enDoctor from "./locales/en/doctor.json";
 import enPrivacy from "./locales/en/privacyPolicy.json";
 import enProfile from "./locales/en/profile.json";
 import enTeleconsultation from "./locales/en/teleconsultation.json";
@@ -22,6 +24,7 @@ import enTerms from "./locales/en/terms.json";
 import esAppointments from "./locales/es/appointments.json";
 import esAuth from "./locales/es/auth.json";
 import esCommon from "./locales/es/common.json";
+import esDoctor from "./locales/es/doctor.json";
 import esPrivacy from "./locales/es/privacyPolicy.json";
 import esProfile from "./locales/es/profile.json";
 import esTeleconsultation from "./locales/es/teleconsultation.json";
@@ -29,6 +32,7 @@ import esTerms from "./locales/es/terms.json";
 
 const createResources = (lang: any) => ({
   common: lang.common,
+  doctor: lang.doctor,
   auth: lang.auth,
   terms: lang.terms,
   privacyPolicy: lang.privacyPolicy,
@@ -40,6 +44,7 @@ const createResources = (lang: any) => ({
 const resources = {
   pt: createResources({
     common: ptCommon,
+    doctor: ptDoctor,
     auth: ptAuth,
     terms: ptTerms,
     privacyPolicy: ptPrivacy,
@@ -49,6 +54,7 @@ const resources = {
   }),
   en: createResources({
     common: enCommon,
+    doctor: enDoctor,
     auth: enAuth,
     terms: enTerms,
     privacyPolicy: enPrivacy,
@@ -58,6 +64,7 @@ const resources = {
   }),
   es: createResources({
     common: esCommon,
+    doctor: esDoctor,
     auth: esAuth,
     terms: esTerms,
     privacyPolicy: esPrivacy,

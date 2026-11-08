@@ -1,6 +1,4 @@
 import { ThemeMode, useTheme } from "@/providers/ThemeProvider";
-import { Button } from "@/shared/components/Button";
-import { Dialog } from "@/shared/components/Dialog";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
 import ChevronRight from "lucide-react-native/icons/chevron-right";
@@ -8,43 +6,34 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { usePatient } from "../../state/PatientProvider";
+import { OptionPickerDialog } from "../components/OptionPickerDialog";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
-import { ScreenHeader } from "../components/ScreenHeader";
-import { SettingsToggleRow } from "../components/SettingsToggleRow";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 
 type LanguageOption = "pt" | "en" | "es";
+
+// cada idioma no próprio nome, para quem não lê o idioma atual achar o seu
+const LANGUAGE_NAMES: Record<LanguageOption, string> = {
+  pt: "Português",
+  en: "English",
+  es: "Español",
+};
+
+const THEME_MODES: ThemeMode[] = ["system", "light", "dark"];
 
 export const SettingsScreen = () => {
   const theme = useTheme();
   const router = useRouter();
   const { t, i18n } = useTranslation("profile");
 
-  const { resetPatient } = usePatient();
-
-  const [pushEnabled, setPushEnabled] = useState(true);
-  const [emailEnabled, setEmailEnabled] = useState(true);
-  const [remindersEnabled, setRemindersEnabled] = useState(true);
-  const [deleteOpen, setDeleteOpen] = useState(false);
+  const { patient } = usePatient();
   const language = i18n.language as LanguageOption;
+  const [picker, setPicker] = useState<"theme" | "language" | null>(null);
 
-  const handleDeleteConfirm = () => {
-    // TODO: chamar API para excluir conta
-    setDeleteOpen(false);
-    resetPatient();
-    router.replace("/(auth)/register");
-  };
-
-  const cycleTheme = () => {
-    const order: ThemeMode[] = ["system", "light", "dark"];
-    const next = order[(order.indexOf(theme.mode) + 1) % order.length];
-    theme.setMode(next);
-  };
-
-  const cycleLanguage = () => {
-    const order: LanguageOption[] = ["pt", "en", "es"];
-    const next = order[(order.indexOf(language) + 1) % order.length] ?? "pt";
-    i18n.changeLanguage(next);
-  };
+  // a troca de senha usa o mesmo fluxo do "esqueci a senha" (código por e-mail e nova senha),
+  // com textos próprios pelo context "change"
+  const handleChangePassword = () =>
+    router.push({ pathname: "/(auth)/forgot-password", params: patient ? { email: patient.email, context: "change" } : { context: "change" } });
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
@@ -54,40 +43,22 @@ export const SettingsScreen = () => {
         className="flex-1 px-4 pt-4"
         contentContainerStyle={{ paddingBottom: 24 }}
       >
-        <ProfileSectionCard title={t("settings.sections.notifications.title")}>
-          <SettingsToggleRow
-            label={t("settings.sections.notifications.push")}
-            value={pushEnabled}
-            onValueChange={setPushEnabled}
-          />
-          <SettingsToggleRow
-            label={t("settings.sections.notifications.email")}
-            value={emailEnabled}
-            onValueChange={setEmailEnabled}
-          />
-          <SettingsToggleRow
-            label={t("settings.sections.notifications.reminders")}
-            value={remindersEnabled}
-            onValueChange={setRemindersEnabled}
-          />
-        </ProfileSectionCard>
-
         <ProfileSectionCard title={t("settings.sections.appearance.title")}>
           <SelectRow
             label={t("settings.sections.appearance.theme")}
             value={t(`settings.sections.appearance.themeOptions.${theme.mode}`)}
-            onPress={cycleTheme}
+            onPress={() => setPicker("theme")}
           />
           <SelectRow
             label={t("settings.sections.appearance.language")}
-            value={language.toUpperCase()}
-            onPress={cycleLanguage}
+            value={LANGUAGE_NAMES[language] ?? language.toUpperCase()}
+            onPress={() => setPicker("language")}
           />
         </ProfileSectionCard>
 
         <ProfileSectionCard title={t("settings.sections.account.title")}>
           <Pressable
-            onPress={() => router.push("/(auth)/reset-password")}
+            onPress={handleChangePassword}
             className="py-1"
           >
             <Text
@@ -97,39 +68,32 @@ export const SettingsScreen = () => {
               {t("settings.sections.account.changePassword")}
             </Text>
           </Pressable>
-          <Pressable onPress={() => setDeleteOpen(true)} className="py-1">
-            <Text
-              className="text-base"
-              style={{ color: theme.danger, fontFamily: fonts.bodySemiBold }}
-            >
-              {t("settings.sections.account.deleteAccount")}
-            </Text>
-          </Pressable>
         </ProfileSectionCard>
       </ScrollView>
 
-      <Dialog
-        visible={deleteOpen}
-        onClose={() => setDeleteOpen(false)}
-        title={t("deleteDialog.title")}
-        footer={
-          <>
-            <Button
-              title={t("deleteDialog.cancel")}
-              variant="secondary"
-              onPress={() => setDeleteOpen(false)}
-            />
-            <Button title={t("deleteDialog.confirm")} onPress={handleDeleteConfirm} />
-          </>
-        }
-      >
-        <Text
-          className="text-base"
-          style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-        >
-          {t("deleteDialog.message")}
-        </Text>
-      </Dialog>
+      <OptionPickerDialog
+        visible={picker === "theme"}
+        title={t("settings.sections.appearance.theme")}
+        options={THEME_MODES.map((mode) => ({
+          value: mode,
+          label: t(`settings.sections.appearance.themeOptions.${mode}`),
+        }))}
+        value={theme.mode}
+        onSelect={theme.setMode}
+        onClose={() => setPicker(null)}
+      />
+
+      <OptionPickerDialog
+        visible={picker === "language"}
+        title={t("settings.sections.appearance.language")}
+        options={(Object.keys(LANGUAGE_NAMES) as LanguageOption[]).map((code) => ({
+          value: code,
+          label: LANGUAGE_NAMES[code],
+        }))}
+        value={language}
+        onSelect={(code) => i18n.changeLanguage(code)}
+        onClose={() => setPicker(null)}
+      />
     </View>
   );
 };

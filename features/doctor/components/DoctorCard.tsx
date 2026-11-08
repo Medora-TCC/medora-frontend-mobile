@@ -2,6 +2,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { formatCurrency } from "@/shared/utils/currency";
 import Heart from "lucide-react-native/icons/heart";
 import MapPin from "lucide-react-native/icons/map-pin";
 import Star from "lucide-react-native/icons/star";
@@ -27,7 +28,7 @@ export const DoctorCard = ({
     showDistance = false,
 }: DoctorCardProps) => {
     const theme = useTheme();
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("doctor");
 
     return (
         <Pressable
@@ -118,7 +119,7 @@ export const DoctorCard = ({
                                         fontSize: 11,
                                     }}
                                 >
-                                    {doctor.yearsOfExperience} anos
+                                    {t("search.card.years", { count: doctor.yearsOfExperience })}
                                 </Text>
                             </View>
                         </View>
@@ -153,7 +154,7 @@ export const DoctorCard = ({
                                         fontSize: 10,
                                     }}
                                 >
-                                    Presencial
+                                    {t("search.card.inPerson")}
                                 </Text>
                             </View>
                         )}
@@ -167,18 +168,35 @@ export const DoctorCard = ({
                                         fontSize: 10,
                                     }}
                                 >
-                                    Tele
+                                    {t("search.card.tele")}
                                 </Text>
                             </View>
                         )}
                     </View>
+
+                    {/* Price (só a teleconsulta é paga pelo app) */}
+                    {doctor.teleconsultationPrice != null && (
+                        <Text
+                            className="mt-2"
+                            style={{
+                                color: theme.textPrimary,
+                                fontFamily: fonts.bodySemiBold,
+                                fontSize: 14,
+                            }}
+                        >
+                            {formatCurrency(doctor.teleconsultationPrice)}
+                            <Text style={{ color: theme.textSecondary, fontFamily: fonts.body, fontSize: 12 }}>
+                                {` • ${t("search.card.teleSuffix")}`}
+                            </Text>
+                        </Text>
+                    )}
                 </View>
             </View>
 
             {/* Consultation Button */}
             <View className="px-4 pb-4">
                 <Button
-                    title="Consulta"
+                    title={t("schedule")}
                     onPress={onSchedule}
                     variant="primary"
                 />

@@ -23,7 +23,8 @@ const CODE_LENGTH = 6;
 type Params = {
   email?: string;
   userId?: string;
-  context?: "register" | "reset";
+  // change: troca de senha logado; segue o mesmo caminho do reset com outros textos
+  context?: "register" | "reset" | "change";
   codeProblem?: ResetCodeProblem;
 };
 
@@ -38,6 +39,7 @@ export const EmailVerificationScreen = () => {
   const { t } = useTranslation("auth");
   const { email, userId, context = "register", codeProblem } = useLocalSearchParams<Params>();
   const { signIn } = useAuth();
+  const isRecovery = context !== "register";
 
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | undefined>(
@@ -53,9 +55,11 @@ export const EmailVerificationScreen = () => {
       : t("passwordRecovery.errors.network");
 
   const titleKey =
-    context === "reset"
-      ? "emailVerification.titleReset"
-      : "emailVerification.titleRegister";
+    context === "change"
+      ? "changePassword.verifyTitle"
+      : context === "reset"
+        ? "emailVerification.titleReset"
+        : "emailVerification.titleRegister";
 
   const handleCodeChange = (next: string) => {
     setCode(next);
@@ -72,10 +76,10 @@ export const EmailVerificationScreen = () => {
       return;
     }
 
-    if (context === "reset") {
+    if (isRecovery) {
       router.replace({
         pathname: "/reset-password" as never,
-        params: { email, code },
+        params: { email, code, context },
       } as never);
       return;
     }
@@ -90,7 +94,7 @@ export const EmailVerificationScreen = () => {
     try {
       await verifyEmail(userId, code);
       signIn();
-      router.replace("/(home)/home");
+      router.replace("/(tabs)/home");
     } catch (err) {
       const problem = verifyEmailProblem(err);
 
@@ -107,7 +111,7 @@ export const EmailVerificationScreen = () => {
   };
 
   const handleResend = async () => {
-    const identifier = context === "reset" ? email : userId ?? email;
+    const identifier = isRecovery ? email : userId ?? email;
 
     if (!identifier || isResending) return;
 
@@ -116,7 +120,7 @@ export const EmailVerificationScreen = () => {
     setIsResending(true);
 
     try {
-      await (context === "reset" ? forgotPassword(identifier) : resendVerificationEmail(identifier));
+      await (isRecovery ? forgotPassword(identifier) : resendVerificationEmail(identifier));
       setCode("");
       setNotice(t("passwordRecovery.resent"));
     } catch (err) {
@@ -207,11 +211,12 @@ export const EmailVerificationScreen = () => {
         <Button
           title={t("emailVerification.verify")}
           onPress={handleVerify}
-          disabled={isVerifying}
+          disabled={isVerifying} loading={isVerifying}
         />
+        {/* logado, trocando a senha: cancelar volta para as configurações em vez de ir ao login */}
         <Button
-          title={t("emailVerification.backToLogin")}
-          onPress={() => router.replace("/login")}
+          title={t(context === "change" ? "changePassword.cancel" : "emailVerification.backToLogin")}
+          onPress={() => (context === "change" ? router.back() : router.replace("/login"))}
           variant="outline"
         />
       </View>

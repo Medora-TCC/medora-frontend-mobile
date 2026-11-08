@@ -12,7 +12,9 @@
       "continue": "Continuar",
       "back": "Voltar",
       "confirm": "Confirmar Agendamento",
-      "viewAppointments": "Ver minhas consultas"
+      "viewAppointments": "Ver minhas consultas",
+      "processingPayment": "Processando pagamento...",
+      "scheduling": "Agendando..."
     },
 
     "consultation": {
@@ -31,6 +33,13 @@
       "noSlots": "Nenhum horário livre nos próximos 30 dias para essa modalidade."
     },
 
+    "summary": {
+      "title": "Sua consulta",
+      "when": "{{date}} às {{time}}",
+      "card": "Cartão final {{digits}}",
+      "price": "Valor: {{price}}"
+    },
+
     "payment": {
       "title": "Pagamento",
       "subtitle": "Informe os dados do cartão de crédito.",
@@ -45,8 +54,7 @@
 
     "confirmation": {
       "title": "Confirmar Agendamento",
-      "cancellationPolicy": "O cancelamento pode ser feito até 24 horas antes da consulta. Depois disso, não é mais possível cancelar pelo app.",
-      "reminder": "Receber lembrete antes da consulta"
+      "cancellationPolicy": "O cancelamento pode ser feito até 24 horas antes da consulta. Depois disso, não é mais possível cancelar pelo app."
     },
 
     "errors": {
@@ -86,6 +94,12 @@
         "historyTitle": "Nenhuma consulta no histórico",
         "historyDescription": "Suas consultas passadas aparecerão aqui."
       },
+      "sort": {
+        "label": "Ordenar por",
+        "soonest": "Mais próximas",
+        "date": "Mais recentes",
+        "name": "Ordem alfabética"
+      },
       "loadError": "Não foi possível carregar suas consultas.",
       "retry": "Tentar novamente"
     },
@@ -98,6 +112,10 @@
       "details": "Detalhes",
       "pay": "Pagar consulta"
     },
+    "homeCard": {
+      "label": "Próxima",
+      "title": "Sua consulta está próxima"
+    },
 
     "pay": {
       "title": "Pagar consulta",
@@ -107,10 +125,11 @@
     "notice": {
       "scheduled": "O pagamento ainda não foi feito. Pague para o médico poder confirmar a consulta.",
       "awaitingPayment": "Estamos aguardando o pagamento desta consulta.",
-      "awaitingConfirmation": "O valor está reservado no seu cartão e só será cobrado quando o médico confirmar. Se ele recusar, nada é cobrado.",
+      "awaitingConfirmation": "O valor está reservado no seu cartão e só será cobrado quando o médico confirmar. Ele tem até 3 dias (e nunca depois do horário da consulta); se recusar ou não responder, nada é cobrado.",
       "confirmed": "Consulta confirmada e paga. Entre na sala na hora da consulta.",
       "rescheduleNeeded": "Precisamos remarcar esta consulta. Se você pagou, o valor é devolvido.",
-      "canceled": "Consulta cancelada. Se havia reserva ou cobrança no cartão, o valor foi liberado ou devolvido."
+      "canceled": "Consulta cancelada. Se havia reserva ou cobrança no cartão, o valor foi liberado ou devolvido.",
+      "confirmationExpired": "O médico não confirmou a tempo e a consulta foi cancelada. O valor reservado foi liberado no seu cartão, sem cobrança."
     },
 
     "detail": {
@@ -130,6 +149,7 @@
         "location": "Local",
         "reason": "Motivo"
       },
+      "roomOpensSoon": "A sala abre 5 minutos antes do horário da consulta.",
       "actions": {
         "reportIssue": "Relatar problema",
         "joinRoom": "Entrar na sala",

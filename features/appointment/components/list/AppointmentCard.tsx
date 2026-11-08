@@ -11,10 +11,11 @@ import { ConsultationType } from "../../types/appointment";
 import {
   AppointmentStatus,
   MyAppointment,
-  canJoinRoomStatus,
+  isRoomOpen,
   isPayableStatus,
 } from "../../types/myAppointment";
 import { AppointmentStatusBadge } from "./AppointmentStatusBadge";
+import { useNow } from "../../hooks/useNow";
 
 type Props = {
   appointment: MyAppointment;
@@ -30,7 +31,8 @@ export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate, onPa
   const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
   const isCompleted = appointment.status === AppointmentStatus.Completed;
   // só entra na sala quem tem a consulta confirmada, ou seja, paga e aceita pelo médico
-  const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status) && onJoinRoom;
+  const now = useNow();
+  const canJoinRoom = isOnline && isRoomOpen(appointment, now) && onJoinRoom;
   const canPay = isOnline && isPayableStatus(appointment.status) && onPay;
 
   return (
@@ -71,12 +73,15 @@ export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate, onPa
             )}
           </View>
 
-          <Text
-            className="text-sm mt-0.5"
-            style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-          >
-            {appointment.doctorSpecialty}
-          </Text>
+          {/* a lista de consultas não traz a especialidade; sem ela, a linha não ocupa espaço */}
+          {!!appointment.doctorSpecialty && (
+            <Text
+              className="text-sm mt-0.5"
+              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+            >
+              {appointment.doctorSpecialty}
+            </Text>
+          )}
 
           <View className="flex-row items-center gap-4 mt-2">
             <View className="flex-row items-center gap-1.5">

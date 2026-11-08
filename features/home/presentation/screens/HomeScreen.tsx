@@ -1,6 +1,5 @@
 import { splitAppointments, useMyAppointments } from "@/features/appointment/hooks/useMyAppointments";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { notificationsMock } from "@/features/home/data/notifications.mock";
 import { HomeUpcomingAppointmentCard } from "@/features/home/presentation/components/HomeUpcomingAppointmentCard";
 import { NotificationModal } from "@/features/home/presentation/components/NotificationModal";
 import { usePatient } from "@/features/profile/state/PatientProvider";
@@ -10,17 +9,23 @@ import Bell from "lucide-react-native/icons/bell";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { HomeBottomNav } from "../components/HomeBottomNav";
+import { HomeDoctorsRow } from "../components/HomeDoctorsRow";
 import { HomeSpecialtiesSection } from "../components/HomeSpecialtiesSection";
+import { useHomeDoctors } from "../../hooks/useHomeDoctors";
+import { useNotifications } from "../../hooks/useNotifications";
 
 export default function HomeScreen() {
     const theme = useTheme();
+    const insets = useSafeAreaInsets();
     const { t } = useTranslation("common");
     const [showNotifications, setShowNotifications] = useState(false);
     const { patient } = usePatient();
-    const hasNewNotifications = notificationsMock.some((notification) => notification.unread);
     const { isAuthenticated } = useAuth();
     const { appointments } = useMyAppointments({ enabled: isAuthenticated });
+    const { notifications, hasUnread, markAllSeen } = useNotifications(appointments, isAuthenticated);
+    const { nearby, recent } = useHomeDoctors(appointments);
     const upcomingAppointment = useMemo(
         () => (isAuthenticated ? splitAppointments(appointments).upcoming[0] : undefined),
         [appointments, isAuthenticated]
@@ -29,8 +34,14 @@ export default function HomeScreen() {
     return (
         <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
             <View
-                className="relative px-4 pb-6 pt-16"
-                style={{ backgroundColor: theme.surface, borderBottomColor: theme.border, borderBottomWidth: 1 }}
+                className="relative px-4 pb-6"
+                // mesma distância da barra do celular que o cabeçalho das outras telas
+                style={{
+                    paddingTop: insets.top + 8,
+                    backgroundColor: theme.surface,
+                    borderBottomColor: theme.border,
+                    borderBottomWidth: 1,
+                }}
             >
                 <View
                     className="absolute left-0 right-0 top-0 h-1"
@@ -43,14 +54,14 @@ export default function HomeScreen() {
                             className="text-2xl"
                             style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
                         >
-                            Olá, {patient.name}
+                            {patient ? t("home.greeting", { name: patient.socialName ?? patient.name }) : t("home.greetingGuest")}
                         </Text>
 
                         <Text
                             className="mt-1 text-sm"
                             style={{ color: theme.textMuted, fontFamily: fonts.body }}
                         >
-                            Encontre seu especialista com rapidez
+                            {t("home.subtitle")}
                         </Text>
                     </View>
 
@@ -62,7 +73,7 @@ export default function HomeScreen() {
                         onPress={() => setShowNotifications(true)}
                     >
                         <Bell size={20} color={theme.primary} />
-                        {hasNewNotifications && (
+                        {hasUnread && (
                             <View
                                 className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full"
                                 style={{ backgroundColor: theme.error }}
@@ -82,6 +93,12 @@ export default function HomeScreen() {
                 {upcomingAppointment && (
                     <HomeUpcomingAppointmentCard appointment={upcomingAppointment} />
                 )}
+                <HomeDoctorsRow title={t("home.seeAgain")} doctors={recent} />
+                <HomeDoctorsRow
+                    title={t("home.nearby")}
+                    doctors={nearby}
+                    detailOf={(doctor) => `${doctor.distance?.toLocaleString("pt-BR")} km`}
+                />
                 <View className="h-4" />
             </ScrollView>
 
@@ -91,7 +108,11 @@ export default function HomeScreen() {
 
             <NotificationModal
                 visible={showNotifications}
-                onClose={() => setShowNotifications(false)}
+                notifications={notifications}
+                onClose={() => {
+                    setShowNotifications(false);
+                    markAllSeen();
+                }}
             />
         </View>
     );

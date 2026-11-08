@@ -12,7 +12,7 @@ type HomeBottomNavProps = {
 
 export const HomeBottomNav = ({ activeKey = "home" }: HomeBottomNavProps) => {
     const router = useRouter();
-    const { t } = useTranslation("appointments");
+    const { t } = useTranslation("common");
 
     return (
         <BottomNav
@@ -20,29 +20,29 @@ export const HomeBottomNav = ({ activeKey = "home" }: HomeBottomNavProps) => {
             items={[
                 {
                     key: "home",
-                    label: "Inicio",
-                    onPress: () => router.push("/(home)/home"),
+                    label: t("nav.home"),
+                    onPress: () => router.navigate("/(tabs)/home"),
                     icon: (color) => <House size={20} color={color} />,
                     testID: "bottom-nav-home",
                 },
                 {
                     key: "doctor",
-                    label: "Doutores",
-                    onPress: () => router.push("/(doctor)/find"),
+                    label: t("nav.doctors"),
+                    onPress: () => router.navigate("/(tabs)/find"),
                     icon: (color) => <Stethoscope size={20} color={color} />,
                     testID: "bottom-nav-doctor",
                 },
                 {
                     key: "appointments",
-                    label: t("myAppointments.navLabel"),
-                    onPress: () => router.push("/(appointment)/list" as never),
+                    label: t("appointments:myAppointments.navLabel"),
+                    onPress: () => router.navigate("/(tabs)/list" as never),
                     icon: (color) => <CalendarDays size={20} color={color} />,
                     testID: "bottom-nav-appointments",
                 },
                 {
                     key: "profile",
-                    label: "Perfil",
-                    onPress: () => router.push("/(home)/profile"),
+                    label: t("nav.profile"),
+                    onPress: () => router.navigate("/(tabs)/profile"),
                     icon: (color) => <User size={20} color={color} />,
                     testID: "bottom-nav-profile",
                 },

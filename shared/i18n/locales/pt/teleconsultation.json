@@ -18,15 +18,15 @@
   },
   "consent": {
     "title": "Antes de entrar na consulta",
-    "intro": "Para sua segurança, leia e aceite os termos abaixo antes de iniciar a teleconsulta:",
-    "points": {
-      "telemedicine": "Esta é uma consulta médica realizada a distância, por vídeo. Ela não substitui o atendimento presencial e não deve ser usada em emergências — nesses casos, procure o serviço de urgência mais próximo.",
-      "privacy": "Seus dados de saúde serão tratados de forma confidencial, conforme a Política de Privacidade do Medora.",
-      "confidentiality": "A sessão não será gravada e tanto você quanto o profissional devem manter sigilo sobre o conteúdo da consulta.",
-      "noPrescription": "Prescrições e receitas não são feitas pelo chat. O profissional utilizará o módulo adequado para isso."
-    },
+    "intro": "Para sua segurança, leia e aceite o termo abaixo antes de iniciar a teleconsulta:",
+    "version": "Versão {{version}} do termo",
     "accept": "Aceitar e entrar",
-    "decline": "Recusar"
+    "decline": "Recusar",
+    "acceptError": "Não foi possível registrar o aceite. Tente novamente.",
+    "unavailable": "O termo de telemedicina desta consulta não pode mais ser aceito. Fale com o suporte se a consulta ainda não aconteceu.",
+    "loadError": "Não foi possível carregar o termo de telemedicina. Verifique sua conexão.",
+    "retry": "Tentar novamente",
+    "back": "Voltar"
   },
   "chat": {
     "title": "Chat",

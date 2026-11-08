@@ -1,4 +1,5 @@
 import { resetCodeProblem, resetPassword } from "@/features/auth/api/password";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useTheme } from "@/providers/ThemeProvider";
 import { ApiError } from "@/shared/api/http";
 import { Button } from "@/shared/components/Button";
@@ -18,7 +19,10 @@ export const ResetPasswordScreen = () => {
   const router = useRouter();
   const theme = useTheme();
   const { t } = useTranslation("auth");
-  const { email, code } = useLocalSearchParams<{ email?: string; code?: string }>();
+  const { email, code, context } = useLocalSearchParams<{ email?: string; code?: string; context?: "reset" | "change" }>();
+  const isChange = context === "change";
+  const copy = isChange ? "changePassword" : "resetPassword";
+  const { signOut } = useAuth();
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -57,9 +61,13 @@ export const ResetPasswordScreen = () => {
     try {
       await resetPassword({ email, code, newPassword: password });
 
+      // o backend derruba todas as sessões ao trocar a senha; logado, sai daqui também
+      // para o login avisar o motivo em vez de parecer que a conta caiu sozinha
+      if (isChange) await signOut().catch(() => undefined);
+
       router.replace({
         pathname: "/login" as never,
-        params: { notice: "passwordReset" },
+        params: { notice: isChange ? "passwordChanged" : "passwordReset" },
       } as never);
     } catch (err) {
       const problem = resetCodeProblem(err);
@@ -67,7 +75,7 @@ export const ResetPasswordScreen = () => {
       if (problem) {
         router.replace({
           pathname: "/(auth)/email-verification" as never,
-          params: { email, context: "reset", codeProblem: problem },
+          params: { email, context: context ?? "reset", codeProblem: problem },
         } as never);
         return;
       }
@@ -104,14 +112,14 @@ export const ResetPasswordScreen = () => {
           className="mt-4 text-2xl"
           style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
         >
-          {t("resetPassword.title")}
+          {t(`${copy}.newTitle`)}
         </Text>
 
         <Text
           className="mt-1 text-sm text-center"
           style={{ color: theme.textSecondary, fontFamily: fonts.body }}
         >
-          {t("resetPassword.subtitle")}
+          {t(`${copy}.newSubtitle`)}
         </Text>
       </View>
 
@@ -151,7 +159,7 @@ export const ResetPasswordScreen = () => {
       <Button
         title={t("resetPassword.submit")}
         onPress={handleSubmit}
-        disabled={isSubmitting}
+        disabled={isSubmitting} loading={isSubmitting}
       />
     </View>
   );

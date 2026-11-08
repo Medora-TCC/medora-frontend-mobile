@@ -12,7 +12,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, ScrollView, Share, Text, View } from "react-native";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
-import { ScreenHeader } from "../components/ScreenHeader";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 
 const CODE_LENGTH = 6;
 
@@ -182,12 +182,12 @@ export const RecoveryCodesScreen = () => {
 
         <View className="gap-3">
           {step === "intro" && (
-            <Button title={t("recoveryCodes.intro.generate")} onPress={handleStart} disabled={submitting} />
+            <Button title={t("recoveryCodes.intro.generate")} onPress={handleStart} disabled={submitting} loading={submitting} />
           )}
 
           {step === "verify" && (
             <>
-              <Button title={t("recoveryCodes.verify.confirm")} onPress={handleConfirm} disabled={submitting} />
+              <Button title={t("recoveryCodes.verify.confirm")} onPress={handleConfirm} disabled={submitting} loading={submitting} />
               {!challenge?.useAuthenticationApp && (
                 <Button
                   title={t("recoveryCodes.verify.resend")}

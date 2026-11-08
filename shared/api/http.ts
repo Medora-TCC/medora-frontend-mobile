@@ -6,7 +6,7 @@ import { resolveApiBaseUrl } from "./baseUrl";
 
 // Com EXPO_PUBLIC_API_BASE_URL preenchida, ela vale. Vazia, em desenvolvimento o endereço é descoberto pelo
 // servidor do Expo (ou pela página, na web), então o IP do computador não precisa ser editado a cada rede.
-const BASE_URL = resolveApiBaseUrl({
+export const BASE_URL = resolveApiBaseUrl({
   configured: process.env.EXPO_PUBLIC_API_BASE_URL,
   port: process.env.EXPO_PUBLIC_API_PORT,
   isDev: __DEV__,

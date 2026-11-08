@@ -1,7 +1,9 @@
+import { useMyAppointments } from "@/features/appointment/hooks/useMyAppointments";
 import { darkTheme } from "@/shared/theme/constants/dark";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -12,17 +14,29 @@ import { LocalVideoPiP } from "../components/LocalVideoPiP";
 import { RemoteVideoView } from "../components/RemoteVideoView";
 import { TeleconsultationHeader } from "../components/TeleconsultationHeader";
 import { useChat } from "../hooks/useChat";
+import { useTelemedicineConsent } from "../hooks/useTelemedicineConsent";
 import { useTeleconsultation } from "../hooks/useTeleconsultation";
-import type { Doctor } from "../types";
 
-const MOCK_DOCTOR: Doctor = {
-  name: "Dra. Mariana Oliveira",
-  specialty: "Cardiologia",
-};
-const MOCK_SELF_NAME = "Ana Carolina";
+import * as SecureStore from "expo-secure-store";
+import { getAccessToken } from "@/shared/auth/tokenStore";
+import { BASE_URL } from "@/shared/api/http";
 
 export const TeleconsultationScreen = () => {
   const router = useRouter();
+  const { t } = useTranslation("teleconsultation");
+  const params = useLocalSearchParams<{ id?: string }>();
+
+  // não existe GET de uma consulta só: busca a lista e procura pelo id (como no detalhe)
+  const { appointments } = useMyAppointments();
+  const appointment = appointments.find((a) => a.id === params.id);
+  console.log(appointment);
+  const doctorName = appointment?.doctorName ?? "";
+  const doctorSpecialty = appointment?.doctorSpecialty ?? "";
+
+  const consent = useTelemedicineConsent(params.id);
+  const consented = consent.state === "accepted";
+  const meetingCode = appointment?.meetingCode;
+
   const {
     localStream,
     remoteStream,
@@ -32,9 +46,13 @@ export const TeleconsultationScreen = () => {
     toggleMic,
     toggleCamera,
     endCall,
-  } = useTeleconsultation();
+  } = useTeleconsultation({
+    enabled: consented && !!meetingCode,
+    meetingCode: meetingCode ?? "",
+    apiBase: BASE_URL, 
+    getAccessToken: getAccessToken,
+  });
 
-  const [consented, setConsented] = useState(false);
   const [showChat, setShowChat] = useState(false);
   const { messages, sendMessage } = useChat();
 
@@ -49,19 +67,19 @@ export const TeleconsultationScreen = () => {
 
       <SafeAreaView edges={["top"]} style={{ backgroundColor: darkTheme.surface }}>
         <TeleconsultationHeader
-          doctorName={MOCK_DOCTOR.name}
-          specialty={MOCK_DOCTOR.specialty}
+          doctorName={doctorName}
+          specialty={doctorSpecialty}
           inCall={status === "in-call"}
         />
       </SafeAreaView>
 
       <View className="flex-1">
-        <RemoteVideoView stream={remoteStream} doctorName={MOCK_DOCTOR.name} />
+        <RemoteVideoView stream={remoteStream} doctorName={doctorName} />
 
         <LocalVideoPiP
           stream={localStream}
           isCameraOn={isCameraOn}
-          selfName={MOCK_SELF_NAME}
+          selfName={t("self.label")}
         />
       </View>
 
@@ -83,11 +101,17 @@ export const TeleconsultationScreen = () => {
         onSend={sendMessage}
       />
 
-      <ConsentDialog
-        visible={!consented}
-        onAccept={() => setConsented(true)}
-        onDecline={() => router.back()}
-      />
+      {!consented && (
+        <ConsentDialog
+          state={consent.state}
+          term={consent.term}
+          submitting={consent.submitting}
+          failed={consent.failed}
+          onAccept={consent.accept}
+          onDecline={() => router.back()}
+          onRetry={consent.reload}
+        />
+      )}
     </View>
   );
 };

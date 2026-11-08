@@ -56,7 +56,7 @@ export const RateAppointmentDialog = ({
             title={t("myAppointments.rateDialog.submit")}
             onPress={() => canSubmit && onSubmit(rating)}
             variant="primary"
-            disabled={!canSubmit || submitting}
+            disabled={!canSubmit || submitting} loading={submitting}
           />
         </>
       }

@@ -1,10 +1,79 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
-import Check from "lucide-react-native/icons/check";
 import X from "lucide-react-native/icons/x";
 import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { DoctorSortBy } from "../types/doctor";
+
+type Option<T extends string> = { key: T; label: string };
+
+type ConsultationType = "all" | "presential" | "teleconsultation";
+
+const CONSULTATION_TYPE_OPTIONS: Option<ConsultationType>[] = [
+    { key: "all", label: "search.filters.allTypes" },
+    { key: "presential", label: "search.filters.presential" },
+    { key: "teleconsultation", label: "search.filters.teleconsultation" },
+];
+
+const SHOW_OPTIONS: Option<"all" | "favorites">[] = [
+    { key: "all", label: "search.filters.allDoctors" },
+    { key: "favorites", label: "search.filters.favorites" },
+];
+
+const SORT_OPTIONS: Option<DoctorSortBy>[] = [
+    { key: "name", label: "search.filters.name" },
+    { key: "distance", label: "search.filters.distance" },
+    { key: "price", label: "search.filters.price" },
+];
+
+type OptionGroupProps<T extends string> = {
+    title: string;
+    options: Option<T>[];
+    selected: T;
+    onSelect: (key: T) => void;
+};
+
+// Todos os filtros seguem o mesmo padrão: uma linha de botões em que só um fica marcado
+const OptionGroup = <T extends string>({ title, options, selected, onSelect }: OptionGroupProps<T>) => {
+    const theme = useTheme();
+    // label guarda a chave de tradução
+    const { t } = useTranslation("doctor");
+
+    return (
+        <View className="mb-8">
+            <Text className="text-sm mb-3" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
+                {title}
+            </Text>
+            <View className="flex-row gap-3">
+                {options.map(({ key, label }) => (
+                    <Pressable
+                        key={key}
+                        onPress={() => onSelect(key)}
+                        className="flex-1 px-2 py-4 rounded-lg border"
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: selected === key }}
+                        style={{
+                            backgroundColor: selected === key ? theme.primary : theme.surfaceRaised,
+                            borderColor: selected === key ? theme.primary : theme.border,
+                        }}
+                    >
+                        <Text
+                            className="text-center"
+                            style={{
+                                color: selected === key ? theme.textInverse : theme.textPrimary,
+                                fontFamily: fonts.body,
+                                fontSize: 13,
+                            }}
+                        >
+                            {t(label)}
+                        </Text>
+                    </Pressable>
+                ))}
+            </View>
+        </View>
+    );
+};
 
 type FilterModalProps = {
     visible: boolean;
@@ -15,8 +84,8 @@ type FilterModalProps = {
     onFilterTeleconsultationChange: (value: boolean) => void;
     filterFavorites?: boolean;
     onFilterFavoritesChange?: (value: boolean) => void;
-    sortBy: "distance" | "name";
-    onSortByChange: (value: "distance" | "name") => void;
+    sortBy: DoctorSortBy;
+    onSortByChange: (value: DoctorSortBy) => void;
     onClearFilters: () => void;
 };
 
@@ -34,7 +103,11 @@ export const FilterModal = ({
     onClearFilters,
 }: FilterModalProps) => {
     const theme = useTheme();
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("doctor");
+
+    // os dois marcados equivalem a não filtrar
+    const consultationType: ConsultationType =
+        filterPresential === filterTeleconsultation ? "all" : filterPresential ? "presential" : "teleconsultation";
 
     return (
         <Modal
@@ -63,177 +136,41 @@ export const FilterModal = ({
                                     fontSize: 18,
                                 }}
                             >
-                                Filtros
+                                {t("search.filters.title")}
                             </Text>
                             <Pressable
                                 onPress={onClose}
                                 accessibilityRole="button"
-                                accessibilityLabel={t("a11y.close")}
+                                accessibilityLabel={t("common:a11y.close")}
                             >
                                 <X size={24} color={theme.textPrimary} />
                             </Pressable>
                         </View>
 
-                        {/* Consultation Type Filter */}
-                        <View className="mb-8">
-                            <Text
-                                className="text-sm mb-3"
-                                style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-                            >
-                                Tipo de Consulta
-                            </Text>
-                            <View className="gap-3">
-                                <Pressable
-                                    onPress={() => onFilterPresentialChange(!filterPresential)}
-                                    className="flex-row items-center gap-3 p-4 rounded-lg border"
-                                    style={{
-                                        backgroundColor: filterPresential ? theme.primarySubtle : theme.surfaceRaised,
-                                        borderColor: filterPresential ? theme.primary : theme.border,
-                                    }}
-                                >
-                                    <View
-                                        className="w-6 h-6 rounded border-2 items-center justify-center"
-                                        style={{
-                                            borderColor: filterPresential ? theme.primary : theme.border,
-                                            backgroundColor: filterPresential ? theme.primary : "transparent",
-                                        }}
-                                    >
-                                        {filterPresential && <Check size={16} color={theme.textInverse} />}
-                                    </View>
-                                    <Text
-                                        style={{
-                                            color: theme.textPrimary,
-                                            fontFamily: fonts.body,
-                                            fontSize: 14,
-                                        }}
-                                    >
-                                        Presencial
-                                    </Text>
-                                </Pressable>
+                        <OptionGroup
+                            title={t("search.filters.consultationType")}
+                            options={CONSULTATION_TYPE_OPTIONS}
+                            selected={consultationType}
+                            onSelect={(key) => {
+                                onFilterPresentialChange(key === "presential");
+                                onFilterTeleconsultationChange(key === "teleconsultation");
+                            }}
+                        />
 
-                                <Pressable
-                                    onPress={() => onFilterTeleconsultationChange(!filterTeleconsultation)}
-                                    className="flex-row items-center gap-3 p-4 rounded-lg border"
-                                    style={{
-                                        backgroundColor: filterTeleconsultation ? theme.primarySubtle : theme.surfaceRaised,
-                                        borderColor: filterTeleconsultation ? theme.primary : theme.border,
-                                    }}
-                                >
-                                    <View
-                                        className="w-6 h-6 rounded border-2 items-center justify-center"
-                                        style={{
-                                            borderColor: filterTeleconsultation ? theme.primary : theme.border,
-                                            backgroundColor: filterTeleconsultation ? theme.primary : "transparent",
-                                        }}
-                                    >
-                                        {filterTeleconsultation && <Check size={16} color={theme.textInverse} />}
-                                    </View>
-                                    <Text
-                                        style={{
-                                            color: theme.textPrimary,
-                                            fontFamily: fonts.body,
-                                            fontSize: 14,
-                                        }}
-                                    >
-                                        Teleconsulta
-                                    </Text>
-                                </Pressable>
-                            </View>
-                        </View>
+                        {onFilterFavoritesChange && (
+                            <OptionGroup
+                                title={t("search.filters.show")}
+                                options={SHOW_OPTIONS}
+                                selected={filterFavorites ? "favorites" : "all"}
+                                onSelect={(key) => onFilterFavoritesChange(key === "favorites")}
+                            />
+                        )}
 
-                        {/* Favorites Filter */}
-                        <View className="mb-8">
-                            <Text
-                                className="text-sm mb-3"
-                                style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-                            >
-                                Mostrar
-                            </Text>
-                            <View>
-                                <Pressable
-                                    onPress={() => onFilterFavoritesChange && onFilterFavoritesChange(!filterFavorites)}
-                                    className="flex-row items-center gap-3 p-4 rounded-lg border"
-                                    style={{
-                                        backgroundColor: filterFavorites ? theme.primarySubtle : theme.surfaceRaised,
-                                        borderColor: filterFavorites ? theme.primary : theme.border,
-                                    }}
-                                >
-                                    <View
-                                        className="w-6 h-6 rounded border-2 items-center justify-center"
-                                        style={{
-                                            borderColor: filterFavorites ? theme.primary : theme.border,
-                                            backgroundColor: filterFavorites ? theme.primary : "transparent",
-                                        }}
-                                    >
-                                        {filterFavorites && <Check size={16} color={theme.textInverse} />}
-                                    </View>
-                                    <Text
-                                        style={{
-                                            color: theme.textPrimary,
-                                            fontFamily: fonts.body,
-                                            fontSize: 14,
-                                        }}
-                                    >
-                                        Apenas Favoritos
-                                    </Text>
-                                </Pressable>
-                            </View>
-                        </View>
-
-                        {/* Sort Options */}
-                        <View className="mb-8">
-                            <Text
-                                className="text-sm mb-3"
-                                style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-                            >
-                                Ordenar Por
-                            </Text>
-                            <View className="flex-row gap-3">
-                                <Pressable
-                                    onPress={() => onSortByChange("name")}
-                                    className="flex-1 p-4 rounded-lg border"
-                                    style={{
-                                        backgroundColor: sortBy === "name" ? theme.primary : theme.surfaceRaised,
-                                        borderColor: sortBy === "name" ? theme.primary : theme.border,
-                                    }}
-                                >
-                                    <Text
-                                        className="text-center"
-                                        style={{
-                                            color: sortBy === "name" ? theme.textInverse : theme.textPrimary,
-                                            fontFamily: fonts.body,
-                                            fontSize: 13,
-                                        }}
-                                    >
-                                        Nome
-                                    </Text>
-                                </Pressable>
-
-                                <Pressable
-                                    onPress={() => onSortByChange("distance")}
-                                    className="flex-1 p-4 rounded-lg border"
-                                    style={{
-                                        backgroundColor: sortBy === "distance" ? theme.primary : theme.surfaceRaised,
-                                        borderColor: sortBy === "distance" ? theme.primary : theme.border,
-                                    }}
-                                >
-                                    <Text
-                                        className="text-center"
-                                        style={{
-                                            color: sortBy === "distance" ? theme.textInverse : theme.textPrimary,
-                                            fontFamily: fonts.body,
-                                            fontSize: 13,
-                                        }}
-                                    >
-                                        Distância
-                                    </Text>
-                                </Pressable>
-                            </View>
-                        </View>
+                        <OptionGroup title={t("search.filters.sortBy")} options={SORT_OPTIONS} selected={sortBy} onSelect={onSortByChange} />
 
                         {/* Action Buttons */}
                         <View className="gap-3 pb-6">
-                            <Button title="Aplicar" onPress={onClose} />
+                            <Button title={t("search.filters.apply")} onPress={onClose} />
                             <Pressable
                                 onPress={onClearFilters}
                                 className="py-3 rounded-lg border"
@@ -247,7 +184,7 @@ export const FilterModal = ({
                                         fontSize: 14,
                                     }}
                                 >
-                                    Limpar Filtros
+                                    {t("search.filters.clear")}
                                 </Text>
                             </Pressable>
                         </View>

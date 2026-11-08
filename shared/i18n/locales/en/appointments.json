@@ -12,7 +12,9 @@
       "continue": "Continue",
       "back": "Back",
       "confirm": "Confirm Appointment",
-      "viewAppointments": "View my appointments"
+      "viewAppointments": "View my appointments",
+      "processingPayment": "Processing payment...",
+      "scheduling": "Scheduling..."
     },
 
     "consultation": {
@@ -31,6 +33,13 @@
       "noSlots": "No free times in the next 30 days for this type of visit."
     },
 
+    "summary": {
+      "title": "Your appointment",
+      "when": "{{date}} at {{time}}",
+      "card": "Card ending in {{digits}}",
+      "price": "Price: {{price}}"
+    },
+
     "payment": {
       "title": "Payment",
       "subtitle": "Enter your credit card details.",
@@ -45,8 +54,7 @@
 
     "confirmation": {
       "title": "Confirm Appointment",
-      "cancellationPolicy": "You can cancel up to 24 hours before the appointment. After that, it can no longer be cancelled in the app.",
-      "reminder": "Send a reminder before the appointment"
+      "cancellationPolicy": "You can cancel up to 24 hours before the appointment. After that, it can no longer be cancelled in the app."
     },
 
     "errors": {
@@ -86,6 +94,12 @@
         "historyTitle": "No past appointments",
         "historyDescription": "Your past appointments will appear here."
       },
+      "sort": {
+        "label": "Sort by",
+        "soonest": "Soonest",
+        "date": "Most recent",
+        "name": "Alphabetical"
+      },
       "loadError": "Could not load your appointments.",
       "retry": "Try again"
     },
@@ -98,6 +112,10 @@
       "details": "Details",
       "pay": "Pay for appointment"
     },
+    "homeCard": {
+      "label": "Next",
+      "title": "Your appointment is coming up"
+    },
 
     "pay": {
       "title": "Pay for appointment",
@@ -107,10 +125,11 @@
     "notice": {
       "scheduled": "Payment has not been made yet. Pay so the doctor can confirm the appointment.",
       "awaitingPayment": "We are waiting for the payment for this appointment.",
-      "awaitingConfirmation": "The amount is held on your card and will only be charged when the doctor confirms. If they decline, nothing is charged.",
+      "awaitingConfirmation": "The amount is held on your card and will only be charged when the doctor confirms. They have up to 3 days (never past the appointment time); if they decline or do not answer, nothing is charged.",
       "confirmed": "Appointment confirmed and paid. Join the room at the appointment time.",
       "rescheduleNeeded": "We need to reschedule this appointment. If you paid, the amount is refunded.",
-      "canceled": "Appointment cancelled. If there was a hold or a charge on your card, it was released or refunded."
+      "canceled": "Appointment cancelled. If there was a hold or a charge on your card, it was released or refunded.",
+      "confirmationExpired": "The doctor did not confirm in time and the appointment was cancelled. The amount held on your card was released, with no charge."
     },
 
     "detail": {
@@ -130,6 +149,7 @@
         "location": "Location",
         "reason": "Reason"
       },
+      "roomOpensSoon": "The room opens 5 minutes before the appointment time.",
       "actions": {
         "reportIssue": "Report a problem",
         "joinRoom": "Join room",

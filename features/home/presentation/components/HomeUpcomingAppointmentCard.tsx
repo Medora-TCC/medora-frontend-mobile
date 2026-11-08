@@ -1,5 +1,6 @@
 import { ConsultationType } from "@/features/appointment/types/appointment";
-import { MyAppointment } from "@/features/appointment/types/myAppointment";
+import { useNow } from "@/features/appointment/hooks/useNow";
+import { isRoomOpen, MyAppointment } from "@/features/appointment/types/myAppointment";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
@@ -9,6 +10,7 @@ import CalendarDays from "lucide-react-native/icons/calendar-days";
 import Clock from "lucide-react-native/icons/clock";
 import MapPin from "lucide-react-native/icons/map-pin";
 import Video from "lucide-react-native/icons/video";
+import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 
 type HomeUpcomingAppointmentCardProps = {
@@ -18,8 +20,12 @@ type HomeUpcomingAppointmentCardProps = {
 export const HomeUpcomingAppointmentCard = ({ appointment }: HomeUpcomingAppointmentCardProps) => {
     const theme = useTheme();
     const router = useRouter();
+    const { t } = useTranslation("appointments");
     // compact layout; colors remain default
     const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
+    // mesma regra da lista: só entra na sala com a consulta confirmada; antes disso, o detalhe mostra o que falta
+    const now = useNow();
+    const canJoinRoom = isOnline && isRoomOpen(appointment, now);
 
     return (
         <View
@@ -55,7 +61,7 @@ export const HomeUpcomingAppointmentCard = ({ appointment }: HomeUpcomingAppoint
                                     className="text-xs uppercase tracking-wider"
                                     style={{ color: theme.primaryText, fontFamily: fonts.bodySemiBold }}
                                 >
-                                    Próxima
+                                    {t("myAppointments.homeCard.label")}
                                 </Text>
                             </View>
 
@@ -63,7 +69,7 @@ export const HomeUpcomingAppointmentCard = ({ appointment }: HomeUpcomingAppoint
                                 className="text-lg"
                                 style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
                             >
-                                Sua consulta está próxima
+                                {t("myAppointments.homeCard.title")}
                             </Text>
                         </View>
 
@@ -79,7 +85,7 @@ export const HomeUpcomingAppointmentCard = ({ appointment }: HomeUpcomingAppoint
                                     fontFamily: fonts.bodySemiBold,
                                 }}
                             >
-                                {isOnline ? "Online" : "Presencial"}
+                                {isOnline ? t("myAppointments.card.online") : t("appointment.consultation.inPerson")}
                             </Text>
                         </View>
                     </View>
@@ -97,12 +103,14 @@ export const HomeUpcomingAppointmentCard = ({ appointment }: HomeUpcomingAppoint
                                     >
                                         {appointment.doctorName}
                                     </Text>
-                                    <Text
-                                        className="mt-0.5 text-xs"
-                                        style={{ color: theme.textSecondary, fontFamily: fonts.body }}
-                                    >
-                                        {appointment.doctorSpecialty}
-                                    </Text>
+                                    {!!appointment.doctorSpecialty && (
+                                        <Text
+                                            className="mt-0.5 text-xs"
+                                            style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+                                        >
+                                            {appointment.doctorSpecialty}
+                                        </Text>
+                                    )}
                                 </View>
 
                                 <View style={{ alignItems: "flex-end" }}>
@@ -130,24 +138,31 @@ export const HomeUpcomingAppointmentCard = ({ appointment }: HomeUpcomingAppoint
                         </View>
                     </View>
 
-                    {isOnline ? (
+                    {/* na teleconsulta liberada, entrar na sala vem primeiro, mas o detalhe continua à mão */}
+                    <View className="gap-2">
+                        {canJoinRoom && (
+                            <Button
+                                title={t("myAppointments.card.joinRoom")}
+                                onPress={() =>
+                                    router.push({
+                                        pathname: "/(appointment)/teleconsultation",
+                                        params: { id: appointment.id },
+                                    } as never)
+                                }
+                                variant="primary"
+                            />
+                        )}
                         <Button
-                            title="Entrar na teleconsulta"
-                            onPress={() => router.push("/(appointment)/teleconsultation")}
-                            variant="primary"
-                        />
-                    ) : (
-                        <Button
-                            title="Ver detalhes"
+                            title={t("myAppointments.card.details")}
                             onPress={() =>
                                 router.push({
                                     pathname: "/(appointment)/[id]",
                                     params: { id: appointment.id },
                                 } as never)
                             }
-                            variant="primary"
+                            variant={canJoinRoom ? "outline" : "primary"}
                         />
-                    )}
+                    </View>
                 </View>
             </View>
         </View>

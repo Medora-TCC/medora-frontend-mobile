@@ -47,7 +47,7 @@ export const CancelAppointmentDialog = ({
             title={t("myAppointments.cancelDialog.confirm")}
             onPress={() => onConfirm(appointment.id)}
             variant="primary"
-            disabled={submitting}
+            disabled={submitting} loading={submitting}
           />
         </>
       }

@@ -1,5 +1,5 @@
 import { useTheme } from "@/providers/ThemeProvider";
-import { TopBar } from "@/shared/components/TopBar";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { fonts } from "@/shared/theme/constants/fonts";
 import Sliders from "lucide-react-native/icons/sliders-vertical";
 import { useTranslation } from "react-i18next";
@@ -12,16 +12,17 @@ type FindDoctorHeaderProps = {
 
 export const FindDoctorHeader = ({ onFilterPress, activeFiltersCount }: FindDoctorHeaderProps) => {
     const theme = useTheme();
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("doctor");
 
     return (
-        <TopBar
-            title="Encontre o Doutor"
+        <ScreenHeader
+            title={t("search.title")}
+            showBack={false}
             trailing={
                 <Pressable
                     onPress={onFilterPress}
                     accessibilityRole="button"
-                    accessibilityLabel={t("a11y.openFilters")}
+                    accessibilityLabel={t("common:a11y.openFilters")}
                     className="relative h-11 w-11 items-center justify-center rounded-full"
                 >
                     <Sliders size={24} color={theme.primary} />

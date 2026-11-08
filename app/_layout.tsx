@@ -12,13 +12,15 @@ import {
   PlusJakartaSans_700Bold,
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { useFonts } from "expo-font";
-import { router, Stack } from "expo-router";
+import { DarkTheme, DefaultTheme, ThemeProvider as NavigationThemeProvider, router, Stack } from "expo-router";
+import * as SystemUI from "expo-system-ui";
 import { HeroUINativeProvider } from "heroui-native/provider";
+import { useEffect } from "react";
 import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
 import { I18nProvider } from "../providers/I18nProvider";
-import { ThemeProvider } from "../providers/ThemeProvider";
+import { ThemeProvider, useTheme } from "../providers/ThemeProvider";
 
 function SessionTimeoutShell({ children }: Readonly<{ children: React.ReactNode }>) {
   const { isAuthenticated, signOut } = useAuth();
@@ -34,6 +36,36 @@ function SessionTimeoutShell({ children }: Readonly<{ children: React.ReactNode 
     <View style={{ flex: 1 }} onTouchStart={touch}>
       {children}
     </View>
+  );
+}
+
+// Fundo do navegador nas cores do app: sem isso, o fundo padrão (claro) aparece por baixo
+// da tela durante a animação de voltar e pisca branco
+function NavigationTheme({ children }: Readonly<{ children: React.ReactNode }>) {
+  const theme = useTheme();
+  const base = theme.isDark ? DarkTheme : DefaultTheme;
+
+  // a janela do app também, que aparece em volta dos modais e das trocas de tela
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(theme.surfaceAlt).catch(() => {});
+  }, [theme.surfaceAlt]);
+
+  return (
+    <NavigationThemeProvider
+      value={{
+        ...base,
+        colors: {
+          ...base.colors,
+          primary: theme.primary,
+          background: theme.surfaceAlt,
+          card: theme.surface,
+          text: theme.textPrimary,
+          border: theme.border,
+        },
+      }}
+    >
+      {children}
+    </NavigationThemeProvider>
   );
 }
 
@@ -58,7 +90,15 @@ export default function RootLayout() {
             <AuthProvider>
               <PatientProvider>
                 <SessionTimeoutShell>
-                  <Stack screenOptions={{ headerShown: false }} />
+                  <NavigationTheme>
+                    <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }}>
+                      {/* perfil do médico sobe como folha por cima da tela anterior, que fica visível atrás */}
+                      <Stack.Screen
+                        name="(doctor)"
+                        options={{ presentation: "transparentModal", animation: "slide_from_bottom", contentStyle: { backgroundColor: "transparent" } }}
+                      />
+                    </Stack>
+                  </NavigationTheme>
                 </SessionTimeoutShell>
               </PatientProvider>
             </AuthProvider>

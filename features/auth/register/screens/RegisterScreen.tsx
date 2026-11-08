@@ -3,14 +3,14 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { ApiError } from "@/shared/api/http";
 import { Button } from "@/shared/components/Button";
 import { Stepper } from "@/shared/components/Stepper";
+import { ScreenFooter } from "@/shared/components/ScreenFooter";
+import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 
-import { fonts } from "@/shared/theme/constants/fonts";
 import { StepAccess } from "../components/steps/StepAccess";
-import { StepAddress } from "../components/steps/StepAddress";
 import { StepPersonalData } from "../components/steps/StepPersonalData";
 import { useRegisterForm } from "../hooks/useRegisterForm";
 
@@ -22,12 +22,10 @@ export const RegisterScreen = () => {
   const {
     currentStep,
     personalData,
-    address,
     access,
     errorsStep1,
-    errorsStep3,
+    errorsAccess,
     setPersonalData,
-    setAddress,
     setAccess,
     handleBlurStep1,
     validateCurrentStep,
@@ -40,7 +38,6 @@ export const RegisterScreen = () => {
 
   const steps = [
     { label: t("register.steps.personalData") },
-    { label: t("register.steps.address") },
     { label: t("register.steps.access") },
   ];
 
@@ -72,7 +69,6 @@ export const RegisterScreen = () => {
     }
   };
 
-  // endereço e plano de saúde ainda não existem no cadastro do backend: não são enviados
   const handleSubmit = async () => {
     if (!personalData.sex || !personalData.race) return;
 
@@ -113,25 +109,21 @@ export const RegisterScreen = () => {
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={{ backgroundColor: theme.surfaceAlt }}
     >
-      <View className="flex px-4 pt-4 pb-2" style={{ backgroundColor: theme.surface }}>
-        <Text className="text-xl text-center mb-4" style={{ color: theme.textPrimary, fontFamily: fonts.heading }}>
-          {t("register.title")}
-        </Text>
+      <ScreenHeader title={t("register.title")} onBack={handleBack} />
 
+      <View className="px-4 pt-3 pb-2" style={{ backgroundColor: theme.surface }}>
         <Stepper steps={steps} currentStep={currentStep} />
       </View>
 
       <ScrollView className="flex-1 px-4 pt-6" style={{ backgroundColor: theme.surface }}>
         {currentStep === 0 && (<StepPersonalData data={personalData} onChange={setPersonalData} errors={errorsStep1} onBlurField={handleBlurStep1}/>)}
 
-        {currentStep === 1 && (<StepAddress data={address} onChange={setAddress} />)}
-
-        {currentStep === 2 && (<StepAccess data={access} onChange={setAccess} errors={errorsStep3}/>)}
+        {currentStep === 1 && (<StepAccess data={access} onChange={setAccess} errors={errorsAccess}/>)}
 
         <View className="h-24" />
       </ScrollView>
 
-      <View className="px-4 pt-3 pb-6" style={{ backgroundColor: theme.surface }}>
+      <ScreenFooter>
         {!!submitError && (
           <Text
             accessibilityRole="alert"
@@ -145,14 +137,14 @@ export const RegisterScreen = () => {
         <Button
           title={isLastStep ? t("register.actions.createAccount") : t("register.actions.continue")}
           onPress={handleContinue}
-          disabled={isSubmitting}/>
+          disabled={isSubmitting} loading={isSubmitting}/>
 
         <Pressable className="items-center mt-3 py-2" onPress={handleBack}>
           <Text className="text-sm" style={{ color: theme.textSecondary }}>
             {t("register.actions.back")}
           </Text>
         </Pressable>
-      </View>
+      </ScreenFooter>
     </KeyboardAvoidingView>
   );
 };
