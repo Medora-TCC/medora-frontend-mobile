@@ -60,8 +60,7 @@ interface ExperienceOutput {
   description?: string | null;
 }
 
-// crm, especialidades com RQE e avaliação ainda não vêm no detalhe; ficam opcionais
-// para a tela já usar quando o backend passar a mandá-los
+// crm, especialidades com RQE, avaliação e currículo vêm da página pública e são juntados aqui
 export interface GetDoctorDetailOutput {
   id: string;
   name: string;
@@ -163,7 +162,7 @@ const toSpecialties = (items: (string | SpecialtyOutput)[]) =>
   items
     .map((item, index) => (typeof item === "string" ? { name: item, priority: index } : item))
     .sort((a, b) => (a.priority ?? 99) - (b.priority ?? 99))
-    .map((item) => ({ name: formatSpecialty(item.name), rqe: item.rqe ?? undefined }));
+    .map((item) => ({ name: formatSpecialty(item.name), rqe: item.rqe || undefined }));
 
 const toEducation = (item: EducationOutput): DoctorEducation => ({
   ...item,
@@ -188,24 +187,35 @@ const toProfile = (output: GetDoctorDetailOutput): DoctorProfile => ({
   experiences: (output.experiences ?? []).map(toExperience),
 });
 
-// mesmo formato do PublicProfileResponse do backend (branch feat/doctor-informations)
-interface PublicProfileOutput {
+// DoctorPublicPageResponse do backend (GET api/v1/Doctor/{id}/public-page)
+interface PublicPageOutput {
+  registrations: { councilType: string; councilNumber: string; councilState: string }[];
+  specialties: { name: string; rqe: string | null; priority: number }[];
   bio: string | null;
   languages: string[];
+  rating: { total: number; average: number | null };
   educations: EducationOutput[];
   experiences: ExperienceOutput[];
 }
 
-// Currículo do médico. No backend ele existe só para o próprio médico (GET me/public-profile);
-// para o paciente, a rota combinada é esta, com o id. Enquanto ela não existir o erro é ignorado
-// e as seções do currículo simplesmente não aparecem.
-const publicProfilePath = (doctorId: string) => `/api/v1/Doctor/${doctorId}/public-profile`;
-
-async function getPublicProfile(doctorId: string): Promise<PublicProfileOutput | undefined> {
+// Currículo, registro no conselho, RQE e avaliação vêm da página pública do médico.
+// Se ela falhar, o perfil abre só com o básico do detalhe.
+async function getPublicPage(doctorId: string): Promise<Partial<GetDoctorDetailOutput>> {
   try {
-    return await request<PublicProfileOutput>(publicProfilePath(doctorId));
+    const page = await request<PublicPageOutput>(`/api/v1/Doctor/${doctorId}/public-page`);
+    const crm = page.registrations.find((r) => r.councilType === "CRM") ?? page.registrations[0];
+
+    return {
+      crm: crm ? { councilType: crm.councilType, number: crm.councilNumber, state: crm.councilState } : null,
+      specialties: page.specialties.length > 0 ? page.specialties : undefined,
+      bio: page.bio,
+      languages: page.languages,
+      rating: page.rating.average == null ? null : { average: page.rating.average, total: page.rating.total },
+      educations: page.educations,
+      experiences: page.experiences,
+    };
   } catch {
-    return undefined;
+    return {};
   }
 }
 
@@ -213,11 +223,11 @@ async function getPublicProfile(doctorId: string): Promise<PublicProfileOutput |
 const useProfileSample = process.env.EXPO_PUBLIC_DOCTOR_PROFILE_SAMPLE === "true";
 
 export async function getDoctorDetail(doctorId: string): Promise<Doctor> {
-  const [detail, publicProfile] = await Promise.all([
+  const [detail, publicPage] = await Promise.all([
     request<GetDoctorDetailOutput>(`/api/v1/Doctor/${doctorId}`),
-    getPublicProfile(doctorId),
+    getPublicPage(doctorId),
   ]);
-  const output: GetDoctorDetailOutput = { ...detail, ...publicProfile };
+  const output: GetDoctorDetailOutput = { ...detail, ...publicPage, specialties: publicPage.specialties ?? detail.specialties };
   const merged = useProfileSample && !output.bio ? { ...output, ...pickSample(output) } : output;
   const names = merged.specialties.map((item) => (typeof item === "string" ? item : item.name));
 
