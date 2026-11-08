@@ -1,5 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useEffect, useState } from "react";
 import { Image, Text, View } from "react-native";
 
 type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
@@ -7,6 +8,8 @@ type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 type AvatarProps = {
   name: string;
   uri?: string;
+  // fotos que exigem login (a do paciente) vão com o token
+  headers?: Record<string, string>;
   size?: AvatarSize;
   bordered?: boolean;
 };
@@ -26,9 +29,13 @@ const getInitials = (name: string) => {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 };
 
-export const Avatar = ({ name, uri, size = "md", bordered = false }: AvatarProps) => {
+export const Avatar = ({ name, uri, headers, size = "md", bordered = false }: AvatarProps) => {
   const theme = useTheme();
   const { box, font } = sizeMap[size];
+  // sem foto no servidor (404) ou sem rede, ficam as iniciais
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => setFailed(false), [uri]);
 
   const containerStyle = {
     width: box,
@@ -39,8 +46,8 @@ export const Avatar = ({ name, uri, size = "md", bordered = false }: AvatarProps
     borderColor: theme.surface,
   };
 
-  if (uri) {
-    return <Image source={{ uri }} style={containerStyle} />;
+  if (uri && !failed) {
+    return <Image source={{ uri, headers }} style={containerStyle} onError={() => setFailed(true)} />;
   }
 
   return (

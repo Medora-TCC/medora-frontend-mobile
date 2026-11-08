@@ -1,4 +1,5 @@
 import { useTheme } from "@/providers/ThemeProvider";
+import { PhotoSource } from "@/features/profile/api/photo";
 import { Avatar } from "@/shared/components/Avatar";
 import { fonts } from "@/shared/theme/constants/fonts";
 import Camera from "lucide-react-native/icons/camera";
@@ -7,7 +8,7 @@ import { Pressable, Text, View } from "react-native";
 type ProfileHeroCardProps = {
   name: string;
   email: string;
-  avatarUri?: string;
+  photo?: PhotoSource;
   memberSinceLabel: string;
   onChangePhoto?: () => void;
 };
@@ -15,7 +16,7 @@ type ProfileHeroCardProps = {
 export const ProfileHeroCard = ({
   name,
   email,
-  avatarUri,
+  photo,
   memberSinceLabel,
   onChangePhoto,
 }: ProfileHeroCardProps) => {
@@ -27,7 +28,7 @@ export const ProfileHeroCard = ({
       style={{ backgroundColor: theme.surface, borderColor: theme.border }}
     >
       <View>
-        <Avatar name={name} uri={avatarUri} size="xl" />
+        <Avatar name={name} uri={photo?.uri} headers={photo?.headers} size="xl" />
         {onChangePhoto && (
           <Pressable
             onPress={onChangePhoto}

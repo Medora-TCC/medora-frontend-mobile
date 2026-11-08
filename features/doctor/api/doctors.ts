@@ -1,4 +1,4 @@
-import { request } from "@/shared/api/http";
+import { BASE_URL, request } from "@/shared/api/http";
 import { Doctor, DoctorEducation, DoctorExperience, DoctorProfile, EducationType } from "../types/doctor";
 import { DOCTOR_PROFILE_SAMPLE } from "./doctorProfileSample";
 
@@ -21,6 +21,7 @@ interface DoctorListItemOutput {
   // média de 1 a 5 com uma casa decimal; nula se o médico ainda não foi avaliado
   ratingAverage: number | null;
   ratingCount: number;
+  hasPhoto?: boolean;
 }
 
 interface DoctorAddressOutput {
@@ -79,6 +80,7 @@ export interface GetDoctorDetailOutput {
   // média de 1 a 5 com uma casa decimal; nula se o médico ainda não foi avaliado
   ratingAverage: number | null;
   ratingCount: number;
+  hasPhoto?: boolean;
 }
 
 export interface Specialty {
@@ -120,6 +122,7 @@ const toDoctor = (
     teleconsultationPrice: number | null;
     ratingAverage: number | null;
     ratingCount: number;
+    hasPhoto?: boolean;
   },
   location: string,
 ): Doctor => {
@@ -131,6 +134,8 @@ const toDoctor = (
     specialties,
     specialty: specialties.join(", "),
     location,
+    // a foto do médico é pública no app (ele escolheu enviar sabendo disso)
+    image: item.hasPhoto ? `${BASE_URL}/api/v1/Doctor/${item.id}/photo` : undefined,
     isFavorite: false,
     presentialConsultation: item.inPerson,
     teleconsultation: item.online,
