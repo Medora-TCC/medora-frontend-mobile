@@ -15,6 +15,9 @@ export type Doctor = {
     teleconsultation: boolean;
     // em km, só quando a busca foi feita com a localização do usuário
     distance?: number;
+    // nula enquanto o médico não tiver avaliações
+    ratingAverage: number | null;
+    ratingCount: number;
 };
 
 export type DoctorFilters = {
