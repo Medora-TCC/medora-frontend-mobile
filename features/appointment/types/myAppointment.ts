@@ -58,8 +58,23 @@ export const CANCELLABLE_STATUSES: AppointmentStatus[] = [
 export const isPayableStatus = (s: AppointmentStatus) => s === AppointmentStatus.Scheduled;
 
 // só entra na sala quem tem a consulta confirmada (e, portanto, paga)
-export const canJoinRoomStatus = (s: AppointmentStatus) =>
+const canJoinRoomStatus = (s: AppointmentStatus) =>
   s === AppointmentStatus.Confirmed || s === AppointmentStatus.InProgress;
+
+// a sala abre 5 minutos antes do horário marcado, a mesma janela do backend
+export const JOIN_ROOM_EARLY_MS = 5 * 60 * 1000;
+
+// confirmada e já na janela de entrada; em andamento entra a qualquer momento
+export const isRoomOpen = (appointment: MyAppointment, now = Date.now()) => {
+  if (!canJoinRoomStatus(appointment.status)) return false;
+  if (appointment.status === AppointmentStatus.InProgress) return true;
+  if (!appointment.startDateTime) return false;
+  return now >= new Date(appointment.startDateTime).getTime() - JOIN_ROOM_EARLY_MS;
+};
+
+// confirmada, mas ainda fora da janela: a tela avisa quando a sala abre
+export const isRoomPending = (appointment: MyAppointment, now = Date.now()) =>
+  appointment.status === AppointmentStatus.Confirmed && !isRoomOpen(appointment, now);
 
 export const isScheduledStatus = (s: AppointmentStatus) => OPEN_STATUSES.includes(s);
 

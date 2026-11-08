@@ -3,6 +3,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Input } from "@/shared/components/Input";
 import { Loading } from "@/shared/components/Loading";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useTranslation } from "react-i18next";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
@@ -16,20 +17,28 @@ import { Doctor, DoctorSortBy } from "../types/doctor";
 import { LocationIssue } from "../utils/userLocation";
 
 // Sem localização a lista funciona, mas sem distância: o aviso diz por quê e como resolver
-const LOCATION_NOTICES: Record<LocationIssue, { text: string; action: string; opensSettings: boolean }> = {
-    denied: { text: "Permita o acesso à localização para ver a distância dos médicos.", action: "Permitir", opensSettings: false },
-    blocked: { text: "O acesso à localização está bloqueado para o app.", action: "Abrir configurações", opensSettings: true },
-    disabled: { text: "A localização do aparelho está desligada. Ligue para ver a distância dos médicos.", action: "Tentar novamente", opensSettings: false },
-    unavailable: { text: "Não foi possível obter sua localização agora.", action: "Tentar novamente", opensSettings: false },
+// a localização bloqueada só se resolve nas configurações do aparelho; os textos ficam em search.location
+const OPENS_SETTINGS: Record<LocationIssue, boolean> = {
+    denied: false,
+    blocked: true,
+    disabled: false,
+    unavailable: false,
 };
 
 export const FindDoctorScreen = () => {
     const theme = useTheme();
+    const { t } = useTranslation("doctor");
     const router = useRouter();
     const params = useLocalSearchParams<{ specialty?: string }>();
 
     const { doctors, status, hasLocation, locationIssue, reload, retryLocation, toggleFavorite } = useDoctors();
-    const locationNotice = locationIssue ? LOCATION_NOTICES[locationIssue] : undefined;
+    const locationNotice = locationIssue
+        ? {
+              text: t(`search.location.${locationIssue}.text`),
+              action: t(`search.location.${locationIssue}.action`),
+              opensSettings: OPENS_SETTINGS[locationIssue],
+          }
+        : undefined;
     const specialties = useSpecialties();
 
     const [searchText, setSearchText] = useState("");
@@ -147,7 +156,7 @@ export const FindDoctorScreen = () => {
                 {/* Search Input */}
                 <View className="mb-4">
                     <Input
-                        placeholder="Buscar especialidade ou doutor"
+                        placeholder={t("search.placeholder")}
                         value={searchText}
                         onChangeText={setSearchText}
                     />
@@ -187,11 +196,11 @@ export const FindDoctorScreen = () => {
                             className="text-sm text-center"
                             style={{ color: theme.textSecondary, fontFamily: fonts.body }}
                         >
-                            Não foi possível carregar os médicos.
+                            {t("search.loadError")}
                         </Text>
                         <Pressable onPress={reload} className="mt-2 py-2">
                             <Text className="text-sm" style={{ color: theme.primary, fontFamily: fonts.body }}>
-                                Tentar novamente
+                                {t("retry")}
                             </Text>
                         </Pressable>
                     </View>

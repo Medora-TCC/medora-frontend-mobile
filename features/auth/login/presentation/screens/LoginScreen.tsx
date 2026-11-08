@@ -100,7 +100,7 @@ export const LoginScreen = () => {
         </Text>
       </View>
 
-      {notice === "passwordReset" && errorMessage === "" && (
+      {(notice === "passwordReset" || notice === "passwordChanged") && errorMessage === "" && (
         <View
           accessibilityRole="alert"
           className="mb-4 rounded-lg border p-3"
@@ -110,7 +110,7 @@ export const LoginScreen = () => {
             className="text-sm text-center"
             style={{ color: theme.primaryText, fontFamily: fonts.body }}
           >
-            {t("passwordRecovery.success")}
+            {t(notice === "passwordChanged" ? "passwordRecovery.changed" : "passwordRecovery.success")}
           </Text>
         </View>
       )}

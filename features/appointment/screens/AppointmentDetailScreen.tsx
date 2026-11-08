@@ -24,7 +24,8 @@ import { useMyAppointments } from "../hooks/useMyAppointments";
 import { useRateDoctor } from "../hooks/useRateDoctor";
 import { useReportIssue } from "../hooks/useReportIssue";
 import { ConsultationType } from "../types/appointment";
-import { AppointmentStatus, canJoinRoomStatus, canReportIssue, isPayableStatus } from "../types/myAppointment";
+import { useNow } from "../hooks/useNow";
+import { AppointmentStatus, canReportIssue, isPayableStatus, isRoomOpen, isRoomPending } from "../types/myAppointment";
 
 export const AppointmentDetailScreen = () => {
   const theme = useTheme();
@@ -36,6 +37,7 @@ export const AppointmentDetailScreen = () => {
   const { appointments, status, refresh, refreshing, cancel } = useMyAppointments();
   const cancelFlow = useCancelAppointment(cancel, t);
   const rateFlow = useRateDoctor(t);
+  const now = useNow();
 
   const found = appointments.find((a) => a.id === params.id);
   const appointment = found && { ...found, userRating: rateFlow.ratingOf(found) };
@@ -79,9 +81,12 @@ export const AppointmentDetailScreen = () => {
   }
 
   const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
+  // a última linha visível do cartão não leva divisória
+  const showLocation = !!appointment.location && !isOnline;
   const canCancel = !!appointment.cancellable;
-  // só entra na sala quem tem a consulta confirmada, ou seja, paga e aceita pelo médico
-  const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status);
+  // só entra na sala quem tem a consulta confirmada (paga e aceita pelo médico), a partir de 5 min antes
+  const canJoinRoom = isOnline && isRoomOpen(appointment, now);
+  const roomPending = isOnline && isRoomPending(appointment, now);
   const canPay = isOnline && isPayableStatus(appointment.status);
   const canRate = appointment.status === AppointmentStatus.Completed;
   const issue = issueFlow.issue;
@@ -181,17 +186,18 @@ export const AppointmentDetailScreen = () => {
               )
             }
             label={t("myAppointments.detail.fields.type")}
+            last={!showLocation}
             value={t(
               isOnline
                 ? "appointment.consultation.telemedicine"
                 : "appointment.consultation.inPerson"
             )}
           />
-          {!!(appointment.location) && !isOnline && (
+          {showLocation && (
             <DetailRow
               icon={<MapPin size={18} color={theme.primary} />}
               label={t("myAppointments.detail.fields.location")}
-              value={appointment.location}
+              value={appointment.location!}
               last
             />
           )}
@@ -242,6 +248,11 @@ export const AppointmentDetailScreen = () => {
               }
               variant="primary"
             />
+          )}
+          {roomPending && (
+            <Text className="text-sm text-center" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
+              {t("myAppointments.detail.roomOpensSoon")}
+            </Text>
           )}
           {canRate && (
             <Button

@@ -1,5 +1,6 @@
 import { request } from "@/shared/api/http";
-import { Doctor } from "../types/doctor";
+import { Doctor, DoctorEducation, DoctorExperience, DoctorProfile, EducationType } from "../types/doctor";
+import { DOCTOR_PROFILE_SAMPLE } from "./doctorProfileSample";
 
 export interface UserLocation {
   latitude: number;
@@ -29,15 +30,49 @@ interface DoctorAddressOutput {
   complement: string | null;
 }
 
-interface GetDoctorDetailOutput {
+interface SpecialtyOutput {
+  name: string;
+  rqe?: string | null;
+  priority?: number | null;
+}
+
+interface EducationOutput {
+  id?: number;
+  type: EducationType;
+  course: string;
+  institution: string;
+  startDate: string;
+  endDate?: string | null;
+  disclaimer?: string | null;
+}
+
+interface ExperienceOutput {
+  id?: number;
+  position: string;
+  organization: string;
+  location?: string | null;
+  startDate: string;
+  endDate?: string | null;
+  description?: string | null;
+}
+
+// crm, especialidades com RQE e avaliação ainda não vêm no detalhe; ficam opcionais
+// para a tela já usar quando o backend passar a mandá-los
+export interface GetDoctorDetailOutput {
   id: string;
   name: string;
-  specialties: string[];
+  specialties: (string | SpecialtyOutput)[];
   address: DoctorAddressOutput | null;
   inPerson: boolean;
   online: boolean;
   totalConsultations: number;
   teleconsultationPrice: number | null;
+  crm?: { councilType: string; number: string; state: string } | null;
+  bio?: string | null;
+  languages?: string[] | null;
+  rating?: { average: number; total: number } | null;
+  educations?: EducationOutput[] | null;
+  experiences?: ExperienceOutput[] | null;
 }
 
 export interface Specialty {
@@ -109,14 +144,89 @@ export async function listDoctors(userLocation?: UserLocation): Promise<Doctor[]
   }));
 }
 
+const toSpecialties = (items: (string | SpecialtyOutput)[]) =>
+  items
+    .map((item, index) => (typeof item === "string" ? { name: item, priority: index } : item))
+    .sort((a, b) => (a.priority ?? 99) - (b.priority ?? 99))
+    .map((item) => ({ name: formatSpecialty(item.name), rqe: item.rqe ?? undefined }));
+
+const toEducation = (item: EducationOutput): DoctorEducation => ({
+  ...item,
+  endDate: item.endDate ?? undefined,
+  disclaimer: item.disclaimer ?? undefined,
+});
+
+const toExperience = (item: ExperienceOutput): DoctorExperience => ({
+  ...item,
+  location: item.location ?? undefined,
+  endDate: item.endDate ?? undefined,
+  description: item.description ?? undefined,
+});
+
+const toProfile = (output: GetDoctorDetailOutput): DoctorProfile => ({
+  crm: output.crm ?? undefined,
+  specialties: toSpecialties(output.specialties),
+  bio: output.bio ?? undefined,
+  languages: output.languages ?? [],
+  rating: output.rating && output.rating.total > 0 ? output.rating : undefined,
+  educations: (output.educations ?? []).map(toEducation),
+  experiences: (output.experiences ?? []).map(toExperience),
+});
+
+// mesmo formato do PublicProfileResponse do backend (branch feat/doctor-informations)
+interface PublicProfileOutput {
+  bio: string | null;
+  languages: string[];
+  educations: EducationOutput[];
+  experiences: ExperienceOutput[];
+}
+
+// Currículo do médico. No backend ele existe só para o próprio médico (GET me/public-profile);
+// para o paciente, a rota combinada é esta, com o id. Enquanto ela não existir o erro é ignorado
+// e as seções do currículo simplesmente não aparecem.
+const publicProfilePath = (doctorId: string) => `/api/v1/Doctor/${doctorId}/public-profile`;
+
+async function getPublicProfile(doctorId: string): Promise<PublicProfileOutput | undefined> {
+  try {
+    return await request<PublicProfileOutput>(publicProfilePath(doctorId));
+  } catch {
+    return undefined;
+  }
+}
+
+// EXPO_PUBLIC_DOCTOR_PROFILE_SAMPLE=true preenche o currículo com um exemplo enquanto o backend não manda
+const useProfileSample = process.env.EXPO_PUBLIC_DOCTOR_PROFILE_SAMPLE === "true";
+
 export async function getDoctorDetail(doctorId: string): Promise<Doctor> {
-  const output = await request<GetDoctorDetailOutput>(`/api/v1/Doctor/${doctorId}`);
+  const [detail, publicProfile] = await Promise.all([
+    request<GetDoctorDetailOutput>(`/api/v1/Doctor/${doctorId}`),
+    getPublicProfile(doctorId),
+  ]);
+  const output: GetDoctorDetailOutput = { ...detail, ...publicProfile };
+  const merged = useProfileSample && !output.bio ? { ...output, ...pickSample(output) } : output;
+  const names = merged.specialties.map((item) => (typeof item === "string" ? item : item.name));
 
   return {
-    ...toDoctor(output, output.address ? formatAddress(output.address) : ""),
-    totalConsultations: output.totalConsultations,
+    ...toDoctor({ ...merged, specialties: names }, merged.address ? formatAddress(merged.address) : ""),
+    city: merged.address ? joinLocation(merged.address.city, merged.address.state) : undefined,
+    totalConsultations: merged.totalConsultations,
+    profile: toProfile(merged),
   };
 }
+
+// do exemplo só vem o que o backend ainda não manda; nome, endereço e preço continuam os reais
+const pickSample = (output: GetDoctorDetailOutput): Partial<GetDoctorDetailOutput> => ({
+  crm: output.crm ?? DOCTOR_PROFILE_SAMPLE.crm,
+  // RQE de exemplo na especialidade principal
+  specialties: output.specialties.map((item, index) =>
+    typeof item === "string" ? { name: item, priority: index, rqe: index === 0 ? "78910" : null } : item,
+  ),
+  bio: DOCTOR_PROFILE_SAMPLE.bio,
+  languages: output.languages ?? DOCTOR_PROFILE_SAMPLE.languages,
+  rating: output.rating ?? DOCTOR_PROFILE_SAMPLE.rating,
+  educations: output.educations ?? DOCTOR_PROFILE_SAMPLE.educations,
+  experiences: output.experiences ?? DOCTOR_PROFILE_SAMPLE.experiences,
+});
 
 export async function listSpecialties(): Promise<Specialty[]> {
   const items = await request<Specialty[]>("/api/v1/Specialty");

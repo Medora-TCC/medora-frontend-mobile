@@ -54,14 +54,14 @@ export default function HomeScreen() {
                             className="text-2xl"
                             style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
                         >
-                            {patient ? `Olá, ${patient.socialName ?? patient.name}` : "Olá!"}
+                            {patient ? t("home.greeting", { name: patient.socialName ?? patient.name }) : t("home.greetingGuest")}
                         </Text>
 
                         <Text
                             className="mt-1 text-sm"
                             style={{ color: theme.textMuted, fontFamily: fonts.body }}
                         >
-                            Encontre seu especialista com rapidez
+                            {t("home.subtitle")}
                         </Text>
                     </View>
 
@@ -93,9 +93,9 @@ export default function HomeScreen() {
                 {upcomingAppointment && (
                     <HomeUpcomingAppointmentCard appointment={upcomingAppointment} />
                 )}
-                <HomeDoctorsRow title="Consultar de novo" doctors={recent} />
+                <HomeDoctorsRow title={t("home.seeAgain")} doctors={recent} />
                 <HomeDoctorsRow
-                    title="Médicos perto de você"
+                    title={t("home.nearby")}
                     doctors={nearby}
                     detailOf={(doctor) => `${doctor.distance?.toLocaleString("pt-BR")} km`}
                 />

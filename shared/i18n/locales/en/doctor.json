@@ -1,0 +1,107 @@
+{
+  "notFound": "Doctor not found.",
+  "loadError": "Could not load the doctor.",
+  "back": "Back",
+  "retry": "Try again",
+  "schedule": "Book appointment",
+  "header": {
+    "consultations": "{{count}} appointments",
+    "reviews": "{{count}} reviews",
+    "rqe": "RQE {{number}}",
+    "years": "{{count}} years of experience"
+  },
+  "sections": {
+    "about": "About",
+    "specialties": "Specialties",
+    "experience": "Professional experience",
+    "education": "Education",
+    "languages": "Languages",
+    "consultationTypes": "Appointments",
+    "documents": "Professional credentials"
+  },
+  "about": {
+    "more": "see more",
+    "less": "see less"
+  },
+  "period": {
+    "present": "Present",
+    "year": "{{count}} yr",
+    "years": "{{count}} yrs",
+    "month": "{{count}} mo",
+    "months": "{{count}} mos"
+  },
+  "educationTypes": {
+    "Graduation": "Medical degree",
+    "MedicalResidency": "Medical residency",
+    "LatoSensu": "Postgraduate certificate",
+    "Masters": "Master's degree",
+    "Doctorate": "Doctorate",
+    "Postdoctorate": "Postdoctoral"
+  },
+  "languageNames": {
+    "pt": "Portuguese",
+    "en": "English",
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "it": "Italian"
+  },
+  "consultation": {
+    "inPerson": "In person",
+    "telemedicine": "Telemedicine",
+    "videoCall": "Video call appointment",
+    "noAddress": "Address not provided"
+  },
+  "search": {
+    "title": "Find a doctor",
+    "placeholder": "Search specialty or doctor",
+    "specialties": "Specialties",
+    "suggested": "Suggested doctors",
+    "suggestedSubtitle": "With specialties in common",
+    "empty": "No doctors found",
+    "loadError": "Could not load the doctors.",
+    "filters": {
+      "title": "Filters",
+      "consultationType": "Appointment type",
+      "show": "Show",
+      "sortBy": "Sort by",
+      "apply": "Apply",
+      "clear": "Clear filters",
+      "allTypes": "All",
+      "presential": "In person",
+      "teleconsultation": "Telemedicine",
+      "allDoctors": "All",
+      "favorites": "Favorites",
+      "name": "Name",
+      "distance": "Distance",
+      "price": "Lowest price"
+    },
+    "card": {
+      "years": "{{count}} yrs",
+      "inPerson": "In person",
+      "tele": "Online",
+      "teleSuffix": "telemedicine"
+    },
+    "location": {
+      "denied": {
+        "text": "Allow location access to see how far the doctors are.",
+        "action": "Allow"
+      },
+      "blocked": {
+        "text": "Location access is blocked for the app.",
+        "action": "Open settings"
+      },
+      "disabled": {
+        "text": "Your device location is off. Turn it on to see how far the doctors are.",
+        "action": "Try again"
+      },
+      "unavailable": {
+        "text": "We couldn't get your location right now.",
+        "action": "Try again"
+      }
+    }
+  },
+  "documents": {
+    "rqe": "RQE · {{specialty}}"
+  }
+}

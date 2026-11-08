@@ -1,5 +1,6 @@
 import { ConsultationType } from "@/features/appointment/types/appointment";
-import { canJoinRoomStatus, MyAppointment } from "@/features/appointment/types/myAppointment";
+import { useNow } from "@/features/appointment/hooks/useNow";
+import { isRoomOpen, MyAppointment } from "@/features/appointment/types/myAppointment";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
@@ -23,7 +24,8 @@ export const HomeUpcomingAppointmentCard = ({ appointment }: HomeUpcomingAppoint
     // compact layout; colors remain default
     const isOnline = appointment.consultationType === ConsultationType.TELEMEDICINE;
     // mesma regra da lista: só entra na sala com a consulta confirmada; antes disso, o detalhe mostra o que falta
-    const canJoinRoom = isOnline && canJoinRoomStatus(appointment.status);
+    const now = useNow();
+    const canJoinRoom = isOnline && isRoomOpen(appointment, now);
 
     return (
         <View

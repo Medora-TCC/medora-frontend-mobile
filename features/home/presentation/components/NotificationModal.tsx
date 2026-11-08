@@ -6,6 +6,7 @@ import CalendarDays from "lucide-react-native/icons/calendar-days";
 import CircleAlert from "lucide-react-native/icons/circle-alert";
 import CircleCheck from "lucide-react-native/icons/circle-check";
 import CreditCard from "lucide-react-native/icons/credit-card";
+import { useTranslation } from "react-i18next";
 import { Pressable, SectionList, Text, View } from "react-native";
 import { NotificationItem, NotificationTone } from "../../types/notification";
 
@@ -25,6 +26,7 @@ const iconMap = {
 export const NotificationModal = ({ visible, notifications, onClose }: NotificationModalProps) => {
     const theme = useTheme();
     const router = useRouter();
+    const { t } = useTranslation("common");
 
     const toneColors: Record<NotificationTone, { accent: string; background: string }> = {
         primary: { accent: theme.primary, background: theme.primarySubtle },
@@ -35,8 +37,8 @@ export const NotificationModal = ({ visible, notifications, onClose }: Notificat
 
     // o que pede ação fica em cima; o resto vem do mais recente para o mais antigo
     const sections = [
-        { title: "Pede sua atenção", data: notifications.filter((item) => item.urgent) },
-        { title: "Atualizações", data: notifications.filter((item) => !item.urgent) },
+        { title: t("notifications.urgent"), data: notifications.filter((item) => item.urgent) },
+        { title: t("notifications.updates"), data: notifications.filter((item) => !item.urgent) },
     ].filter((section) => section.data.length > 0);
 
     const handleOpen = (item: NotificationItem) => {
@@ -45,7 +47,7 @@ export const NotificationModal = ({ visible, notifications, onClose }: Notificat
     };
 
     return (
-        <Dialog visible={visible} onClose={onClose} title="Notificações">
+        <Dialog visible={visible} onClose={onClose} title={t("notifications.title")}>
             <SectionList
                 sections={sections}
                 keyExtractor={(item) => item.id}
@@ -67,7 +69,7 @@ export const NotificationModal = ({ visible, notifications, onClose }: Notificat
                         style={{ borderColor: theme.border }}
                     >
                         <Text style={{ color: theme.textPrimary, fontFamily: fonts.headingSemiBold }}>
-                            Sem notificações novas
+                            {t("notifications.empty")}
                         </Text>
                         <Text className="mt-1 text-sm" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
                             Quando algo novo chegar, vai aparecer aqui.
@@ -126,7 +128,7 @@ export const NotificationModal = ({ visible, notifications, onClose }: Notificat
                                         style={{ backgroundColor: theme.primarySubtle }}
                                     >
                                         <Text className="text-xs" style={{ color: theme.primary, fontFamily: fonts.bodySemiBold }}>
-                                            Novo
+                                            {t("notifications.new")}
                                         </Text>
                                     </View>
                                 )}

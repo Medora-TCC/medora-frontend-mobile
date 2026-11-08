@@ -149,6 +149,7 @@
         "location": "Location",
         "reason": "Reason"
       },
+      "roomOpensSoon": "The room opens 5 minutes before the appointment time.",
       "actions": {
         "reportIssue": "Report a problem",
         "joinRoom": "Join room",

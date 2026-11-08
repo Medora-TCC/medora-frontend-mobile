@@ -1,5 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 type SpecialtyFilterSectionProps = {
@@ -10,6 +11,7 @@ type SpecialtyFilterSectionProps = {
 
 export const SpecialtyFilterSection = ({ specialties, selectedSpecialty, onSelectSpecialty }: SpecialtyFilterSectionProps) => {
     const theme = useTheme();
+    const { t } = useTranslation("doctor");
 
     if (specialties.length === 0) return null;
 
@@ -19,7 +21,7 @@ export const SpecialtyFilterSection = ({ specialties, selectedSpecialty, onSelec
                 className="text-sm mb-2"
                 style={{ color: theme.textSecondary, fontFamily: fonts.body }}
             >
-                Especialidades
+                {t("search.specialties")}
             </Text>
             <ScrollView
                 horizontal

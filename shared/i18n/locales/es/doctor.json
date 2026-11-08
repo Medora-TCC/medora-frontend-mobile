@@ -1,0 +1,107 @@
+{
+  "notFound": "Médico no encontrado.",
+  "loadError": "No se pudo cargar el médico.",
+  "back": "Volver",
+  "retry": "Intentar de nuevo",
+  "schedule": "Agendar consulta",
+  "header": {
+    "consultations": "{{count}} consultas",
+    "reviews": "{{count}} reseñas",
+    "rqe": "RQE {{number}}",
+    "years": "{{count}} años de experiencia"
+  },
+  "sections": {
+    "about": "Acerca de",
+    "specialties": "Especialidades",
+    "experience": "Experiencia profesional",
+    "education": "Formación académica",
+    "languages": "Idiomas",
+    "consultationTypes": "Atención",
+    "documents": "Documentación profesional"
+  },
+  "about": {
+    "more": "ver más",
+    "less": "ver menos"
+  },
+  "period": {
+    "present": "actualidad",
+    "year": "{{count}} año",
+    "years": "{{count}} años",
+    "month": "{{count}} mes",
+    "months": "{{count}} meses"
+  },
+  "educationTypes": {
+    "Graduation": "Grado en Medicina",
+    "MedicalResidency": "Residencia médica",
+    "LatoSensu": "Posgrado lato sensu",
+    "Masters": "Maestría",
+    "Doctorate": "Doctorado",
+    "Postdoctorate": "Posdoctorado"
+  },
+  "languageNames": {
+    "pt": "Portugués",
+    "en": "Inglés",
+    "es": "Español",
+    "fr": "Francés",
+    "de": "Alemán",
+    "it": "Italiano"
+  },
+  "consultation": {
+    "inPerson": "Presencial",
+    "telemedicine": "Teleconsulta",
+    "videoCall": "Consulta por videollamada",
+    "noAddress": "Dirección no informada"
+  },
+  "search": {
+    "title": "Encuentra al médico",
+    "placeholder": "Buscar especialidad o médico",
+    "specialties": "Especialidades",
+    "suggested": "Médicos sugeridos",
+    "suggestedSubtitle": "Con especialidades en común",
+    "empty": "No se encontraron médicos",
+    "loadError": "No se pudieron cargar los médicos.",
+    "filters": {
+      "title": "Filtros",
+      "consultationType": "Tipo de consulta",
+      "show": "Mostrar",
+      "sortBy": "Ordenar por",
+      "apply": "Aplicar",
+      "clear": "Limpiar filtros",
+      "allTypes": "Todas",
+      "presential": "Presencial",
+      "teleconsultation": "Teleconsulta",
+      "allDoctors": "Todos",
+      "favorites": "Favoritos",
+      "name": "Nombre",
+      "distance": "Distancia",
+      "price": "Menor precio"
+    },
+    "card": {
+      "years": "{{count}} años",
+      "inPerson": "Presencial",
+      "tele": "Tele",
+      "teleSuffix": "teleconsulta"
+    },
+    "location": {
+      "denied": {
+        "text": "Permite el acceso a la ubicación para ver la distancia de los médicos.",
+        "action": "Permitir"
+      },
+      "blocked": {
+        "text": "El acceso a la ubicación está bloqueado para la app.",
+        "action": "Abrir configuración"
+      },
+      "disabled": {
+        "text": "La ubicación del dispositivo está desactivada. Actívala para ver la distancia de los médicos.",
+        "action": "Intentar de nuevo"
+      },
+      "unavailable": {
+        "text": "No pudimos obtener tu ubicación ahora.",
+        "action": "Intentar de nuevo"
+      }
+    }
+  },
+  "documents": {
+    "rqe": "RQE · {{specialty}}"
+  }
+}

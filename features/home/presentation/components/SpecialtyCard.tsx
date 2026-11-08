@@ -1,5 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { hyphenateSpecialty } from "../../utils/specialtyIcon";
 
@@ -12,6 +13,7 @@ type SpecialtyCardProps = {
 
 export const SpecialtyCard = ({ title, icon, onPress, testID }: SpecialtyCardProps) => {
     const theme = useTheme();
+    const { t } = useTranslation("common");
 
     return (
         <Pressable
@@ -19,7 +21,7 @@ export const SpecialtyCard = ({ title, icon, onPress, testID }: SpecialtyCardPro
             onPress={onPress}
             accessibilityRole="button"
             accessibilityLabel={title}
-            accessibilityHint="Abre a busca de médicos"
+            accessibilityHint={t("home.specialtyHint")}
             className="min-h-24 flex-1 items-center justify-center rounded-xl border px-1 py-2"
             style={({ pressed }) => ({
                 backgroundColor: pressed ? theme.primarySubtle : theme.surface,

@@ -22,5 +22,66 @@
     "notifications": "Notifications",
     "togglePasswordVisibility": "Show or hide password",
     "openFilters": "Open filters"
+  },
+  "nav": {
+    "home": "Home",
+    "doctors": "Doctors",
+    "profile": "Profile"
+  },
+  "home": {
+    "greeting": "Hi, {{name}}",
+    "greetingGuest": "Hi!",
+    "subtitle": "Find your specialist quickly",
+    "bookTitle": "Book your appointment",
+    "moreSpecialties": "More specialties",
+    "specialtyHint": "Opens the doctor search",
+    "seeAgain": "Book again",
+    "nearby": "Doctors near you",
+    "book": "Book"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "urgent": "Needs your attention",
+    "updates": "Updates",
+    "empty": "No new notifications",
+    "new": "New",
+    "today": "Today {{time}}",
+    "tomorrow": "Tomorrow {{time}}",
+    "when": "{{date}} at {{time}}",
+    "canceled": {
+      "title": "Appointment cancelled",
+      "expired": "{{doctor}} did not confirm the appointment on {{when}} in time. The amount held on your card was released.",
+      "description": "The appointment with {{doctor}} on {{when}} was cancelled."
+    },
+    "soon": {
+      "titleSoon": "Your appointment starts soon",
+      "titleReminder": "Appointment reminder",
+      "online": "Telemedicine with {{doctor}} at {{time}}. The room opens 5 minutes before, from the card on the home screen.",
+      "inPerson": "Appointment with {{doctor}} at {{time}}."
+    },
+    "confirmed": {
+      "title": "Appointment confirmed",
+      "description": "Your appointment with {{doctor}} is confirmed for {{when}}."
+    },
+    "awaiting": {
+      "title": "Awaiting confirmation",
+      "description": "{{doctor}} still needs to confirm the appointment on {{when}}."
+    },
+    "reschedule": {
+      "title": "Appointment needs rescheduling",
+      "description": "The {{when}} slot with {{doctor}} will not happen. Choose a new time."
+    },
+    "pay": {
+      "title": "Payment pending",
+      "description": "Pay for the telemedicine appointment with {{doctor}} to secure the {{when}} slot."
+    },
+    "refunded": {
+      "title": "Refund issued",
+      "description": "The payment for the appointment with {{doctor}} was refunded."
+    },
+    "failed": {
+      "title": "Payment not approved",
+      "description": "The payment for the appointment with {{doctor}} was not approved. Try another card."
+    }
   }
 }

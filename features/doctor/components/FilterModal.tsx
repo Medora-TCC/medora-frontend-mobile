@@ -11,20 +11,20 @@ type Option<T extends string> = { key: T; label: string };
 type ConsultationType = "all" | "presential" | "teleconsultation";
 
 const CONSULTATION_TYPE_OPTIONS: Option<ConsultationType>[] = [
-    { key: "all", label: "Todas" },
-    { key: "presential", label: "Presencial" },
-    { key: "teleconsultation", label: "Teleconsulta" },
+    { key: "all", label: "search.filters.allTypes" },
+    { key: "presential", label: "search.filters.presential" },
+    { key: "teleconsultation", label: "search.filters.teleconsultation" },
 ];
 
 const SHOW_OPTIONS: Option<"all" | "favorites">[] = [
-    { key: "all", label: "Todos" },
-    { key: "favorites", label: "Favoritos" },
+    { key: "all", label: "search.filters.allDoctors" },
+    { key: "favorites", label: "search.filters.favorites" },
 ];
 
 const SORT_OPTIONS: Option<DoctorSortBy>[] = [
-    { key: "name", label: "Nome" },
-    { key: "distance", label: "Distância" },
-    { key: "price", label: "Menor preço" },
+    { key: "name", label: "search.filters.name" },
+    { key: "distance", label: "search.filters.distance" },
+    { key: "price", label: "search.filters.price" },
 ];
 
 type OptionGroupProps<T extends string> = {
@@ -37,6 +37,8 @@ type OptionGroupProps<T extends string> = {
 // Todos os filtros seguem o mesmo padrão: uma linha de botões em que só um fica marcado
 const OptionGroup = <T extends string>({ title, options, selected, onSelect }: OptionGroupProps<T>) => {
     const theme = useTheme();
+    // label guarda a chave de tradução
+    const { t } = useTranslation("doctor");
 
     return (
         <View className="mb-8">
@@ -64,7 +66,7 @@ const OptionGroup = <T extends string>({ title, options, selected, onSelect }: O
                                 fontSize: 13,
                             }}
                         >
-                            {label}
+                            {t(label)}
                         </Text>
                     </Pressable>
                 ))}
@@ -101,7 +103,7 @@ export const FilterModal = ({
     onClearFilters,
 }: FilterModalProps) => {
     const theme = useTheme();
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("doctor");
 
     // os dois marcados equivalem a não filtrar
     const consultationType: ConsultationType =
@@ -134,19 +136,19 @@ export const FilterModal = ({
                                     fontSize: 18,
                                 }}
                             >
-                                Filtros
+                                {t("search.filters.title")}
                             </Text>
                             <Pressable
                                 onPress={onClose}
                                 accessibilityRole="button"
-                                accessibilityLabel={t("a11y.close")}
+                                accessibilityLabel={t("common:a11y.close")}
                             >
                                 <X size={24} color={theme.textPrimary} />
                             </Pressable>
                         </View>
 
                         <OptionGroup
-                            title="Tipo de Consulta"
+                            title={t("search.filters.consultationType")}
                             options={CONSULTATION_TYPE_OPTIONS}
                             selected={consultationType}
                             onSelect={(key) => {
@@ -157,18 +159,18 @@ export const FilterModal = ({
 
                         {onFilterFavoritesChange && (
                             <OptionGroup
-                                title="Mostrar"
+                                title={t("search.filters.show")}
                                 options={SHOW_OPTIONS}
                                 selected={filterFavorites ? "favorites" : "all"}
                                 onSelect={(key) => onFilterFavoritesChange(key === "favorites")}
                             />
                         )}
 
-                        <OptionGroup title="Ordenar Por" options={SORT_OPTIONS} selected={sortBy} onSelect={onSortByChange} />
+                        <OptionGroup title={t("search.filters.sortBy")} options={SORT_OPTIONS} selected={sortBy} onSelect={onSortByChange} />
 
                         {/* Action Buttons */}
                         <View className="gap-3 pb-6">
-                            <Button title="Aplicar" onPress={onClose} />
+                            <Button title={t("search.filters.apply")} onPress={onClose} />
                             <Pressable
                                 onPress={onClearFilters}
                                 className="py-3 rounded-lg border"
@@ -182,7 +184,7 @@ export const FilterModal = ({
                                         fontSize: 14,
                                     }}
                                 >
-                                    Limpar Filtros
+                                    {t("search.filters.clear")}
                                 </Text>
                             </Pressable>
                         </View>

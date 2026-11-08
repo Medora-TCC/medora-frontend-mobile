@@ -26,7 +26,7 @@ export const DoctorCard = ({
     showDistance = false,
 }: DoctorCardProps) => {
     const theme = useTheme();
-    const { t } = useTranslation("common");
+    const { t } = useTranslation("doctor");
 
     return (
         <Pressable
@@ -88,7 +88,7 @@ export const DoctorCard = ({
                                         fontSize: 11,
                                     }}
                                 >
-                                    {doctor.yearsOfExperience} anos
+                                    {t("search.card.years", { count: doctor.yearsOfExperience })}
                                 </Text>
                             </View>
                         </View>
@@ -123,7 +123,7 @@ export const DoctorCard = ({
                                         fontSize: 10,
                                     }}
                                 >
-                                    Presencial
+                                    {t("search.card.inPerson")}
                                 </Text>
                             </View>
                         )}
@@ -137,7 +137,7 @@ export const DoctorCard = ({
                                         fontSize: 10,
                                     }}
                                 >
-                                    Tele
+                                    {t("search.card.tele")}
                                 </Text>
                             </View>
                         )}
@@ -155,7 +155,7 @@ export const DoctorCard = ({
                         >
                             {formatCurrency(doctor.teleconsultationPrice)}
                             <Text style={{ color: theme.textSecondary, fontFamily: fonts.body, fontSize: 12 }}>
-                                {" • teleconsulta"}
+                                {` • ${t("search.card.teleSuffix")}`}
                             </Text>
                         </Text>
                     )}
@@ -165,7 +165,7 @@ export const DoctorCard = ({
             {/* Consultation Button */}
             <View className="px-4 pb-4">
                 <Button
-                    title="Consulta"
+                    title={t("schedule")}
                     onPress={onSchedule}
                     variant="primary"
                 />

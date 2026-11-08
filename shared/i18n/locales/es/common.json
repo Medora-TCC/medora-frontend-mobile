@@ -22,5 +22,66 @@
     "notifications": "Notificaciones",
     "togglePasswordVisibility": "Mostrar u ocultar contraseña",
     "openFilters": "Abrir filtros"
+  },
+  "nav": {
+    "home": "Inicio",
+    "doctors": "Médicos",
+    "profile": "Perfil"
+  },
+  "home": {
+    "greeting": "Hola, {{name}}",
+    "greetingGuest": "¡Hola!",
+    "subtitle": "Encuentra a tu especialista rápidamente",
+    "bookTitle": "Agenda tu consulta",
+    "moreSpecialties": "Más especialidades",
+    "specialtyHint": "Abre la búsqueda de médicos",
+    "seeAgain": "Consultar de nuevo",
+    "nearby": "Médicos cerca de ti",
+    "book": "Agendar"
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "urgent": "Requiere tu atención",
+    "updates": "Novedades",
+    "empty": "Sin notificaciones nuevas",
+    "new": "Nuevo",
+    "today": "Hoy {{time}}",
+    "tomorrow": "Mañana {{time}}",
+    "when": "{{date}} a las {{time}}",
+    "canceled": {
+      "title": "Consulta cancelada",
+      "expired": "{{doctor}} no confirmó a tiempo la consulta del {{when}}. El monto reservado fue liberado en tu tarjeta.",
+      "description": "La consulta con {{doctor}} del {{when}} fue cancelada."
+    },
+    "soon": {
+      "titleSoon": "Tu consulta empieza pronto",
+      "titleReminder": "Recordatorio de consulta",
+      "online": "Teleconsulta con {{doctor}} a las {{time}}. La sala abre 5 minutos antes, desde la tarjeta en el inicio.",
+      "inPerson": "Consulta con {{doctor}} a las {{time}}."
+    },
+    "confirmed": {
+      "title": "Consulta confirmada",
+      "description": "Tu consulta con {{doctor}} está confirmada para el {{when}}."
+    },
+    "awaiting": {
+      "title": "Esperando confirmación",
+      "description": "{{doctor}} todavía debe confirmar la consulta del {{when}}."
+    },
+    "reschedule": {
+      "title": "La consulta debe reprogramarse",
+      "description": "El horario del {{when}} con {{doctor}} no se realizará. Elige un nuevo horario."
+    },
+    "pay": {
+      "title": "Pago pendiente",
+      "description": "Paga la teleconsulta con {{doctor}} para asegurar el horario del {{when}}."
+    },
+    "refunded": {
+      "title": "Reembolso realizado",
+      "description": "El pago de la consulta con {{doctor}} fue devuelto."
+    },
+    "failed": {
+      "title": "Pago no aprobado",
+      "description": "El pago de la consulta con {{doctor}} no fue aprobado. Prueba con otra tarjeta."
+    }
   }
 }

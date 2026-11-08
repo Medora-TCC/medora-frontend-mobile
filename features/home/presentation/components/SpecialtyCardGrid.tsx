@@ -2,6 +2,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import Plus from "lucide-react-native/icons/plus";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { SpecialtyItem } from "../../types/SpecialtyItem";
 import { SpecialtyCard } from "./SpecialtyCard";
@@ -16,11 +17,12 @@ type SpecialtyCardGridProps = {
 };
 
 export const SpecialtyCardGrid = ({
-    title = "Agende sua consulta",
+    title,
     items,
     onSeeAll,
 }: SpecialtyCardGridProps) => {
     const theme = useTheme();
+    const { t } = useTranslation("common");
     const [activePage, setActivePage] = useState(0);
     const [gridWidth, setGridWidth] = useState(0);
     const { width: windowWidth, fontScale } = useWindowDimensions();
@@ -41,7 +43,7 @@ export const SpecialtyCardGrid = ({
                     ...items.slice(0, limit - 1),
                     {
                         key: "more",
-                        title: "Mais especialidades",
+                        title: t("home.moreSpecialties"),
                         icon: (color: string) => <Plus size={20} color={color} />,
                         onPress: onSeeAll,
                     },
@@ -53,7 +55,7 @@ export const SpecialtyCardGrid = ({
         }
 
         return chunked;
-    }, [items, itemsPerPage, onSeeAll]);
+    }, [items, itemsPerPage, onSeeAll, t]);
 
     const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
         if (!gridWidth) {
@@ -85,7 +87,7 @@ export const SpecialtyCardGrid = ({
                 className="mb-4 text-center text-lg"
                 style={{ color: theme.textPrimary, fontFamily: fonts.bodySemiBold }}
             >
-                {title}
+                {title ?? t("home.bookTitle")}
             </Text>
 
             <ScrollView
