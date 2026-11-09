@@ -1,5 +1,12 @@
 import { request } from "@/shared/api/http";
-import { Doctor, DoctorEducation, DoctorExperience, DoctorProfile, EducationType } from "../types/doctor";
+import {
+  Doctor,
+  DoctorEducation,
+  DoctorExperience,
+  DoctorProfile,
+  EducationType,
+  VerificationBadge,
+} from "../types/doctor";
 import { DOCTOR_PROFILE_SAMPLE } from "./doctorProfileSample";
 
 export interface UserLocation {
@@ -21,6 +28,8 @@ interface DoctorListItemOutput {
   // média de 1 a 5 com uma casa decimal; nula se o médico ainda não foi avaliado
   ratingAverage: number | null;
   ratingCount: number;
+  verificationDate: string | null;
+  verificationBadge: VerificationBadge | null;
 }
 
 interface DoctorAddressOutput {
@@ -79,6 +88,8 @@ export interface GetDoctorDetailOutput {
   // média de 1 a 5 com uma casa decimal; nula se o médico ainda não foi avaliado
   ratingAverage: number | null;
   ratingCount: number;
+  verificationDate: string | null;
+  verificationBadge: VerificationBadge | null;
 }
 
 export interface Specialty {
@@ -120,6 +131,8 @@ const toDoctor = (
     teleconsultationPrice: number | null;
     ratingAverage: number | null;
     ratingCount: number;
+    verificationDate: string | null;
+    verificationBadge: VerificationBadge | null;
   },
   location: string,
 ): Doctor => {
@@ -137,6 +150,8 @@ const toDoctor = (
     teleconsultationPrice: item.teleconsultationPrice ?? undefined,
     ratingAverage: item.ratingAverage,
     ratingCount: item.ratingCount,
+    verificationBadge: item.verificationBadge,
+    verificationDate: item.verificationDate,
   };
 };
 
