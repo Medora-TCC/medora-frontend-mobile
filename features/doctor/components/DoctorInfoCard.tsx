@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { Image, Pressable, Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
 import { yearsSince } from "../utils/careerPeriod";
+import { VerificationSeal } from "./VerificationSeal";
 
 type DoctorInfoCardProps = {
     doctor: Doctor;
@@ -84,6 +85,9 @@ export const DoctorInfoCard = ({ doctor, onSchedule, onToggleFavorite }: DoctorI
                             {registry}
                         </Text>
                     )}
+                    <View className="mt-1.5">
+                        <VerificationSeal badge={doctor.verificationBadge} verificationDate={doctor.verificationDate} />
+                    </View>
                     {!!doctor.city && (
                         <View className="mt-1 flex-row items-center gap-1">
                             <MapPin size={14} color={theme.textMuted} />
