@@ -138,6 +138,14 @@
         "refunded": "Analisamos seu relato: o valor da consulta foi devolvido ao seu cartão.",
         "released": "Analisamos seu relato e não identificamos falha na consulta."
       },
+      "issueBlocked": {
+        "inPerson": "O relato pelo app é só para teleconsultas.",
+        "notConfirmed": "Só dá para relatar problema em consulta confirmada e paga.",
+        "notStarted": "Você poderá relatar um problema a partir do horário da consulta.",
+        "expired": "O prazo para relatar pelo app é de 7 dias depois da consulta.",
+        "alreadyReported": "Você já relatou um problema nesta consulta.",
+        "email": "Se precisar, envie um e-mail para {{email}}."
+      },
       "title": "Detalhes da consulta",
       "viewProfile": "Ver perfil",
       "notFound": "Consulta não encontrada",

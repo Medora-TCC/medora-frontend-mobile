@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { ISSUE_REASONS, IssueReason } from "../api/issues";
-import { MyAppointment } from "../types/myAppointment";
+import { MyAppointment, SUPPORT_EMAIL } from "../types/myAppointment";
 
 type Props = {
   visible: boolean;
@@ -100,7 +100,7 @@ export const ReportIssueDialog = ({
           className="text-sm mt-2"
           style={{ color: theme.danger, fontFamily: fonts.body }}
         >
-          {error}
+          {`${error} ${t("myAppointments.detail.issueBlocked.email", { email: SUPPORT_EMAIL })}`}
         </Text>
       )}
     </Dialog>

@@ -89,9 +89,25 @@ const ISSUE_REPORTABLE_STATUSES: AppointmentStatus[] = [
 ];
 
 // teleconsulta paga que já começou (ou já foi concluída) e ainda está no prazo; o servidor confere o resto
-export const canReportIssue = (appointment: MyAppointment, windowMs = ISSUE_REPORT_WINDOW_MS, now = Date.now()) => {
-  if (!appointment.startDateTime || !ISSUE_REPORTABLE_STATUSES.includes(appointment.status)) return false;
+export const canReportIssue = (appointment: MyAppointment, windowMs = ISSUE_REPORT_WINDOW_MS, now = Date.now()) =>
+  issueBlockReason(appointment, true, now, windowMs) === null;
+
+// e-mail mostrado quando o relato não pode ser feito pelo app
+export const SUPPORT_EMAIL = "suporte@medora.com.br";
+
+export type IssueBlockReason = "inPerson" | "notConfirmed" | "notStarted" | "expired";
+
+// por que o paciente não consegue relatar problema pelo app (null quando consegue)
+export const issueBlockReason = (
+  appointment: MyAppointment,
+  isOnline: boolean,
+  now = Date.now(),
+  windowMs = ISSUE_REPORT_WINDOW_MS,
+): IssueBlockReason | null => {
+  if (!isOnline) return "inPerson";
+  if (!appointment.startDateTime || !ISSUE_REPORTABLE_STATUSES.includes(appointment.status)) return "notConfirmed";
   const start = new Date(appointment.startDateTime).getTime();
   const started = start <= now || appointment.status === AppointmentStatus.Completed;
-  return started && now - start <= windowMs;
+  if (!started) return "notStarted";
+  return now - start <= windowMs ? null : "expired";
 };
