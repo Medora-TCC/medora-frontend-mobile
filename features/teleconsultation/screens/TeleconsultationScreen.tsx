@@ -29,7 +29,6 @@ export const TeleconsultationScreen = () => {
   // não existe GET de uma consulta só: busca a lista e procura pelo id (como no detalhe)
   const { appointments } = useMyAppointments();
   const appointment = appointments.find((a) => a.id === params.id);
-  console.log(appointment);
   const doctorName = appointment?.doctorName ?? "";
   const doctorSpecialty = appointment?.doctorSpecialty ?? "";
 
