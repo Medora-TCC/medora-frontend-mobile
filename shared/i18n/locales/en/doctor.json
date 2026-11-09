@@ -79,8 +79,7 @@
     "card": {
       "years": "{{count}} yrs",
       "inPerson": "In person",
-      "tele": "Online",
-      "teleSuffix": "telemedicine"
+      "tele": "Online"
     },
     "location": {
       "denied": {

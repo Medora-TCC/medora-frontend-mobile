@@ -79,8 +79,7 @@
     "card": {
       "years": "{{count}} años",
       "inPerson": "Presencial",
-      "tele": "Tele",
-      "teleSuffix": "teleconsulta"
+      "tele": "Tele"
     },
     "location": {
       "denied": {

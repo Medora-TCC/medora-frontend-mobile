@@ -177,12 +177,21 @@ const toExperience = (item: ExperienceOutput): DoctorExperience => ({
   description: item.description ?? undefined,
 });
 
+// a nota vem da página pública; se ela falhar, usa a média e o total que o detalhe já manda
+const toRating = (output: GetDoctorDetailOutput): DoctorProfile["rating"] => {
+  if (output.rating && output.rating.total > 0) return output.rating;
+  if (output.ratingAverage != null && output.ratingCount > 0) {
+    return { average: output.ratingAverage, total: output.ratingCount };
+  }
+  return undefined;
+};
+
 const toProfile = (output: GetDoctorDetailOutput): DoctorProfile => ({
   crm: output.crm ?? undefined,
   specialties: toSpecialties(output.specialties),
   bio: output.bio ?? undefined,
   languages: output.languages ?? [],
-  rating: output.rating && output.rating.total > 0 ? output.rating : undefined,
+  rating: toRating(output),
   educations: (output.educations ?? []).map(toEducation),
   experiences: (output.experiences ?? []).map(toExperience),
 });

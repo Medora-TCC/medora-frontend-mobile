@@ -29,6 +29,8 @@ export const DoctorCard = ({
 }: DoctorCardProps) => {
     const theme = useTheme();
     const { t } = useTranslation("doctor");
+    const place = showDistance && doctor.distance != null ? `${doctor.distance} km` : doctor.location;
+    const hasRating = doctor.ratingAverage != null;
 
     return (
         <Pressable
@@ -79,35 +81,6 @@ export const DoctorCard = ({
                         {doctor.specialty}
                     </Text>
 
-                    {/* Rating */}
-                    {doctor.ratingAverage != null && (
-                        <View
-                            className="flex-row items-center gap-1 mb-2"
-                            accessible
-                            accessibilityLabel={`Nota ${formatRating(doctor.ratingAverage)} de 5, ${doctor.ratingCount} ${doctor.ratingCount === 1 ? "avaliação" : "avaliações"}`}
-                        >
-                            <Star size={12} color={theme.warning} fill={theme.warning} />
-                            <Text
-                                style={{
-                                    color: theme.textPrimary,
-                                    fontFamily: fonts.body,
-                                    fontSize: 12,
-                                }}
-                            >
-                                {formatRating(doctor.ratingAverage)}
-                            </Text>
-                            <Text
-                                style={{
-                                    color: theme.textSecondary,
-                                    fontFamily: fonts.body,
-                                    fontSize: 11,
-                                }}
-                            >
-                                ({doctor.ratingCount.toLocaleString("pt-BR")})
-                            </Text>
-                        </View>
-                    )}
-
                     {/* Experience */}
                     {doctor.yearsOfExperience != null && (
                         <View className="flex-row items-center gap-3 mb-2">
@@ -125,20 +98,39 @@ export const DoctorCard = ({
                         </View>
                     )}
 
-                    {/* Location or Distance */}
-                    {(showDistance && doctor.distance != null) || doctor.location ? (
-                        <View className="flex-row items-center gap-1 mb-3">
-                            <MapPin size={12} color={theme.textSecondary} />
-                            <Text
-                                style={{
-                                    color: theme.textSecondary,
-                                    fontFamily: fonts.body,
-                                    fontSize: 11,
-                                }}
-                                numberOfLines={1}
-                            >
-                                {showDistance && doctor.distance != null ? `${doctor.distance} km` : doctor.location}
-                            </Text>
+                    {/* Localização (ou distância) e nota na mesma linha */}
+                    {place || hasRating ? (
+                        <View className="flex-row items-center gap-3 mb-3">
+                            {!!place && (
+                                <View className="flex-row items-center gap-1 flex-shrink">
+                                    <MapPin size={12} color={theme.textSecondary} />
+                                    <Text
+                                        style={{
+                                            color: theme.textSecondary,
+                                            fontFamily: fonts.body,
+                                            fontSize: 11,
+                                        }}
+                                        numberOfLines={1}
+                                    >
+                                        {place}
+                                    </Text>
+                                </View>
+                            )}
+                            {hasRating && (
+                                <View
+                                    className="flex-row items-center gap-1"
+                                    accessible
+                                    accessibilityLabel={`Nota ${formatRating(doctor.ratingAverage!)} de 5, ${doctor.ratingCount} ${doctor.ratingCount === 1 ? "avaliação" : "avaliações"}`}
+                                >
+                                    <Star size={12} color={theme.warning} fill={theme.warning} />
+                                    <Text style={{ color: theme.textPrimary, fontFamily: fonts.body, fontSize: 12 }}>
+                                        {formatRating(doctor.ratingAverage!)}
+                                    </Text>
+                                    <Text style={{ color: theme.textSecondary, fontFamily: fonts.body, fontSize: 11 }}>
+                                        ({doctor.ratingCount.toLocaleString("pt-BR")})
+                                    </Text>
+                                </View>
+                            )}
                         </View>
                     ) : null}
 
@@ -185,9 +177,6 @@ export const DoctorCard = ({
                             }}
                         >
                             {formatCurrency(doctor.teleconsultationPrice)}
-                            <Text style={{ color: theme.textSecondary, fontFamily: fonts.body, fontSize: 12 }}>
-                                {` • ${t("search.card.teleSuffix")}`}
-                            </Text>
                         </Text>
                     )}
                 </View>
