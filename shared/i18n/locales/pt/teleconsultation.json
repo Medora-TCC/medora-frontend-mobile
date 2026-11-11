@@ -20,6 +20,8 @@
     "title": "Antes de entrar na consulta",
     "intro": "Para sua segurança, leia e aceite o termo abaixo antes de iniciar a teleconsulta:",
     "version": "Versão {{version}} do termo",
+    "agreeCare": "Autorizo ser atendido(a) por teleconsulta e a transmissão das minhas imagens e dados durante o atendimento, conforme o termo.",
+    "agreeData": "Autorizo o tratamento dos meus dados pessoais de saúde para as finalidades descritas na seção 7.",
     "accept": "Aceitar e entrar",
     "decline": "Recusar",
     "acceptError": "Não foi possível registrar o aceite. Tente novamente.",
