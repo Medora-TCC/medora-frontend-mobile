@@ -120,7 +120,7 @@ export const DoctorCard = ({
                                 <View
                                     className="flex-row items-center gap-1"
                                     accessible
-                                    accessibilityLabel={`Nota ${formatRating(doctor.ratingAverage!)} de 5, ${doctor.ratingCount} ${doctor.ratingCount === 1 ? "avaliação" : "avaliações"}`}
+                                    accessibilityLabel={t("search.card.ratingA11y", { rating: formatRating(doctor.ratingAverage!), count: doctor.ratingCount })}
                                 >
                                     <Star size={12} color={theme.warning} fill={theme.warning} />
                                     <Text style={{ color: theme.textPrimary, fontFamily: fonts.body, fontSize: 12 }}>

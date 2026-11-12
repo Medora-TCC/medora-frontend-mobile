@@ -79,7 +79,8 @@
     "card": {
       "years": "{{count}} anos",
       "inPerson": "Presencial",
-      "tele": "Tele"
+      "tele": "Tele",
+      "ratingA11y": "Nota {{rating}} de 5, {{count}} avaliações"
     },
     "location": {
       "denied": {

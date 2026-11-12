@@ -79,7 +79,8 @@
     "card": {
       "years": "{{count}} yrs",
       "inPerson": "In person",
-      "tele": "Online"
+      "tele": "Online",
+      "ratingA11y": "Rated {{rating}} out of 5, {{count}} reviews"
     },
     "location": {
       "denied": {

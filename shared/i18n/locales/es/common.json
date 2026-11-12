@@ -21,7 +21,8 @@
     "unfavorite": "Quitar de favoritos",
     "notifications": "Notificaciones",
     "togglePasswordVisibility": "Mostrar u ocultar contraseña",
-    "openFilters": "Abrir filtros"
+    "openFilters": "Abrir filtros",
+    "changePhoto": "Cambiar foto"
   },
   "nav": {
     "home": "Inicio",
