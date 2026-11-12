@@ -1,3 +1,4 @@
+import { KeyboardScroll } from "@/shared/components/KeyboardScroll";
 import { useTheme } from "@/providers/ThemeProvider";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -196,9 +197,10 @@ export const MfaScreen = () => {
   const usesAuthenticatorApp = challenge?.useAuthenticationApp === true;
 
   return (
-    <View
-      className="flex-1 px-4 pb-6"
+    <KeyboardScroll
+      centered
       style={{ backgroundColor: theme.surfaceAlt }}
+      contentContainerStyle={{ paddingHorizontal: 16 }}
     >
       <Pressable
         accessibilityRole="button"
@@ -337,6 +339,6 @@ export const MfaScreen = () => {
           variant="outline"
         />
       </View>
-    </View>
+    </KeyboardScroll>
   );
 };

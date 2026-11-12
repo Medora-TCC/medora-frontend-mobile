@@ -1,3 +1,4 @@
+import { KeyboardScroll } from "@/shared/components/KeyboardScroll";
 import { forgotPassword } from "@/features/auth/api/password";
 import { useTheme } from "@/providers/ThemeProvider";
 import { ApiError } from "@/shared/api/http";
@@ -59,9 +60,10 @@ export const ForgotPasswordScreen = () => {
   };
 
   return (
-    <View
-      className="flex-1 px-4 justify-center"
+    <KeyboardScroll
+      centered
       style={{ backgroundColor: theme.surfaceAlt }}
+      contentContainerStyle={{ paddingHorizontal: 16 }}
     >
       <Pressable
         accessibilityRole="button"
@@ -123,6 +125,6 @@ export const ForgotPasswordScreen = () => {
         </Text>
       </View>
       )}
-    </View>
+    </KeyboardScroll>
   );
 };

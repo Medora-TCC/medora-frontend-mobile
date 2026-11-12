@@ -1,3 +1,4 @@
+import { KeyboardScroll } from "@/shared/components/KeyboardScroll";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Stepper } from "@/shared/components/Stepper";
@@ -6,14 +7,7 @@ import { ScreenFooter } from "@/shared/components/ScreenFooter";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 import { fonts } from "@/shared/theme/constants/fonts";
 
@@ -195,11 +189,7 @@ export const RegisterAppointmentScreen = () => {
   }
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1"
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      style={{ backgroundColor: theme.surfaceAlt }}
-    >
+    <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
       <ScreenHeader title={t("appointment.title")} onBack={handleBack} />
 
       <View className="px-4 pt-3 pb-2" style={{ backgroundColor: theme.surface }}>
@@ -215,7 +205,10 @@ export const RegisterAppointmentScreen = () => {
         <Stepper steps={steps} currentStep={safeStep} />
       </View>
 
-      <ScrollView className="flex-1 px-4 pt-6" style={{ backgroundColor: theme.surface }}>
+      <KeyboardScroll
+        style={{ backgroundColor: theme.surface }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24 }}
+      >
         {currentStepKey === "schedule" && (
           <StepSchedule
             data={schedule}
@@ -248,7 +241,7 @@ export const RegisterAppointmentScreen = () => {
         )}
 
         <View className="h-24" />
-      </ScrollView>
+      </KeyboardScroll>
 
       <ScreenFooter>
         {!!submitError && (
@@ -281,6 +274,6 @@ export const RegisterAppointmentScreen = () => {
           </Text>
         </Pressable>
       </ScreenFooter>
-    </KeyboardAvoidingView>
+    </View>
   );
 };

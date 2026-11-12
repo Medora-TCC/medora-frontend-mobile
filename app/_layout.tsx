@@ -19,6 +19,7 @@ import { HeroUINativeProvider } from "heroui-native/provider";
 import { useEffect } from "react";
 import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 import "../global.css";
 import { I18nProvider } from "../providers/I18nProvider";
 import { ThemeProvider, useTheme } from "../providers/ThemeProvider";
@@ -86,6 +87,8 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+      {/* acompanha o teclado: as telas com formulário rolam até o campo em foco (KeyboardScroll) */}
+      <KeyboardProvider>
       <HeroUINativeProvider>
         <I18nProvider>
           <ThemeProvider>
@@ -108,6 +111,7 @@ export default function RootLayout() {
           </ThemeProvider>
         </I18nProvider>
       </HeroUINativeProvider>
+      </KeyboardProvider>
     </GestureHandlerRootView>
   );
 }

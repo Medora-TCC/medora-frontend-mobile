@@ -1,3 +1,4 @@
+import { KeyboardScroll } from "@/shared/components/KeyboardScroll";
 import { useTheme } from "@/providers/ThemeProvider";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -81,9 +82,10 @@ export const LoginScreen = () => {
   };
 
   return (
-    <View
-      className="flex-1 px-4 justify-center"
-      style={{ backgroundColor: theme.surfaceAlt }}>
+    <KeyboardScroll
+      centered
+      style={{ backgroundColor: theme.surfaceAlt }}
+      contentContainerStyle={{ paddingHorizontal: 16 }}>
       <View className="items-center mb-8">
         <Logo size={50} />
 
@@ -186,6 +188,6 @@ export const LoginScreen = () => {
           {t("login.register")}
         </Text>
       </View>
-    </View>
+    </KeyboardScroll>
   );
 };
