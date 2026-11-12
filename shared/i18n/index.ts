@@ -1,7 +1,7 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
-import { fallbackLanguage, getDeviceLanguage } from "./config";
+import { fallbackLanguage } from "./config";
 
 import ptAppointments from "./locales/pt/appointments.json";
 import ptAuth from "./locales/pt/auth.json";
@@ -92,7 +92,8 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: getDeviceLanguage(),
+    // sempre começa em português; o paciente troca nas Configurações
+    lng: fallbackLanguage,
     fallbackLng: fallbackLanguage,
     interpolation: {
       escapeValue: false,

@@ -14,14 +14,15 @@ type ThemeContextValue = typeof lightTheme & {
 
 const ThemeContext = createContext<ThemeContextValue>({
   ...lightTheme,
-  mode: "system",
+  mode: "light",
   isDark: false,
   setMode: () => {},
 });
 
 export const ThemeProvider = ({ children }: PropsWithChildren) => {
   const scheme = useColorScheme();
-  const [mode, setMode] = useState<ThemeMode>("system");
+  // sempre começa no tema claro; "Sistema" e "Escuro" continuam nas Configurações
+  const [mode, setMode] = useState<ThemeMode>("light");
 
   const value = useMemo<ThemeContextValue>(() => {
     const effective =
