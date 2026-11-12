@@ -64,7 +64,14 @@ export const useMyAppointments = ({ enabled = true }: { enabled?: boolean } = {}
 const startOf = (appointment: MyAppointment) =>
   appointment.startDateTime ? Date.parse(appointment.startDateTime) : Number.POSITIVE_INFINITY;
 
-// Agendadas: status em aberto e ainda por acontecer, da mais próxima para a mais distante.
+// a consulta continua em Agendadas (e no card do início) durante todo o horário
+// e mais 5 minutos depois do fim, antes de ir para o histórico
+export const KEEP_AFTER_END_MS = 5 * 60 * 1000;
+
+const endOf = (appointment: MyAppointment) =>
+  appointment.endDateTime ? Date.parse(appointment.endDateTime) : startOf(appointment);
+
+// Agendadas: status em aberto e ainda não terminada (com a folga acima), da mais próxima para a mais distante.
 // Histórico: todo o resto (inclusive uma agendada cujo horário já passou), da mais recente
 // para a mais antiga, que é a ordem em que o backend já devolve.
 export const splitAppointments = (appointments: MyAppointment[], now = Date.now()) => {
@@ -72,7 +79,7 @@ export const splitAppointments = (appointments: MyAppointment[], now = Date.now(
   const history: MyAppointment[] = [];
 
   for (const appointment of appointments) {
-    const isAhead = startOf(appointment) >= now;
+    const isAhead = endOf(appointment) + KEEP_AFTER_END_MS >= now;
     (isScheduledStatus(appointment.status) && isAhead ? upcoming : history).push(appointment);
   }
 

@@ -1,4 +1,5 @@
 import { splitAppointments, useMyAppointments } from "@/features/appointment/hooks/useMyAppointments";
+import { useNow } from "@/features/appointment/hooks/useNow";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { HomeUpcomingAppointmentCard } from "@/features/home/presentation/components/HomeUpcomingAppointmentCard";
 import { NotificationModal } from "@/features/home/presentation/components/NotificationModal";
@@ -26,9 +27,11 @@ export default function HomeScreen() {
     const { appointments } = useMyAppointments({ enabled: isAuthenticated });
     const { notifications, hasUnread, markAllSeen } = useNotifications(appointments, isAuthenticated);
     const { nearby, recent } = useHomeDoctors(appointments);
+    // o card sai sozinho 5 minutos depois do fim, sem precisar reabrir a tela
+    const now = useNow();
     const upcomingAppointment = useMemo(
-        () => (isAuthenticated ? splitAppointments(appointments).upcoming[0] : undefined),
-        [appointments, isAuthenticated]
+        () => (isAuthenticated ? splitAppointments(appointments, now).upcoming[0] : undefined),
+        [appointments, isAuthenticated, now]
     );
 
     return (

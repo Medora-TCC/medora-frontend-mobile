@@ -15,6 +15,7 @@ import { AppointmentSortKey, AppointmentSortOptions } from "../components/list/A
 import { useCancelAppointment } from "../hooks/useCancelAppointment";
 import { useRateDoctor } from "../hooks/useRateDoctor";
 import { splitAppointments, useMyAppointments } from "../hooks/useMyAppointments";
+import { useNow } from "../hooks/useNow";
 import { AppointmentStatus, MyAppointment } from "../types/myAppointment";
 
 type TabKey = "upcoming" | "history";
@@ -32,9 +33,11 @@ export const AppointmentListScreen = () => {
   const rateFlow = useRateDoctor(t);
   const { ratingOf } = rateFlow;
 
+  // a consulta passa para o histórico sozinha 5 minutos depois do fim, sem reabrir a tela
+  const now = useNow();
   const { upcoming, history } = useMemo(
-    () => splitAppointments(appointments.map((a) => ({ ...a, userRating: ratingOf(a) }))),
-    [appointments, ratingOf],
+    () => splitAppointments(appointments.map((a) => ({ ...a, userRating: ratingOf(a) })), now),
+    [appointments, ratingOf, now],
   );
 
   const list = useMemo(() => {
