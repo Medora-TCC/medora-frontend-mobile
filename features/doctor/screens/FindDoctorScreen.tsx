@@ -7,7 +7,7 @@ import { useSpecialtyLabel } from "@/features/doctor/utils/specialtyLabel";
 import { useTranslation } from "react-i18next";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Linking, Platform, Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { DoctorListSection } from "../components/DoctorListSection";
 import { FilterModal } from "../components/FilterModal";
 import { FindDoctorHeader } from "../components/FindDoctorHeader";
@@ -33,7 +33,8 @@ export const FindDoctorScreen = () => {
     const router = useRouter();
     const params = useLocalSearchParams<{ specialty?: string }>();
 
-    const { doctors, status, hasLocation, locationIssue, reload, retryLocation, toggleFavorite } = useDoctors();
+    const { doctors, status, hasLocation, locationIssue, reload, refresh, refreshing, retryLocation, toggleFavorite } =
+        useDoctors();
     const locationNotice = locationIssue
         ? {
               text: t(`search.location.${locationIssue}.text`),
@@ -154,7 +155,19 @@ export const FindDoctorScreen = () => {
             />
 
             {/* Main Content */}
-            <ScrollView className="flex-1 px-4 pt-4" style={{ backgroundColor: theme.surfaceAlt }}>
+            <ScrollView
+                className="flex-1 px-4 pt-4"
+                style={{ backgroundColor: theme.surfaceAlt }}
+                keyboardShouldPersistTaps="handled"
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={refresh}
+                        tintColor={theme.primary}
+                        colors={[theme.primary]}
+                    />
+                }
+            >
                 {/* Search Input */}
                 <View className="mb-4">
                     <Input

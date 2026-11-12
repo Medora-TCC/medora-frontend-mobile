@@ -9,7 +9,7 @@ import { fonts } from "@/shared/theme/constants/fonts";
 import Bell from "lucide-react-native/icons/bell";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { HomeBottomNav } from "../components/HomeBottomNav";
 import { HomeDoctorsRow } from "../components/HomeDoctorsRow";
@@ -24,15 +24,26 @@ export default function HomeScreen() {
     const [showNotifications, setShowNotifications] = useState(false);
     const { patient } = usePatient();
     const { isAuthenticated } = useAuth();
-    const { appointments } = useMyAppointments({ enabled: isAuthenticated });
+    const { appointments, refresh: refreshAppointments } = useMyAppointments({ enabled: isAuthenticated });
     const { notifications, hasUnread, markAllSeen } = useNotifications(appointments, isAuthenticated);
-    const { nearby, recent } = useHomeDoctors(appointments);
+    const { nearby, recent, refresh: refreshDoctors } = useHomeDoctors(appointments);
     // o card sai sozinho 5 minutos depois do fim, sem precisar reabrir a tela
     const now = useNow();
     const upcomingAppointment = useMemo(
         () => (isAuthenticated ? splitAppointments(appointments, now).upcoming[0] : undefined),
         [appointments, isAuthenticated, now]
     );
+
+    // puxar para atualizar: consultas (card e notificações) e médicos
+    const [refreshing, setRefreshing] = useState(false);
+    const refresh = async () => {
+        setRefreshing(true);
+        try {
+            await Promise.all([isAuthenticated ? refreshAppointments() : null, refreshDoctors()]);
+        } finally {
+            setRefreshing(false);
+        }
+    };
 
     return (
         <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
@@ -91,6 +102,14 @@ export default function HomeScreen() {
                 className="flex-1 px-4 pt-4"
                 style={{ backgroundColor: theme.surfaceAlt }}
                 contentContainerStyle={{ paddingBottom: 24 }}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={refresh}
+                        tintColor={theme.primary}
+                        colors={[theme.primary]}
+                    />
+                }
             >
                 <HomeSpecialtiesSection />
                 {upcomingAppointment && (
