@@ -2,6 +2,7 @@
   "skip": "Pular",
   "next": "Próximo",
   "start": "Começar",
+  "dontShowAgain": "Não mostrar mais",
   "progress": "Passo {{current}} de {{total}}",
   "slides": {
     "find": {

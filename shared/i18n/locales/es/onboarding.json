@@ -2,6 +2,7 @@
   "skip": "Omitir",
   "next": "Siguiente",
   "start": "Comenzar",
+  "dontShowAgain": "No mostrar más",
   "progress": "Paso {{current}} de {{total}}",
   "slides": {
     "find": {

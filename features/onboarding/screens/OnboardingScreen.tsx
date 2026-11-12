@@ -1,12 +1,14 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
+import { Checkbox } from "@/shared/components/Checkbox";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { router } from "expo-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FlatList, NativeScrollEvent, NativeSyntheticEvent, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PHONE_RATIO, PhoneFrame } from "../components/PhoneFrame";
+import { hideOnboarding, isOnboardingHidden } from "../hiddenPreference";
 import { ONBOARDING_SLIDES, OnboardingSlide } from "../slides";
 
 // carrossel mostrado logo depois do login ou do cadastro; quem abre o app já logado vai direto para o início
@@ -18,11 +20,30 @@ export const OnboardingScreen = () => {
   const listRef = useRef<FlatList<OnboardingSlide>>(null);
   const [index, setIndex] = useState(0);
 
-  const isLast = index === ONBOARDING_SLIDES.length - 1;
-  // a moldura usa no máximo 56% da altura, para sobrar espaço para o texto com fonte grande
-  const frameWidth = Math.min(width * 0.7, (height * 0.56) / PHONE_RATIO, 320);
+  // só aparece depois de conferir se o paciente marcou "não mostrar mais" neste aparelho
+  const [ready, setReady] = useState(false);
+  const [dontShowAgain, setDontShowAgain] = useState(false);
 
-  const finish = () => router.replace("/home");
+  useEffect(() => {
+    let alive = true;
+    isOnboardingHidden().then((hidden) => {
+      if (!alive) return;
+      if (hidden) router.replace("/home");
+      else setReady(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const isLast = index === ONBOARDING_SLIDES.length - 1;
+  // a moldura usa no máximo 52% da altura, para sobrar espaço para o texto com fonte grande e a caixa de marcar
+  const frameWidth = Math.min(width * 0.7, (height * 0.52) / PHONE_RATIO, 320);
+
+  const finish = async () => {
+    if (dontShowAgain) await hideOnboarding();
+    router.replace("/home");
+  };
 
   const goTo = (next: number) => {
     listRef.current?.scrollToOffset({ offset: next * width, animated: true });
@@ -33,6 +54,8 @@ export const OnboardingScreen = () => {
     const current = Math.round(e.nativeEvent.contentOffset.x / width);
     if (current !== index && current >= 0 && current < ONBOARDING_SLIDES.length) setIndex(current);
   };
+
+  if (!ready) return <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }} />;
 
   return (
     <View
@@ -98,6 +121,11 @@ export const OnboardingScreen = () => {
       </View>
 
       <View className="px-6">
+        <View className="mb-3">
+          <Checkbox checked={dontShowAgain} onChange={setDontShowAgain}>
+            {t("dontShowAgain")}
+          </Checkbox>
+        </View>
         <Button title={t(isLast ? "start" : "next")} onPress={() => (isLast ? finish() : goTo(index + 1))} />
       </View>
     </View>
