@@ -1,6 +1,6 @@
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useState } from "react";
-import { deleteMyPhoto, myPhotoSource, PhotoSource, uploadMyPhoto } from "../api/photo";
+import { deleteMyPhoto, loadMyPhoto, PhotoSource, uploadMyPhoto } from "../api/photo";
 import { getMyProfile, updateMyProfile } from "../api/profile";
 import { Patient, PatientProfileChanges } from "../types/patient";
 
@@ -25,8 +25,9 @@ export const PatientProvider = ({ children }: PropsWithChildren) => {
   const { isAuthenticated } = useAuth();
   const [patient, setPatient] = useState<Patient | null>(null);
   const [status, setStatus] = useState<PatientStatus>("idle");
-  // muda a cada envio, para a imagem nova não vir do cache
+  // muda a cada envio ou remoção, para baixar a foto de novo
   const [photoVersion, setPhotoVersion] = useState(() => Date.now());
+  const [photoData, setPhotoData] = useState<PhotoSource>();
 
   const reload = useCallback(async () => {
     setStatus("loading");
@@ -43,6 +44,8 @@ export const PatientProvider = ({ children }: PropsWithChildren) => {
   const resetPatient = useCallback(() => {
     setPatient(null);
     setStatus("idle");
+    // a foto do paciente anterior não pode aparecer para o próximo
+    setPhotoData(undefined);
   }, []);
 
   // carrega ao entrar e limpa ao sair, para um paciente nunca ver os dados do anterior
@@ -64,7 +67,24 @@ export const PatientProvider = ({ children }: PropsWithChildren) => {
     setPatient((prev) => (prev ? { ...prev, hasPhoto: !!uri } : prev));
   }, []);
 
-  const photo = patient?.hasPhoto ? myPhotoSource(photoVersion) : undefined;
+  const hasPhoto = !!patient?.hasPhoto;
+
+  useEffect(() => {
+    if (!hasPhoto) return;
+    let active = true;
+
+    loadMyPhoto()
+      .then((result) => {
+        if (active) setPhotoData(result);
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [hasPhoto, photoVersion]);
+
+  const photo = hasPhoto ? photoData : undefined;
 
   return (
     <PatientContext.Provider value={{ patient, status, reload, updatePatient, photo, setPhoto, resetPatient }}>

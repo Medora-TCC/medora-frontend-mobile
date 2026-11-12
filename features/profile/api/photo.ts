@@ -1,4 +1,4 @@
-import { BASE_URL, request } from "@/shared/api/http";
+import { BASE_URL, refreshSession, request } from "@/shared/api/http";
 import { getAccessToken } from "@/shared/auth/tokenStore";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import { Platform } from "react-native";
@@ -39,13 +39,30 @@ export async function uploadMyPhoto(uri: string): Promise<void> {
 
 export const deleteMyPhoto = () => request<void>(PHOTO_PATH, { method: "DELETE" });
 
-export type PhotoSource = { uri: string; headers?: Record<string, string> };
+export type PhotoSource = { uri: string };
 
-// a foto do paciente só sai com o token dele; `version` troca o endereço para não mostrar a antiga do cache
-export const myPhotoSource = (version: number): PhotoSource => {
-  const token = getAccessToken();
-  return {
-    uri: `${BASE_URL}${PHOTO_PATH}?v=${version}`,
-    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-  };
+const bytesToBase64 = (bytes: Uint8Array) => {
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
 };
+
+// A foto do paciente só sai com o token dele. O <Image> do Android (arquitetura nova) não manda o cabeçalho
+// Authorization, então ela é baixada aqui (renovando o token se preciso) e vira um data URI para o Avatar.
+// Sem foto (404) ou sem rede, devolve undefined e ficam as iniciais.
+export async function loadMyPhoto(): Promise<PhotoSource | undefined> {
+  const get = (token: string | null) =>
+    fetch(`${BASE_URL}${PHOTO_PATH}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+
+  let response = await get(getAccessToken());
+  if (response.status === 401) response = await get(await refreshSession());
+  if (!response.ok) return undefined;
+
+  const type = response.headers.get("content-type") ?? "image/jpeg";
+  const bytes = new Uint8Array(await response.arrayBuffer());
+
+  return { uri: `data:${type};base64,${bytesToBase64(bytes)}` };
+}

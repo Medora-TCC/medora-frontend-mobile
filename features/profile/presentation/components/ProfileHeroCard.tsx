@@ -30,7 +30,7 @@ export const ProfileHeroCard = ({
       style={{ backgroundColor: theme.surface, borderColor: theme.border }}
     >
       <View>
-        <Avatar name={name} uri={photo?.uri} headers={photo?.headers} size="xl" />
+        <Avatar name={name} uri={photo?.uri} size="xl" />
         {onChangePhoto && (
           <Pressable
             onPress={onChangePhoto}
