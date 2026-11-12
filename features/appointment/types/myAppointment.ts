@@ -65,15 +65,18 @@ const canJoinRoomStatus = (s: AppointmentStatus) =>
 // a sala abre 5 minutos antes do horário marcado, a mesma janela do backend
 export const JOIN_ROOM_EARLY_MS = 5 * 60 * 1000;
 
-// a sala abre 5 minutos antes e fecha no fim do horário, a mesma janela do backend
+// depois do fim ainda dá para voltar por 15 minutos (queda de conexão no final), a mesma tolerância do backend
+const JOIN_ROOM_LATE_MS = 15 * 60 * 1000;
+
+// a sala abre 5 minutos antes e fecha 15 minutos depois do fim, a mesma janela do backend
 const roomWindow = (appointment: MyAppointment) => {
   const start = appointment.startDateTime ? Date.parse(appointment.startDateTime) : NaN;
   const end = appointment.endDateTime ? Date.parse(appointment.endDateTime) : NaN;
-  return { opensAt: start - JOIN_ROOM_EARLY_MS, end };
+  return { opensAt: start - JOIN_ROOM_EARLY_MS, closesAt: end + JOIN_ROOM_LATE_MS };
 };
 
-// já passou do fim da consulta: a sala não abre mais
-const isRoomClosed = (appointment: MyAppointment, now: number) => now > roomWindow(appointment).end;
+// já passou da tolerância depois do fim: a sala não abre mais
+const isRoomClosed = (appointment: MyAppointment, now: number) => now > roomWindow(appointment).closesAt;
 
 // confirmada (ou em andamento) e dentro da janela de entrada
 export const isRoomOpen = (appointment: MyAppointment, now = Date.now()) => {

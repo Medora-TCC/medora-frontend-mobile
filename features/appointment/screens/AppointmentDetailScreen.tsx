@@ -279,11 +279,13 @@ export const AppointmentDetailScreen = () => {
               variant="primary"
             />
           )}
-          <Button
-            title={t("myAppointments.detail.actions.reportIssue")}
-            onPress={handleReportIssue}
-            variant="outline"
-          />
+          {isOnline && (
+            <Button
+              title={t("myAppointments.detail.actions.reportIssue")}
+              onPress={handleReportIssue}
+              variant="outline"
+            />
+          )}
           {showIssueBlock && !!issueBlock && (
             <Text
               accessibilityRole="alert"
