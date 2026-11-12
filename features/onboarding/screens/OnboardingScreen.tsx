@@ -19,8 +19,8 @@ export const OnboardingScreen = () => {
   const [index, setIndex] = useState(0);
 
   const isLast = index === ONBOARDING_SLIDES.length - 1;
-  // a moldura usa no máximo metade da altura, para sobrar espaço para o texto com fonte grande
-  const frameWidth = Math.min(width * 0.62, (height * 0.5) / PHONE_RATIO, 300);
+  // a moldura usa no máximo 56% da altura, para sobrar espaço para o texto com fonte grande
+  const frameWidth = Math.min(width * 0.7, (height * 0.56) / PHONE_RATIO, 320);
 
   const finish = () => router.replace("/home");
 

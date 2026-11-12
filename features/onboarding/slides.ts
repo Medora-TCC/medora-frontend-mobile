@@ -9,30 +9,31 @@ export type OnboardingSlide = {
   highlight: HighlightArea;
 };
 
-// os prints ficam em assets/images/onboarding: troque pelo print real com o mesmo nome (proporção 9:19.5)
+// prints reais do app em assets/images/onboarding (720x1600, proporção 20:9);
+// ao trocar um print, mantenha o nome e a proporção e confira o destaque
 export const ONBOARDING_SLIDES: OnboardingSlide[] = [
   {
-    // aba Buscar: campo de busca e botão de filtro
+    // aba Doutores: botão de filtro e campo de busca
     key: "find",
-    image: require("@/assets/images/onboarding/find.png"),
-    highlight: { top: 0.09, left: 0.025, width: 0.95, height: 0.09 },
+    image: require("@/assets/images/onboarding/find.jpg"),
+    highlight: { top: 0.045, left: 0.02, width: 0.96, height: 0.14 },
   },
   {
-    // agendamento, etapa do horário: tipo de consulta e dias
+    // perfil do médico: botão Agendar consulta
     key: "book",
-    image: require("@/assets/images/onboarding/book.png"),
-    highlight: { top: 0.21, left: 0.025, width: 0.95, height: 0.23 },
+    image: require("@/assets/images/onboarding/book.jpg"),
+    highlight: { top: 0.27, left: 0.02, width: 0.96, height: 0.07 },
   },
   {
     // início: botão Entrar na sala do card da próxima consulta
     key: "teleconsultation",
-    image: require("@/assets/images/onboarding/home.png"),
-    highlight: { top: 0.29, left: 0.06, width: 0.88, height: 0.08 },
+    image: require("@/assets/images/onboarding/home.jpg"),
+    highlight: { top: 0.645, left: 0.06, width: 0.88, height: 0.07 },
   },
   {
-    // Consultas: card com o tipo e o status
+    // Consultas: card com o tipo da consulta e o status
     key: "appointments",
-    image: require("@/assets/images/onboarding/list.png"),
-    highlight: { top: 0.17, left: 0.025, width: 0.95, height: 0.18 },
+    image: require("@/assets/images/onboarding/list.jpg"),
+    highlight: { top: 0.28, left: 0.04, width: 0.92, height: 0.2 },
   },
 ];

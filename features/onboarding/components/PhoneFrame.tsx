@@ -5,12 +5,12 @@ import { SpotlightOverlay } from "./SpotlightOverlay";
 type Props = {
   image: ImageSourcePropType;
   highlight: HighlightArea;
-  // largura total da moldura; a altura segue a proporção de um celular (9:19.5)
+  // largura total da moldura; a altura segue a proporção dos prints (20:9)
   width: number;
   active: boolean;
 };
 
-export const PHONE_RATIO = 19.5 / 9;
+export const PHONE_RATIO = 20 / 9;
 const BEZEL = 10;
 
 // moldura de celular desenhada em código, com o print da tela e o destaque por cima
@@ -38,16 +38,15 @@ export const PhoneFrame = ({ image, highlight, width, active }: Props) => {
         <Image source={image} style={{ width: screenW, height: screenH }} resizeMode="cover" />
         <SpotlightOverlay area={highlight} width={screenW} height={screenH} active={active} />
       </View>
-      {/* notch */}
+      {/* câmera frontal: um furo pequeno, para não cobrir o topo do print */}
       <View
         style={{
           position: "absolute",
-          top: BEZEL + 6,
-          alignSelf: "center",
-          left: (width - width * 0.28) / 2,
-          width: width * 0.28,
-          height: 14,
-          borderRadius: 7,
+          top: BEZEL + 5,
+          left: (width - 9) / 2,
+          width: 9,
+          height: 9,
+          borderRadius: 5,
           backgroundColor: "#0F172A",
         }}
       />

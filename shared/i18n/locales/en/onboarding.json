@@ -10,7 +10,7 @@
     },
     "book": {
       "title": "Book in minutes",
-      "description": "Choose the appointment type, the day and an open time. Payment comes next."
+      "description": "On the doctor's profile, tap Book appointment and pick the type, day and time."
     },
     "teleconsultation": {
       "title": "Video appointments",

@@ -10,7 +10,7 @@
     },
     "book": {
       "title": "Agenda en minutos",
-      "description": "Elige el tipo de consulta, el día y un horario libre. El pago viene después."
+      "description": "En el perfil del médico, toca Agendar consulta y elige el tipo, el día y el horario."
     },
     "teleconsultation": {
       "title": "Consulta por video",
