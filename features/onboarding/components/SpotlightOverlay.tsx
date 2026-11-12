@@ -36,18 +36,31 @@ export const SpotlightOverlay = ({ area, width, height, active }: Props) => {
   // folga em volta da área: a borda fica por fora do componente e não corta texto nem cantos
   const PAD = 5;
   const BORDER = 2;
+  // raio de dentro da borda azul (12 - 2), igual ao do buraco
+  const HOLE_RADIUS = 10;
+  // espessura da camada escura: maior que a tela, para cobrir tudo em volta do buraco
+  const SHADE = Math.max(width, height);
   const top = Math.max(0, area.top * height - PAD);
   const left = Math.max(BORDER, area.left * width - PAD);
   const w = Math.min(width - BORDER - left, area.width * width + PAD * 2);
   const h = Math.min(height - top, area.height * height + PAD * 2);
 
   return (
-    <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, width, height }}>
-      {/* quatro faixas escuras em volta da área destacada */}
-      <View style={{ position: "absolute", top: 0, left: 0, right: 0, height: top, backgroundColor: DIM }} />
-      <View style={{ position: "absolute", top: top + h, left: 0, right: 0, bottom: 0, backgroundColor: DIM }} />
-      <View style={{ position: "absolute", top, left: 0, width: left, height: h, backgroundColor: DIM }} />
-      <View style={{ position: "absolute", top, left: left + w, right: 0, height: h, backgroundColor: DIM }} />
+    <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, width, height, overflow: "hidden" }}>
+      {/* uma camada escura só, feita de uma borda bem grossa: o buraco no meio fica com os cantos
+          arredondados no mesmo raio da borda azul, sem pontas claras sobrando nos cantos */}
+      <View
+        style={{
+          position: "absolute",
+          top: top - SHADE,
+          left: left - SHADE,
+          width: w + SHADE * 2,
+          height: h + SHADE * 2,
+          borderWidth: SHADE,
+          borderColor: DIM,
+          borderRadius: SHADE + HOLE_RADIUS,
+        }}
+      />
 
       {/* brilho: borda larga e transparente que cresce e some */}
       <Animated.View
