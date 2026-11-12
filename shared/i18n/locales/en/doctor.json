@@ -103,5 +103,15 @@
   },
   "documents": {
     "rqe": "RQE · {{specialty}}"
+  },
+  "verification": {
+    "verifiedOn": "Verified on {{date}} ({{relative}})",
+    "pendingReverification": "Re-verification in progress",
+    "suspended": "Credentials could not be reconfirmed with the medical council since {{date}} ({{relative}})",
+    "relative": {
+      "today": "today",
+      "oneDay": "1 day ago",
+      "days": "{{count}} days ago"
+    }
   }
 }

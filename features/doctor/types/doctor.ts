@@ -1,3 +1,6 @@
+// selo calculado pelo backend a partir da data da última verificação do CRM/RQE
+export type VerificationBadge = "Verified" | "PendingReverification" | "Suspended";
+
 export type Doctor = {
     id: string;
     name: string;
@@ -25,6 +28,10 @@ export type Doctor = {
     // nula enquanto o médico não tiver avaliações
     ratingAverage: number | null;
     ratingCount: number;
+    // nulo só para médico nunca verificado, que nem aparece na busca
+    verificationBadge: VerificationBadge | null;
+    // ISO 8601 (UTC) da última verificação bem-sucedida
+    verificationDate: string | null;
 };
 
 export type EducationType =

@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
 import { formatRating } from "../utils/rating";
+import { VerificationSeal } from "./VerificationSeal";
 
 type DoctorCardProps = {
     doctor: Doctor;
@@ -82,6 +83,14 @@ export const DoctorCard = ({
                     >
                         {joinSpecialties(doctor.specialties, specialtyLabel)}
                     </Text>
+
+                    <View className="mb-2">
+                        <VerificationSeal
+                            badge={doctor.verificationBadge}
+                            verificationDate={doctor.verificationDate}
+                            size="sm"
+                        />
+                    </View>
 
                     {/* Experience */}
                     {doctor.yearsOfExperience != null && (
