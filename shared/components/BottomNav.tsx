@@ -49,7 +49,13 @@ export const BottomNav = ({ items, activeKey }: BottomNavProps) => {
                     >
                         {typeof item.icon === "function" ? item.icon(contentColor) : item.icon}
 
+                        {/* com a fonte do sistema grande o rótulo quebrava em duas linhas e desalinhava os ícones:
+                            fica numa linha só, cresce até 1,3x e encolhe para caber no espaço do item */}
                         <Text
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.7}
+                            maxFontSizeMultiplier={1.3}
                             className="mt-1 text-sm"
                             style={{
                                 color: contentColor,
