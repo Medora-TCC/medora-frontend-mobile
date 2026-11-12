@@ -58,6 +58,19 @@ const fromAppointment = (appointment: MyAppointment, now: number, t: TFunction):
         };
     }
 
+    // concluída: já dá para avaliar o médico (o botão fica no histórico)
+    if (appointment.status === AppointmentStatus.Completed) {
+        if (now - start > RECENT_WINDOW_MS) return undefined;
+        return {
+            ...base,
+            id: `completed:${appointment.id}`,
+            title: t("notifications.completed.title"),
+            description: t("notifications.completed.description", { doctor }),
+            icon: "check",
+            tone: "success",
+        };
+    }
+
     if (!isAhead) return undefined;
 
     if (appointment.status === AppointmentStatus.Confirmed && start - now <= DAY_MS) {
@@ -167,6 +180,7 @@ const isDefined = <T,>(value: T | undefined): value is T => value !== undefined;
 const serverLook = (category: string): Pick<NotificationItem, "icon" | "tone" | "href"> => {
     switch (category) {
         case "AppointmentConfirmed":
+        case "AppointmentCompleted":
             return { icon: "check", tone: "success", href: "/(tabs)/list" };
         case "AppointmentCanceled":
             return { icon: "alert", tone: "danger", href: "/(tabs)/list" };
@@ -208,6 +222,8 @@ const serverText = (
             return { title: t("notifications.reschedule.title"), description: t("notifications.reschedule.description", { doctor, when }) };
         case "PaymentRefunded":
             return { title: t("notifications.refunded.title"), description: t("notifications.refunded.description", { doctor }) };
+        case "AppointmentCompleted":
+            return { title: t("notifications.completed.title"), description: t("notifications.completed.description", { doctor }) };
         case "AppointmentRemminder":
             return {
                 title: t("notifications.soon.titleReminder"),

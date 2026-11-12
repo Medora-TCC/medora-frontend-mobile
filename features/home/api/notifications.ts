@@ -4,7 +4,7 @@ export interface ServerNotification {
   id: number;
   title: string;
   content: string;
-  // AppointmentConfirmed, AppointmentCanceled, AppointmentRescheduleNeeded, AppointmentRemminder, PaymentRefunded...
+  // AppointmentConfirmed, AppointmentCanceled, AppointmentRescheduleNeeded, AppointmentRemminder, AppointmentCompleted, PaymentRefunded...
   category: string;
   appointmentId: number | null;
   createdAt: string;

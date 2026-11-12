@@ -76,6 +76,10 @@
       "title": "Pagamento pendente",
       "description": "Pague a teleconsulta com {{doctor}} para garantir o horário de {{when}}."
     },
+    "completed": {
+      "title": "Consulta concluída",
+      "description": "Como foi sua consulta com {{doctor}}? Avalie o atendimento."
+    },
     "refunded": {
       "title": "Reembolso feito",
       "description": "O pagamento da consulta com {{doctor}} foi devolvido."

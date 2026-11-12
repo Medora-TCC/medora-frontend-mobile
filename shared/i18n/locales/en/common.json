@@ -76,6 +76,10 @@
       "title": "Payment pending",
       "description": "Pay for the telemedicine appointment with {{doctor}} to secure the {{when}} slot."
     },
+    "completed": {
+      "title": "Appointment completed",
+      "description": "How was your appointment with {{doctor}}? Rate the care you received."
+    },
     "refunded": {
       "title": "Refund issued",
       "description": "The payment for the appointment with {{doctor}} was refunded."
