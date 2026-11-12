@@ -11,7 +11,7 @@ import { ProfileSectionCard } from "../components/ProfileSectionCard";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
 
 const SUPPORT_EMAIL = "ContatoMedora@gmail.com";
-const FAQ_KEYS = ["schedule", "cancel", "telemedicine", "payments", "records"] as const;
+const FAQ_KEYS = ["schedule", "verification", "cancel", "telemedicine", "payments", "records"] as const;
 
 export const SupportScreen = () => {
   const theme = useTheme();

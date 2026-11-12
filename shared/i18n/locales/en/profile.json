@@ -94,6 +94,10 @@
           "question": "How do I schedule an appointment?",
           "answer": "On the home screen, tap \"Schedule appointment\", choose a specialty, doctor and an available time slot."
         },
+        "verification": {
+          "question": "What is the doctor's verification badge?",
+          "answer": "It confirms that the doctor's medical license (CRM) and specialist registration (RQE) were checked with the medical council. The green badge shows the date of the last check, which is valid for 30 days. \"Re-verification in progress\" means a new check is under way. If the yellow notice appears, the credentials could not be reconfirmed: the doctor is still listed, but keep that in mind."
+        },
         "cancel": {
           "question": "How do I cancel or reschedule an appointment?",
           "answer": "Go to \"Appointments\" in the bottom menu, open the appointment and tap \"Cancel\" or \"Reschedule\". Cancellations made more than 24h in advance are free."
