@@ -94,7 +94,7 @@ export const EmailVerificationScreen = () => {
     try {
       await verifyEmail(userId, code);
       signIn();
-      router.replace("/(tabs)/home");
+      router.replace("/(onboarding)/welcome" as never);
     } catch (err) {
       const problem = verifyEmailProblem(err);
 

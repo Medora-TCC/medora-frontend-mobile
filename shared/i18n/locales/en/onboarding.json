@@ -1,0 +1,24 @@
+{
+  "skip": "Skip",
+  "next": "Next",
+  "start": "Get started",
+  "progress": "Step {{current}} of {{total}}",
+  "slides": {
+    "find": {
+      "title": "Find your doctor",
+      "description": "Search by name or specialty and filter by telemedicine or in-person."
+    },
+    "book": {
+      "title": "Book in minutes",
+      "description": "Choose the appointment type, the day and an open time. Payment comes next."
+    },
+    "teleconsultation": {
+      "title": "Video appointments",
+      "description": "The room opens 5 minutes before the time. Join straight from the home screen."
+    },
+    "appointments": {
+      "title": "Track your appointments",
+      "description": "See the status, cancel, rate the doctor or report a problem."
+    }
+  }
+}

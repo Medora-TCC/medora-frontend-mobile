@@ -71,7 +71,7 @@ export const LoginScreen = () => {
 
       registerSuccess();
       signIn();
-      router.replace("/home");
+      router.replace("/(onboarding)/welcome" as never);
     } catch (error) {
       registerFailure();
       setErrorMessage(messageForError(error));

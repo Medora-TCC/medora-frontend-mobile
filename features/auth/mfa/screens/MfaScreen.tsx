@@ -126,7 +126,7 @@ export const MfaScreen = () => {
       await verifyRecoveryCode(trimmed);
 
       signIn();
-      router.replace("/home");
+      router.replace("/(onboarding)/welcome" as never);
     } catch (error) {
       if (error instanceof MfaSessionExpiredError) {
         backToLogin("mfaExpired");
@@ -159,7 +159,7 @@ export const MfaScreen = () => {
       await verifyMfa(code, rememberDevice);
 
       signIn();
-      router.replace("/home");
+      router.replace("/(onboarding)/welcome" as never);
     } catch (error) {
       if (error instanceof MfaSessionExpiredError) {
         backToLogin("mfaExpired");

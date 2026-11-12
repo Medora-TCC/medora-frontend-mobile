@@ -7,6 +7,7 @@ import ptAppointments from "./locales/pt/appointments.json";
 import ptAuth from "./locales/pt/auth.json";
 import ptCommon from "./locales/pt/common.json";
 import ptDoctor from "./locales/pt/doctor.json";
+import ptOnboarding from "./locales/pt/onboarding.json";
 import ptPrivacy from "./locales/pt/privacyPolicy.json";
 import ptProfile from "./locales/pt/profile.json";
 import ptSpecialties from "./locales/pt/specialties.json";
@@ -17,6 +18,7 @@ import enAppointments from "./locales/en/appointments.json";
 import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
 import enDoctor from "./locales/en/doctor.json";
+import enOnboarding from "./locales/en/onboarding.json";
 import enPrivacy from "./locales/en/privacyPolicy.json";
 import enProfile from "./locales/en/profile.json";
 import enSpecialties from "./locales/en/specialties.json";
@@ -27,6 +29,7 @@ import esAppointments from "./locales/es/appointments.json";
 import esAuth from "./locales/es/auth.json";
 import esCommon from "./locales/es/common.json";
 import esDoctor from "./locales/es/doctor.json";
+import esOnboarding from "./locales/es/onboarding.json";
 import esPrivacy from "./locales/es/privacyPolicy.json";
 import esProfile from "./locales/es/profile.json";
 import esSpecialties from "./locales/es/specialties.json";
@@ -43,6 +46,7 @@ const createResources = (lang: any) => ({
   teleconsultation: lang.teleconsultation,
   profile: lang.profile,
   specialties: lang.specialties,
+  onboarding: lang.onboarding,
 });
 
 const resources = {
@@ -56,6 +60,7 @@ const resources = {
     teleconsultation: ptTeleconsultation,
     profile: ptProfile,
     specialties: ptSpecialties,
+    onboarding: ptOnboarding,
   }),
   en: createResources({
     common: enCommon,
@@ -67,6 +72,7 @@ const resources = {
     teleconsultation: enTeleconsultation,
     profile: enProfile,
     specialties: enSpecialties,
+    onboarding: enOnboarding,
   }),
   es: createResources({
     common: esCommon,
@@ -78,6 +84,7 @@ const resources = {
     teleconsultation: esTeleconsultation,
     profile: esProfile,
     specialties: esSpecialties,
+    onboarding: esOnboarding,
   }),
 };
 

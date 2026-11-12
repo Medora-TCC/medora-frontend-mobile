@@ -1,0 +1,24 @@
+{
+  "skip": "Omitir",
+  "next": "Siguiente",
+  "start": "Comenzar",
+  "progress": "Paso {{current}} de {{total}}",
+  "slides": {
+    "find": {
+      "title": "Encuentra tu médico",
+      "description": "Busca por nombre o especialidad y filtra por teleconsulta o presencial."
+    },
+    "book": {
+      "title": "Agenda en minutos",
+      "description": "Elige el tipo de consulta, el día y un horario libre. El pago viene después."
+    },
+    "teleconsultation": {
+      "title": "Consulta por video",
+      "description": "La sala abre 5 minutos antes del horario. Entra directo desde la pantalla de inicio."
+    },
+    "appointments": {
+      "title": "Sigue tus consultas",
+      "description": "Mira el estado, cancela, califica al médico o informa un problema."
+    }
+  }
+}
