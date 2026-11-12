@@ -1,5 +1,4 @@
 import { darkTheme } from "@/shared/theme/constants/dark";
-import MessageCircle from "lucide-react-native/icons/message-circle";
 import Mic from "lucide-react-native/icons/mic";
 import MicOff from "lucide-react-native/icons/mic-off";
 import PhoneOff from "lucide-react-native/icons/phone-off";
@@ -16,7 +15,6 @@ type Props = {
   onToggleMic: () => void;
   onToggleCamera: () => void;
   onEndCall: () => void;
-  onToggleChat: () => void;
 };
 
 export const CallControls = ({
@@ -25,7 +23,6 @@ export const CallControls = ({
   onToggleMic,
   onToggleCamera,
   onEndCall,
-  onToggleChat
 }: Props) => {
   const { t } = useTranslation("teleconsultation");
 
@@ -45,11 +42,6 @@ export const CallControls = ({
         active={isCameraOn}
         onPress={onToggleCamera}
         accessibilityLabel={t(isCameraOn ? "actions.stopCamera" : "actions.startCamera")}
-      />
-      <CallButton
-        icon={MessageCircle}
-        onPress={onToggleChat}
-        accessibilityLabel={t("chat.a11y.open")}
       />
       <CallButton
         icon={PhoneOff}
