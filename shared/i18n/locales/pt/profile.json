@@ -129,7 +129,7 @@
     "permissionCamera": "Habilite o acesso à câmera nas configurações do dispositivo.",
     "privacy": "Sua foto fica visível só para você e para os médicos que te atendem. A localização e outros dados da imagem são removidos.",
     "errorTitle": "Não foi possível salvar a foto",
-    "errorMessage": "Confira a conexão e tente de novo. A foto precisa ser JPG ou PNG de até 5 MB."
+    "errorMessage": "Confira a conexão e tente de novo."
   },
   "edit": {
     "title": "Editar perfil",

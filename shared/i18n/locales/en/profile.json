@@ -129,7 +129,7 @@
     "permissionCamera": "Enable camera access in your device settings.",
     "privacy": "Your photo is visible only to you and the doctors who treat you. Location and other image data are removed.",
     "errorTitle": "Couldn't save the photo",
-    "errorMessage": "Check your connection and try again. The photo must be a JPG or PNG up to 5 MB."
+    "errorMessage": "Check your connection and try again."
   },
   "edit": {
     "title": "Edit profile",

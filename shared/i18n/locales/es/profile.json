@@ -129,7 +129,7 @@
     "permissionCamera": "Habilita el acceso a la cámara en los ajustes del dispositivo.",
     "privacy": "Tu foto solo es visible para ti y para los médicos que te atienden. La ubicación y otros datos de la imagen se eliminan.",
     "errorTitle": "No se pudo guardar la foto",
-    "errorMessage": "Revisa la conexión e inténtalo de nuevo. La foto debe ser JPG o PNG de hasta 5 MB."
+    "errorMessage": "Revisa la conexión e inténtalo de nuevo."
   },
   "edit": {
     "title": "Editar perfil",

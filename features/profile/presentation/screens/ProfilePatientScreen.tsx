@@ -16,6 +16,7 @@ import Settings from "lucide-react-native/icons/settings";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, ScrollView, Text, View } from "react-native";
+import { updateProfileErrorMessage } from "../../api/profile";
 import { usePatient } from "../../state/PatientProvider";
 import { MenuRow } from "../components/MenuRow";
 import { PhotoUploadDialog } from "../components/PhotoUploadDialog";
@@ -40,8 +41,10 @@ export const ProfilePatientScreen = () => {
   const savePhoto = async (uri: string | undefined) => {
     try {
       await setPhoto(uri);
-    } catch {
-      Alert.alert(t("photoDialog.errorTitle"), t("photoDialog.errorMessage"));
+    } catch (error) {
+      if (__DEV__) console.warn("[foto] falha ao salvar", error);
+      // recusa do servidor (formato, tamanho) vem com o motivo; o resto costuma ser rede
+      Alert.alert(t("photoDialog.errorTitle"), updateProfileErrorMessage(error) ?? t("photoDialog.errorMessage"));
     }
   };
 
