@@ -16,7 +16,7 @@ export const OnboardingScreen = () => {
   const theme = useTheme();
   const { t } = useTranslation("onboarding");
   const insets = useSafeAreaInsets();
-  const { width, height } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
   const listRef = useRef<FlatList<OnboardingSlide>>(null);
   const [index, setIndex] = useState(0);
 
@@ -37,8 +37,15 @@ export const OnboardingScreen = () => {
   }, []);
 
   const isLast = index === ONBOARDING_SLIDES.length - 1;
-  // a moldura usa no máximo 52% da altura, para sobrar espaço para o texto com fonte grande e a caixa de marcar
-  const frameWidth = Math.min(width * 0.7, (height * 0.52) / PHONE_RATIO, 320);
+  // altura real da área dos slides (entre o Pular e os pontos), medida na tela
+  const [areaHeight, setAreaHeight] = useState(0);
+  // espaço do título e da descrição: cresce com a fonte do sistema (limitada a 1.4x, a mesma dos textos)
+  const textReserve = 125 * Math.min(fontScale, 1.4);
+  // o celular ocupa o que sobra da altura, sem passar de 78% da largura nem de 380px (tablet)
+  const frameWidth = Math.max(
+    120,
+    Math.min(width * 0.78, ((areaHeight || height * 0.6) - textReserve - 24) / PHONE_RATIO, 380)
+  );
 
   const finish = async () => {
     if (dontShowAgain) await hideOnboarding();
@@ -63,13 +70,21 @@ export const OnboardingScreen = () => {
       style={{ backgroundColor: theme.surfaceAlt, paddingTop: insets.top + 8, paddingBottom: insets.bottom + 16 }}
     >
       <View className="flex-row justify-end px-4">
-        {!isLast && (
-          <Pressable onPress={finish} accessibilityRole="button" hitSlop={12} className="px-2 py-2">
-            <Text maxFontSizeMultiplier={1.3} style={{ color: theme.textSecondary, fontFamily: fonts.bodySemiBold }}>
-              {t("skip")}
-            </Text>
-          </Pressable>
-        )}
+        {/* no último slide o Pular some, mas o espaço fica para o celular não mudar de tamanho */}
+        <Pressable
+          onPress={finish}
+          disabled={isLast}
+          accessibilityRole="button"
+          accessibilityElementsHidden={isLast}
+          importantForAccessibility={isLast ? "no-hide-descendants" : "auto"}
+          hitSlop={12}
+          className="px-2 py-2"
+          style={{ opacity: isLast ? 0 : 1 }}
+        >
+          <Text maxFontSizeMultiplier={1.3} style={{ color: theme.textSecondary, fontFamily: fonts.bodySemiBold }}>
+            {t("skip")}
+          </Text>
+        </Pressable>
       </View>
 
       <FlatList
@@ -82,9 +97,11 @@ export const OnboardingScreen = () => {
         onScroll={onScroll}
         scrollEventThrottle={16}
         getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
+        onLayout={(e) => setAreaHeight(e.nativeEvent.layout.height)}
         renderItem={({ item, index: i }) => (
-          <View style={{ width }} className="flex-1 items-center px-6">
-            <View className="mt-2 mb-6">
+          <View style={{ width, height: areaHeight || undefined }} className="items-center px-6">
+            {/* o celular fica centralizado no espaço livre e o texto desce para perto dos pontos */}
+            <View className="flex-1 items-center justify-center">
               <PhoneFrame image={item.image} highlight={item.highlight} width={frameWidth} active={i === index} />
             </View>
             <Text
@@ -98,7 +115,7 @@ export const OnboardingScreen = () => {
             <Text
               maxFontSizeMultiplier={1.4}
               className="mt-2 text-base text-center"
-              style={{ color: theme.textSecondary, fontFamily: fonts.body, maxWidth: 360 }}
+              style={{ color: theme.textSecondary, fontFamily: fonts.body, maxWidth: 360, minHeight: 48 * Math.min(fontScale, 1.4) }}
             >
               {t(`slides.${item.key}.description`)}
             </Text>
@@ -106,7 +123,7 @@ export const OnboardingScreen = () => {
         )}
       />
 
-      <View className="flex-row justify-center gap-2 py-4" accessibilityLabel={t("progress", { current: index + 1, total: ONBOARDING_SLIDES.length })}>
+      <View className="flex-row justify-center gap-2 pt-4 pb-3" accessibilityLabel={t("progress", { current: index + 1, total: ONBOARDING_SLIDES.length })}>
         {ONBOARDING_SLIDES.map((s, i) => (
           <View
             key={s.key}
@@ -121,7 +138,14 @@ export const OnboardingScreen = () => {
       </View>
 
       <View className="px-6">
-        <View className="mb-3">
+        {/* só no último slide; nos outros o espaço fica reservado para o botão não mudar de lugar */}
+        <View
+          className="mb-3"
+          style={{ opacity: isLast ? 1 : 0 }}
+          pointerEvents={isLast ? "auto" : "none"}
+          accessibilityElementsHidden={!isLast}
+          importantForAccessibility={isLast ? "auto" : "no-hide-descendants"}
+        >
           <Checkbox checked={dontShowAgain} onChange={setDontShowAgain}>
             {t("dontShowAgain")}
           </Checkbox>

@@ -13,27 +13,27 @@ export type OnboardingSlide = {
 // ao trocar um print, mantenha o nome e a proporção e confira o destaque
 export const ONBOARDING_SLIDES: OnboardingSlide[] = [
   {
-    // aba Doutores: botão de filtro e campo de busca
+    // aba Doutores: campo de busca (o título encosta na borda do print e ficaria cortado)
     key: "find",
     image: require("@/assets/images/onboarding/find.jpg"),
-    highlight: { top: 0.045, left: 0.02, width: 0.96, height: 0.14 },
+    highlight: { top: 0.121, left: 0.035, width: 0.93, height: 0.056 },
   },
   {
     // perfil do médico: botão Agendar consulta
     key: "book",
     image: require("@/assets/images/onboarding/book.jpg"),
-    highlight: { top: 0.27, left: 0.02, width: 0.96, height: 0.07 },
+    highlight: { top: 0.279, left: 0.0375, width: 0.925, height: 0.052 },
   },
   {
     // início: botão Entrar na sala do card da próxima consulta
     key: "teleconsultation",
     image: require("@/assets/images/onboarding/home.jpg"),
-    highlight: { top: 0.645, left: 0.06, width: 0.88, height: 0.07 },
+    highlight: { top: 0.656, left: 0.085, width: 0.83, height: 0.05 },
   },
   {
     // Consultas: card com o tipo da consulta e o status
     key: "appointments",
     image: require("@/assets/images/onboarding/list.jpg"),
-    highlight: { top: 0.28, left: 0.04, width: 0.92, height: 0.2 },
+    highlight: { top: 0.287, left: 0.0375, width: 0.925, height: 0.188 },
   },
 ];

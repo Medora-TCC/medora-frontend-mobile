@@ -33,10 +33,13 @@ export const SpotlightOverlay = ({ area, width, height, active }: Props) => {
     return () => loop.stop();
   }, [active, pulse]);
 
-  const top = area.top * height;
-  const left = area.left * width;
-  const w = area.width * width;
-  const h = area.height * height;
+  // folga em volta da área: a borda fica por fora do componente e não corta texto nem cantos
+  const PAD = 5;
+  const BORDER = 2;
+  const top = Math.max(0, area.top * height - PAD);
+  const left = Math.max(BORDER, area.left * width - PAD);
+  const w = Math.min(width - BORDER - left, area.width * width + PAD * 2);
+  const h = Math.min(height - top, area.height * height + PAD * 2);
 
   return (
     <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, width, height }}>
@@ -50,12 +53,12 @@ export const SpotlightOverlay = ({ area, width, height, active }: Props) => {
       <Animated.View
         style={{
           position: "absolute",
-          top: top - 4,
-          left: left - 4,
-          width: w + 8,
-          height: h + 8,
-          borderRadius: 12,
-          borderWidth: 6,
+          top: top - BORDER - 4,
+          left: left - BORDER - 4,
+          width: w + (BORDER + 4) * 2,
+          height: h + (BORDER + 4) * 2,
+          borderRadius: 16,
+          borderWidth: 4,
           borderColor: theme.primary,
           opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.15, 0.55] }),
           transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.04] }) }],
@@ -65,12 +68,12 @@ export const SpotlightOverlay = ({ area, width, height, active }: Props) => {
       <View
         style={{
           position: "absolute",
-          top,
-          left,
-          width: w,
-          height: h,
-          borderRadius: 10,
-          borderWidth: 2,
+          top: top - BORDER,
+          left: left - BORDER,
+          width: w + BORDER * 2,
+          height: h + BORDER * 2,
+          borderRadius: 12,
+          borderWidth: BORDER,
           borderColor: theme.primary,
         }}
       />
