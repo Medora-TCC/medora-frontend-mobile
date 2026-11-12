@@ -1,3 +1,4 @@
+import { formatSpecialty } from "@/features/doctor/api/doctors";
 import { request } from "@/shared/api/http";
 import { Payment, PaymentMethod, PaymentStatus } from "../types/payment";
 
@@ -44,7 +45,7 @@ const toPayment = (item: PatientPaymentOutput): Payment => ({
   appointmentId: String(item.appointmentId),
   date: item.createdAt,
   doctorName: item.doctorName,
-  specialty: item.specialty ?? undefined,
+  specialty: item.specialty ? formatSpecialty(item.specialty) : undefined,
   amount: item.amount,
   currency: "BRL",
   method: PaymentMethod.CARD,

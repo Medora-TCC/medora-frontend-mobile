@@ -1,4 +1,5 @@
 import { BASE_URL, request } from "@/shared/api/http";
+import i18n from "i18next";
 import { Doctor, DoctorEducation, DoctorExperience, DoctorProfile, EducationType } from "../types/doctor";
 import { DOCTOR_PROFILE_SAMPLE } from "./doctorProfileSample";
 
@@ -84,13 +85,29 @@ export interface GetDoctorDetailOutput {
 
 export interface Specialty {
   id: number;
+  // chave estável (sem acento, minúscula), igual em qualquer idioma: usada para o ícone
+  key: string;
+  // nome já traduzido para o idioma do app
   name: string;
 }
 
 const LOWERCASE_WORDS = new Set(["de", "da", "do", "das", "dos", "e"]);
 
-// O banco guarda as especialidades em maiúsculas ("CLÍNICA MÉDICA")
+// "CLÍNICA MÉDICA" -> "clinica_medica": é a chave da tradução em locales/<idioma>/specialties.json
+export const specialtyKey = (name: string) =>
+  name
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_");
+
+// O banco guarda as especialidades em português e em maiúsculas ("CLÍNICA MÉDICA"); o nome mostrado vem
+// da tradução pela chave e, se a especialidade for nova e ainda não tiver tradução, do próprio nome do banco
 export const formatSpecialty = (name: string) =>
+  i18n.t(`specialties:${specialtyKey(name)}`, { defaultValue: titleCase(name) });
+
+const titleCase = (name: string) =>
   name
     .toLocaleLowerCase("pt-BR")
     .split(" ")
@@ -263,7 +280,7 @@ const pickSample = (output: GetDoctorDetailOutput): Partial<GetDoctorDetailOutpu
 });
 
 export async function listSpecialties(): Promise<Specialty[]> {
-  const items = await request<Specialty[]>("/api/v1/Specialty");
+  const items = await request<{ id: number; name: string }[]>("/api/v1/Specialty");
 
-  return items.map((item) => ({ ...item, name: formatSpecialty(item.name) }));
+  return items.map((item) => ({ id: item.id, key: specialtyKey(item.name), name: formatSpecialty(item.name) }));
 }

@@ -9,6 +9,7 @@ import ptCommon from "./locales/pt/common.json";
 import ptDoctor from "./locales/pt/doctor.json";
 import ptPrivacy from "./locales/pt/privacyPolicy.json";
 import ptProfile from "./locales/pt/profile.json";
+import ptSpecialties from "./locales/pt/specialties.json";
 import ptTeleconsultation from "./locales/pt/teleconsultation.json";
 import ptTerms from "./locales/pt/terms.json";
 
@@ -18,6 +19,7 @@ import enCommon from "./locales/en/common.json";
 import enDoctor from "./locales/en/doctor.json";
 import enPrivacy from "./locales/en/privacyPolicy.json";
 import enProfile from "./locales/en/profile.json";
+import enSpecialties from "./locales/en/specialties.json";
 import enTeleconsultation from "./locales/en/teleconsultation.json";
 import enTerms from "./locales/en/terms.json";
 
@@ -27,6 +29,7 @@ import esCommon from "./locales/es/common.json";
 import esDoctor from "./locales/es/doctor.json";
 import esPrivacy from "./locales/es/privacyPolicy.json";
 import esProfile from "./locales/es/profile.json";
+import esSpecialties from "./locales/es/specialties.json";
 import esTeleconsultation from "./locales/es/teleconsultation.json";
 import esTerms from "./locales/es/terms.json";
 
@@ -39,6 +42,7 @@ const createResources = (lang: any) => ({
   appointments: lang.appointments,
   teleconsultation: lang.teleconsultation,
   profile: lang.profile,
+  specialties: lang.specialties,
 });
 
 const resources = {
@@ -51,6 +55,7 @@ const resources = {
     appointments: ptAppointments,
     teleconsultation: ptTeleconsultation,
     profile: ptProfile,
+    specialties: ptSpecialties,
   }),
   en: createResources({
     common: enCommon,
@@ -61,6 +66,7 @@ const resources = {
     appointments: enAppointments,
     teleconsultation: enTeleconsultation,
     profile: enProfile,
+    specialties: enSpecialties,
   }),
   es: createResources({
     common: esCommon,
@@ -71,6 +77,7 @@ const resources = {
     appointments: esAppointments,
     teleconsultation: esTeleconsultation,
     profile: esProfile,
+    specialties: esSpecialties,
   }),
 };
 

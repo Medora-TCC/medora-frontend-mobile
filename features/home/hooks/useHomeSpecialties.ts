@@ -38,10 +38,10 @@ export const useHomeSpecialties = () => {
                 .filter(({ name }) => !doctorCount || doctorCount.has(name))
                 // A API devolve em ordem alfabética; a home mostra primeiro as que têm mais médicos
                 .sort((a, b) => (doctorCount?.get(b.name) ?? 0) - (doctorCount?.get(a.name) ?? 0))
-                .map(({ id, name }) => ({
+                .map(({ id, key, name }) => ({
                     key: String(id),
                     title: name,
-                    icon: (color: string) => createElement(specialtyIcon(name), { size: 20, color }),
+                    icon: (color: string) => createElement(specialtyIcon(key.replace(/_/g, " ")), { size: 20, color }),
                     onPress: () => router.navigate({ pathname: "/(tabs)/find", params: { specialty: name } }),
                 })),
         [data, doctorCount],
