@@ -11,8 +11,14 @@ const PHOTO_SIZE = 512;
 // o servidor limpa de novo por garantia
 const prepare = async (uri: string) => {
   const image = await ImageManipulator.manipulate(uri).resize({ width: PHOTO_SIZE }).renderAsync();
-  const result = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.8 });
-  return result.uri;
+  return image.saveAsync({ format: SaveFormat.JPEG, compress: 0.8, base64: Platform.OS !== "web" });
+};
+
+const base64ToBytes = (base64: string) => {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
 };
 
 export async function uploadMyPhoto(uri: string): Promise<void> {
@@ -20,10 +26,12 @@ export async function uploadMyPhoto(uri: string): Promise<void> {
   const form = new FormData();
 
   if (Platform.OS === "web") {
-    form.append("file", await (await fetch(clean)).blob(), "foto.jpg");
+    form.append("file", await (await fetch(clean.uri)).blob(), "foto.jpg");
   } else {
-    // no React Native o FormData aceita o arquivo pelo endereço local
-    form.append("file", { uri: clean, name: "foto.jpg", type: "image/jpeg" } as unknown as Blob);
+    // O fetch do Expo (SDK 52+) não aceita o arquivo pelo endereço local ({ uri, name, type }, o jeito antigo
+    // do React Native): a parte precisa entregar os bytes. A foto já reduzida tem poucos KB.
+    const bytes = base64ToBytes(clean.base64 ?? "");
+    form.append("file", { name: "foto.jpg", type: "image/jpeg", bytes: async () => bytes } as unknown as Blob);
   }
 
   await request<void>(PHOTO_PATH, { method: "PUT", body: form, timeoutMs: 30_000 });
