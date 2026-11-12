@@ -40,7 +40,9 @@ export const ProfilePatientScreen = () => {
 
   const savePhoto = async (uri: string | undefined) => {
     try {
+      if (__DEV__) console.log("[foto]", uri ? "enviando" : "removendo");
       await setPhoto(uri);
+      if (__DEV__) console.log("[foto] salva");
     } catch (error) {
       if (__DEV__) console.warn("[foto] falha ao salvar", error);
       // recusa do servidor (formato, tamanho) vem com o motivo; o resto costuma ser rede

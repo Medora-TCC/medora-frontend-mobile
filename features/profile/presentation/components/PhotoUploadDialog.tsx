@@ -26,40 +26,47 @@ export const PhotoUploadDialog = ({
 }: PhotoUploadDialogProps) => {
   const { t } = useTranslation("profile");
 
-  const pickFromLibrary = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) {
-      Alert.alert(t("photoDialog.permissionDenied"), t("photoDialog.permissionLibrary"));
-      return;
-    }
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ["images"],
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.8,
-    });
-    if (!result.canceled && result.assets[0]) {
-      onPicked(result.assets[0].uri);
-      onClose();
+  // No Android a galeria e a câmera abrem por cima do app; com o diálogo (um Modal) ainda aberto, a foto
+  // escolhida pode se perder na volta. Por isso o diálogo fecha antes, e qualquer falha vira aviso na tela.
+  const pick = async (source: "library" | "camera") => {
+    onClose();
+    await new Promise((resolve) => setTimeout(resolve, 350));
+
+    try {
+      const perm =
+        source === "library"
+          ? await ImagePicker.requestMediaLibraryPermissionsAsync()
+          : await ImagePicker.requestCameraPermissionsAsync();
+
+      if (!perm.granted) {
+        Alert.alert(
+          t("photoDialog.permissionDenied"),
+          t(source === "library" ? "photoDialog.permissionLibrary" : "photoDialog.permissionCamera"),
+        );
+        return;
+      }
+
+      const options: ImagePicker.ImagePickerOptions = {
+        mediaTypes: ["images"],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.8,
+      };
+      const result =
+        source === "library"
+          ? await ImagePicker.launchImageLibraryAsync(options)
+          : await ImagePicker.launchCameraAsync(options);
+
+      if (__DEV__) console.log("[foto] seletor", source, result.canceled ? "cancelado" : "escolheu");
+      if (!result.canceled && result.assets[0]) onPicked(result.assets[0].uri);
+    } catch (error) {
+      if (__DEV__) console.warn("[foto] falha ao abrir o seletor", error);
+      Alert.alert(t("photoDialog.errorTitle"), t("photoDialog.errorMessage"));
     }
   };
 
-  const takePhoto = async () => {
-    const perm = await ImagePicker.requestCameraPermissionsAsync();
-    if (!perm.granted) {
-      Alert.alert(t("photoDialog.permissionDenied"), t("photoDialog.permissionCamera"));
-      return;
-    }
-    const result = await ImagePicker.launchCameraAsync({
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.8,
-    });
-    if (!result.canceled && result.assets[0]) {
-      onPicked(result.assets[0].uri);
-      onClose();
-    }
-  };
+  const pickFromLibrary = () => pick("library");
+  const takePhoto = () => pick("camera");
 
   const handleRemove = () => {
     onRemove?.();
