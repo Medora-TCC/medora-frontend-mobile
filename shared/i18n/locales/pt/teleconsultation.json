@@ -22,6 +22,7 @@
     "version": "Versão {{version}} do termo",
     "agreeCare": "Autorizo ser atendido(a) por teleconsulta e a transmissão das minhas imagens e dados durante o atendimento, conforme o termo.",
     "agreeData": "Autorizo o tratamento dos meus dados pessoais de saúde para as finalidades descritas na seção 7.",
+    "agreeHint": "Marque as duas autorizações no fim do termo para continuar.",
     "accept": "Aceitar e entrar",
     "decline": "Recusar",
     "acceptError": "Não foi possível registrar o aceite. Tente novamente.",
