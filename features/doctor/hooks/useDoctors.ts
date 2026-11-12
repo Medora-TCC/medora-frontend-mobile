@@ -1,5 +1,5 @@
 import { useFocusEffect } from "expo-router";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { listDoctors } from "../api/doctors";
 import { listFavoriteDoctorIds, setFavorite } from "../api/favorites";
@@ -63,8 +63,11 @@ export const useDoctors = () => {
     load();
   }, [load]);
 
+  // o toggle lê a lista atual sem ser recriado a cada mudança; a ref é atualizada depois do render
   const doctorsRef = useRef(doctors);
-  doctorsRef.current = doctors;
+  useEffect(() => {
+    doctorsRef.current = doctors;
+  }, [doctors]);
 
   // muda na hora e desfaz se o servidor recusar
   const toggleFavorite = useCallback((doctorId: string) => {
