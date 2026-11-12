@@ -9,6 +9,10 @@
       "title": "Encontre seu médico",
       "description": "Busque por nome ou especialidade e filtre por teleconsulta ou presencial."
     },
+    "verification": {
+      "title": "Médico verificado",
+      "description": "O selo verde mostra que o CRM e o RQE foram conferidos no conselho, com a data da última conferência."
+    },
     "book": {
       "title": "Agende em minutos",
       "description": "No perfil do médico, toque em Agendar consulta e escolha o tipo, o dia e o horário."

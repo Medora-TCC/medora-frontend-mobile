@@ -4,7 +4,7 @@ import { ImageSourcePropType } from "react-native";
 export type HighlightArea = { top: number; left: number; width: number; height: number };
 
 export type OnboardingSlide = {
-  key: "find" | "book" | "teleconsultation" | "appointments";
+  key: "find" | "verification" | "book" | "teleconsultation" | "appointments";
   image: ImageSourcePropType;
   highlight: HighlightArea;
 };
@@ -17,6 +17,12 @@ export const ONBOARDING_SLIDES: OnboardingSlide[] = [
     key: "find",
     image: require("@/assets/images/onboarding/find.jpg"),
     highlight: { top: 0.121, left: 0.035, width: 0.93, height: 0.056 },
+  },
+  {
+    // perfil do médico: selo de verificação do CRM/RQE com a data
+    key: "verification",
+    image: require("@/assets/images/onboarding/verification.jpg"),
+    highlight: { top: 0.194, left: 0.29, width: 0.545, height: 0.025 },
   },
   {
     // perfil do médico: botão Agendar consulta
