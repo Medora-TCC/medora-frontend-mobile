@@ -177,5 +177,10 @@
       "failed": "Falhou"
     },
     "installments": "{{count}}x"
+  },
+  "guest": {
+    "title": "Seu perfil",
+    "description": "Faça login para ver seu perfil e acessar seus dados.",
+    "login": "Fazer login"
   }
 }

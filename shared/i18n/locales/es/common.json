@@ -83,6 +83,7 @@
     "failed": {
       "title": "Pago no aprobado",
       "description": "El pago de la consulta con {{doctor}} no fue aprobado. Prueba con otra tarjeta."
-    }
+    },
+    "emptyHint": "Cuando llegue algo nuevo, aparecerá aquí."
   }
 }

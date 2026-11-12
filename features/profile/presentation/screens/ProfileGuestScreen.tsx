@@ -4,11 +4,13 @@ import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
 import UserRound from "lucide-react-native/icons/user-round";
+import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 
 export const ProfileGuestScreen = () => {
   const theme = useTheme();
   const router = useRouter();
+  const { t } = useTranslation("profile");
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
@@ -24,18 +26,18 @@ export const ProfileGuestScreen = () => {
           className="mt-4 text-2xl text-center"
           style={{ color: theme.textPrimary, fontFamily: fonts.heading }}
         >
-          Seu perfil
+          {t("guest.title")}
         </Text>
 
         <Text
           className="mt-2 text-sm text-center"
           style={{ color: theme.textSecondary, fontFamily: fonts.body }}
         >
-          Faca login para ver seu perfil e acessar seus dados.
+          {t("guest.description")}
         </Text>
 
         <View className="mt-6 w-full">
-          <Button title="Fazer login" onPress={() => router.replace("/login")} />
+          <Button title={t("guest.login")} onPress={() => router.replace("/login")} />
         </View>
       </View>
 

@@ -72,7 +72,7 @@ export const NotificationModal = ({ visible, notifications, onClose }: Notificat
                             {t("notifications.empty")}
                         </Text>
                         <Text className="mt-1 text-sm" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
-                            Quando algo novo chegar, vai aparecer aqui.
+                            {t("notifications.emptyHint")}
                         </Text>
                     </View>
                 }
