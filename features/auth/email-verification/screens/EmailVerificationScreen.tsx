@@ -1,3 +1,4 @@
+import { KeyboardScroll } from "@/shared/components/KeyboardScroll";
 import { forgotPassword, type ResetCodeProblem } from "@/features/auth/api/password";
 import {
   resendVerificationEmail,
@@ -131,9 +132,10 @@ export const EmailVerificationScreen = () => {
   };
 
   return (
-    <View
-      className="flex-1 px-4 pb-6"
+    <KeyboardScroll
+      centered
       style={{ backgroundColor: theme.surfaceAlt }}
+      contentContainerStyle={{ paddingHorizontal: 16 }}
     >
       <Pressable
         accessibilityRole="button"
@@ -220,6 +222,6 @@ export const EmailVerificationScreen = () => {
           variant="outline"
         />
       </View>
-    </View>
+    </KeyboardScroll>
   );
 };

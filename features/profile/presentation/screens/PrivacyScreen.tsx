@@ -4,11 +4,13 @@ import { useRouter } from "expo-router";
 import ChevronRight from "lucide-react-native/icons/chevron-right";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
 
 export const PrivacyScreen = () => {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t } = useTranslation("profile");
   return (
@@ -17,7 +19,7 @@ export const PrivacyScreen = () => {
 
       <ScrollView
         className="flex-1 px-4 pt-4"
-        contentContainerStyle={{ paddingBottom: 24 }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
       >
         <ProfileSectionCard title={t("privacy.security.title")}>
           <DocumentRow

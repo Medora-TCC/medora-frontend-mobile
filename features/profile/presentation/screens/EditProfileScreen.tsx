@@ -9,6 +9,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { updateProfileErrorMessage } from "../../api/profile";
 import { usePatient } from "../../state/PatientProvider";
 import { Patient } from "../../types/patient";
@@ -42,6 +43,7 @@ export const EditProfileScreen = () => {
 
 const EditProfileForm = ({ patient }: { patient: Patient }) => {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t } = useTranslation("profile");
   const { updatePatient } = usePatient();
@@ -85,7 +87,7 @@ const EditProfileForm = ({ patient }: { patient: Patient }) => {
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
       <ScreenHeader title={t("edit.title")} />
 
-      <KeyboardScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32 }}>
+      <KeyboardScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: insets.bottom + 32 }}>
         <ProfileSectionCard title={t("profile.sections.personalData.title")}>
           <FormField label={t("edit.name")} error={nameError} required>
             <Input value={name} onChangeText={setName} autoCapitalize="words" error={!!nameError} maxLength={200} />

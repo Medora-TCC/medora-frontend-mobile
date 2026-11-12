@@ -11,6 +11,7 @@ import AlertTriangle from "lucide-react-native/icons/triangle-alert";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, ScrollView, Share, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
 
@@ -22,6 +23,7 @@ type Step = "intro" | "verify" | "codes";
 
 export const RecoveryCodesScreen = () => {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t } = useTranslation("profile");
 
@@ -94,7 +96,7 @@ export const RecoveryCodesScreen = () => {
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
       <ScreenHeader title={t("recoveryCodes.title")} />
 
-      <ScrollView className="flex-1 px-4 pt-4" contentContainerStyle={{ paddingBottom: 24 }}>
+      <ScrollView className="flex-1 px-4 pt-4" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
         {step === "intro" && (
           <ProfileSectionCard title={t("recoveryCodes.intro.title")}>
             <Text

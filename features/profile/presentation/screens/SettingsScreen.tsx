@@ -5,6 +5,7 @@ import ChevronRight from "lucide-react-native/icons/chevron-right";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePatient } from "../../state/PatientProvider";
 import { OptionPickerDialog } from "../components/OptionPickerDialog";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
@@ -23,6 +24,7 @@ const THEME_MODES: ThemeMode[] = ["system", "light", "dark"];
 
 export const SettingsScreen = () => {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t, i18n } = useTranslation("profile");
 
@@ -41,7 +43,7 @@ export const SettingsScreen = () => {
 
       <ScrollView
         className="flex-1 px-4 pt-4"
-        contentContainerStyle={{ paddingBottom: 24 }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
       >
         <ProfileSectionCard title={t("settings.sections.appearance.title")}>
           <SelectRow

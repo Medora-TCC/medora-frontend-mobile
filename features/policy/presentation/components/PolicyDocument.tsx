@@ -5,6 +5,7 @@ import { fonts } from "@/shared/theme/constants/fonts";
 import { LucideIcon } from "lucide-react-native";
 import { ReactNode } from "react";
 import { ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 // O texto vem do i18n como objeto: { title, ...parágrafos, listas e subseções }
 type DocumentNode = string | string[] | { title?: string; [key: string]: DocumentNode | undefined };
@@ -32,6 +33,7 @@ const withoutNumber = (title: string) => title.replace(/^\d+(\.\d+)*\.?\s+/, "")
 
 export const PolicyDocument = ({ title, icon: Icon, lastUpdated, translationNotice, sections, onLinkPress }: Props) => {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
 
   const renderText = (text: string, key: string) => {
     const parts = text.split(/<link>(.*?)<\/link>/);
@@ -86,7 +88,7 @@ export const PolicyDocument = ({ title, icon: Icon, lastUpdated, translationNoti
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
       <ScreenHeader title={title} />
 
-      <ScrollView className="flex-1 px-4 pt-4" contentContainerStyle={{ paddingBottom: 32 }}>
+      <ScrollView className="flex-1 px-4 pt-4" contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
         <View className="mb-4 items-center rounded-2xl border p-5" style={{ backgroundColor: theme.surface, borderColor: theme.border }}>
           <View className="h-12 w-12 items-center justify-center rounded-full" style={{ backgroundColor: theme.primarySubtle }}>
             <Icon size={22} color={theme.primary} />
