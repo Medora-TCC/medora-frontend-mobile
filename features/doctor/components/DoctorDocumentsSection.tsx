@@ -1,6 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import FileBadge from "lucide-react-native/icons/file-badge";
+import { useSpecialtyLabel } from "@/features/doctor/utils/specialtyLabel";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { DoctorProfile } from "../types/doctor";
@@ -10,13 +11,14 @@ import { DoctorProfileSection } from "./DoctorProfileSection";
 export const DoctorDocumentsSection = ({ profile }: { profile?: DoctorProfile }) => {
   const theme = useTheme();
   const { t } = useTranslation("doctor");
+  const specialtyLabel = useSpecialtyLabel();
 
   const crm = profile?.crm;
   const rows = [
     ...(crm ? [{ label: `${crm.councilType}-${crm.state}`, value: crm.number }] : []),
     ...(profile?.specialties ?? [])
       .filter((s) => s.rqe)
-      .map((s) => ({ label: t("documents.rqe", { specialty: s.name }), value: s.rqe! })),
+      .map((s) => ({ label: t("documents.rqe", { specialty: specialtyLabel(s.name) }), value: s.rqe! })),
   ];
 
   if (rows.length === 0) return null;

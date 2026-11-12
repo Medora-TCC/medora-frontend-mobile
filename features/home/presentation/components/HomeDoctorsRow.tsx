@@ -4,6 +4,7 @@ import { Avatar } from "@/shared/components/Avatar";
 import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { useRouter } from "expo-router";
+import { joinSpecialties, useSpecialtyLabel } from "@/features/doctor/utils/specialtyLabel";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
@@ -18,6 +19,7 @@ export const HomeDoctorsRow = ({ title, doctors, detailOf }: HomeDoctorsRowProps
     const theme = useTheme();
     const router = useRouter();
     const { t } = useTranslation("common");
+    const specialtyLabel = useSpecialtyLabel();
 
     if (doctors.length === 0) return null;
 
@@ -53,7 +55,7 @@ export const HomeDoctorsRow = ({ title, doctors, detailOf }: HomeDoctorsRowProps
                                 numberOfLines={1}
                                 style={{ color: theme.textSecondary, fontFamily: fonts.body }}
                             >
-                                {doctor.specialty}
+                                {joinSpecialties(doctor.specialties, specialtyLabel)}
                             </Text>
 
                             {!!detail && (

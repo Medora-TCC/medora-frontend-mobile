@@ -3,6 +3,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { Input } from "@/shared/components/Input";
 import { Loading } from "@/shared/components/Loading";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useSpecialtyLabel } from "@/features/doctor/utils/specialtyLabel";
 import { useTranslation } from "react-i18next";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
@@ -28,6 +29,7 @@ const OPENS_SETTINGS: Record<LocationIssue, boolean> = {
 export const FindDoctorScreen = () => {
     const theme = useTheme();
     const { t } = useTranslation("doctor");
+    const specialtyLabel = useSpecialtyLabel();
     const router = useRouter();
     const params = useLocalSearchParams<{ specialty?: string }>();
 
@@ -68,7 +70,7 @@ export const FindDoctorScreen = () => {
         let result = doctors.filter((doctor) => {
             const matchesSearch =
                 doctor.name.toLowerCase().includes(search) ||
-                doctor.specialties.some((specialty) => specialty.toLowerCase().includes(search));
+                doctor.specialties.some((specialty) => specialtyLabel(specialty).toLowerCase().includes(search));
 
             const matchesSpecialty = !selectedSpecialty || doctor.specialties.includes(selectedSpecialty);
 
@@ -101,7 +103,7 @@ export const FindDoctorScreen = () => {
         }
 
         return result;
-    }, [doctors, searchText, selectedSpecialty, filterPresential, filterTeleconsultation, filterFavorites, sortBy]);
+    }, [doctors, searchText, selectedSpecialty, filterPresential, filterTeleconsultation, filterFavorites, sortBy, specialtyLabel]);
 
     const handleSelectDoctor = (doctor: Doctor) => {
         router.push({

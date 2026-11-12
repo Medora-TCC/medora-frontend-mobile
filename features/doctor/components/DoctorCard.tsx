@@ -7,6 +7,7 @@ import Heart from "lucide-react-native/icons/heart";
 import MapPin from "lucide-react-native/icons/map-pin";
 import Star from "lucide-react-native/icons/star";
 import Video from "lucide-react-native/icons/video";
+import { joinSpecialties, useSpecialtyLabel } from "@/features/doctor/utils/specialtyLabel";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
@@ -29,6 +30,7 @@ export const DoctorCard = ({
 }: DoctorCardProps) => {
     const theme = useTheme();
     const { t, i18n } = useTranslation("doctor");
+    const specialtyLabel = useSpecialtyLabel();
     const place = showDistance && doctor.distance != null ? `${doctor.distance} km` : doctor.location;
     const hasRating = doctor.ratingAverage != null;
 
@@ -78,7 +80,7 @@ export const DoctorCard = ({
                         }}
                         className="mb-2"
                     >
-                        {doctor.specialty}
+                        {joinSpecialties(doctor.specialties, specialtyLabel)}
                     </Text>
 
                     {/* Experience */}

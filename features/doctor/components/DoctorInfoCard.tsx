@@ -8,6 +8,7 @@ import Heart from "lucide-react-native/icons/heart";
 import MapPin from "lucide-react-native/icons/map-pin";
 import Star from "lucide-react-native/icons/star";
 import Users from "lucide-react-native/icons/users";
+import { joinSpecialties, useSpecialtyLabel } from "@/features/doctor/utils/specialtyLabel";
 import { useTranslation } from "react-i18next";
 import { Image, Pressable, Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
@@ -25,6 +26,7 @@ const PHOTO_SIZE = 96;
 export const DoctorInfoCard = ({ doctor, onSchedule, onToggleFavorite }: DoctorInfoCardProps) => {
     const theme = useTheme();
     const { t, i18n } = useTranslation("doctor");
+    const specialtyLabel = useSpecialtyLabel();
     const profile = doctor.profile;
     const crm = profile?.crm;
     const mainRqe = profile?.specialties.find((s) => s.rqe)?.rqe;
@@ -76,7 +78,7 @@ export const DoctorInfoCard = ({ doctor, onSchedule, onToggleFavorite }: DoctorI
 
                     {!!doctor.specialty && (
                         <Text className="mt-0.5" style={{ color: theme.primary, fontFamily: fonts.bodySemiBold, fontSize: 13 }}>
-                            {doctor.specialty}
+                            {joinSpecialties(doctor.specialties, specialtyLabel)}
                         </Text>
                     )}
                     {!!registry && (
