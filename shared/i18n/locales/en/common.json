@@ -84,6 +84,7 @@
       "title": "Payment not approved",
       "description": "The payment for the appointment with {{doctor}} was not approved. Try another card."
     },
-    "emptyHint": "When something new arrives, it will show up here."
+    "emptyHint": "When something new arrives, it will show up here.",
+    "channel": "Appointments and payments"
   }
 }

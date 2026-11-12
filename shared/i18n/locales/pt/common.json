@@ -84,6 +84,7 @@
       "title": "Pagamento não aprovado",
       "description": "O pagamento da consulta com {{doctor}} não foi aprovado. Tente outro cartão."
     },
-    "emptyHint": "Quando algo novo chegar, vai aparecer aqui."
+    "emptyHint": "Quando algo novo chegar, vai aparecer aqui.",
+    "channel": "Consultas e pagamentos"
   }
 }

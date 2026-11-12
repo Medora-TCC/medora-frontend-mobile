@@ -28,7 +28,7 @@ export const DoctorCard = ({
     showDistance = false,
 }: DoctorCardProps) => {
     const theme = useTheme();
-    const { t } = useTranslation("doctor");
+    const { t, i18n } = useTranslation("doctor");
     const place = showDistance && doctor.distance != null ? `${doctor.distance} km` : doctor.location;
     const hasRating = doctor.ratingAverage != null;
 
@@ -120,14 +120,14 @@ export const DoctorCard = ({
                                 <View
                                     className="flex-row items-center gap-1"
                                     accessible
-                                    accessibilityLabel={t("search.card.ratingA11y", { rating: formatRating(doctor.ratingAverage!), count: doctor.ratingCount })}
+                                    accessibilityLabel={t("search.card.ratingA11y", { rating: formatRating(doctor.ratingAverage!, i18n.language), count: doctor.ratingCount })}
                                 >
                                     <Star size={12} color={theme.warning} fill={theme.warning} />
                                     <Text style={{ color: theme.textPrimary, fontFamily: fonts.body, fontSize: 12 }}>
-                                        {formatRating(doctor.ratingAverage!)}
+                                        {formatRating(doctor.ratingAverage!, i18n.language)}
                                     </Text>
                                     <Text style={{ color: theme.textSecondary, fontFamily: fonts.body, fontSize: 11 }}>
-                                        ({doctor.ratingCount.toLocaleString("pt-BR")})
+                                        ({doctor.ratingCount.toLocaleString(i18n.language)})
                                     </Text>
                                 </View>
                             )}
