@@ -4,6 +4,7 @@ import { Button } from "@/shared/components/Button";
 import { fonts } from "@/shared/theme/constants/fonts";
 import CalendarDays from "lucide-react-native/icons/calendar-days";
 import Clock from "lucide-react-native/icons/clock";
+import MapPin from "lucide-react-native/icons/map-pin";
 import Video from "lucide-react-native/icons/video";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
@@ -57,7 +58,8 @@ export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate, onPa
             >
               {appointment.doctorName}
             </Text>
-            {isOnline && (
+            {/* tipo da consulta sempre à vista, também no histórico */}
+            {isOnline ? (
               <View
                 className="flex-row items-center gap-1 px-2 rounded-sm"
                 style={{ backgroundColor: theme.accentSubtle, height: 24 }}
@@ -68,6 +70,19 @@ export const AppointmentCard = ({ appointment, onPress, onJoinRoom, onRate, onPa
                   style={{ color: theme.accentText, fontFamily: fonts.bodySemiBold }}
                 >
                   {t("myAppointments.card.online")}
+                </Text>
+              </View>
+            ) : (
+              <View
+                className="flex-row items-center gap-1 px-2 rounded-sm"
+                style={{ backgroundColor: theme.surfaceRaised, height: 24 }}
+              >
+                <MapPin size={12} color={theme.textSecondary} />
+                <Text
+                  className="text-xs"
+                  style={{ color: theme.textSecondary, fontFamily: fonts.bodySemiBold }}
+                >
+                  {t("myAppointments.card.inPerson")}
                 </Text>
               </View>
             )}
