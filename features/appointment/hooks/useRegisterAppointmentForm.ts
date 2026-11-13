@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
   validatePayment,
@@ -71,6 +71,9 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
   const [availability, setAvailability] = useState<DayAvailability[]>([]);
   const [availabilityStatus, setAvailabilityStatus] = useState<AvailabilityStatus>("loading");
   const [reloadKey, setReloadKey] = useState(0);
+  // puxar para atualizar: os horários continuam na tela enquanto a lista nova chega
+  const [refreshingAvailability, setRefreshingAvailability] = useState(false);
+  const pulling = useRef(false);
 
   const { consultationType } = schedule;
 
@@ -84,7 +87,7 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
 
     const today = new Date();
 
-    setAvailabilityStatus("loading");
+    if (!pulling.current) setAvailabilityStatus("loading");
 
     getAvailabilityRange(
       doctorId,
@@ -102,7 +105,13 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
         setAvailabilityStatus("ready");
       })
       .catch(() => {
-        if (active) setAvailabilityStatus("error");
+        // falhou ao puxar: fica a lista que já estava na tela
+        if (active && !pulling.current) setAvailabilityStatus("error");
+      })
+      .finally(() => {
+        if (!active) return;
+        pulling.current = false;
+        setRefreshingAvailability(false);
       });
 
     return () => {
@@ -111,6 +120,12 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
   }, [doctorId, consultationType, reloadKey]);
 
   const reloadAvailability = useCallback(() => setReloadKey((key) => key + 1), []);
+
+  const refreshAvailability = useCallback(() => {
+    pulling.current = true;
+    setRefreshingAvailability(true);
+    setReloadKey((key) => key + 1);
+  }, []);
 
   const validateCurrentStep = (stepKey: "schedule" | "payment" | "confirmation") => {
     if (stepKey === "schedule") {
@@ -149,6 +164,8 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
     prevStep,
     goToStep,
     reloadAvailability,
+    refreshAvailability,
+    refreshingAvailability,
 
     validateCurrentStep,
   };

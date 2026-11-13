@@ -7,7 +7,7 @@ import { ScreenFooter } from "@/shared/components/ScreenFooter";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, RefreshControl, Text, View } from "react-native";
 
 import { fonts } from "@/shared/theme/constants/fonts";
 
@@ -61,6 +61,8 @@ export const RegisterAppointmentScreen = () => {
     prevStep,
     goToStep,
     reloadAvailability,
+    refreshAvailability,
+    refreshingAvailability,
     validateCurrentStep,
   } = useRegisterAppointmentForm(t, doctorId);
 
@@ -208,6 +210,17 @@ export const RegisterAppointmentScreen = () => {
       <KeyboardScroll
         style={{ backgroundColor: theme.surface }}
         contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24 }}
+        // só na escolha do horário: busca de novo os horários livres do médico
+        refreshControl={
+          currentStepKey === "schedule" ? (
+            <RefreshControl
+              refreshing={refreshingAvailability}
+              onRefresh={refreshAvailability}
+              tintColor={theme.primary}
+              colors={[theme.primary]}
+            />
+          ) : undefined
+        }
       >
         {currentStepKey === "schedule" && (
           <StepSchedule
