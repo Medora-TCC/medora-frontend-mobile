@@ -1,5 +1,6 @@
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { AuthProvider } from "@/features/auth/state/AuthProvider";
+import { usePushNotifications } from "@/features/notifications/usePushNotifications";
 import { PatientProvider } from "@/features/profile/state/PatientProvider";
 import { SplashScreen } from "@/features/splash/presentation/screens/SplashScreen";
 import { useSessionTimeout } from "@/shared/auth/useSessionTimeout";
@@ -24,6 +25,7 @@ import { ThemeProvider, useTheme } from "../providers/ThemeProvider";
 
 function SessionTimeoutShell({ children }: Readonly<{ children: React.ReactNode }>) {
   const { isAuthenticated, signOut } = useAuth();
+  usePushNotifications();
 
   const { touch } = useSessionTimeout(async () => {
     if (!isAuthenticated) return;
@@ -92,10 +94,11 @@ export default function RootLayout() {
                 <SessionTimeoutShell>
                   <NavigationTheme>
                     <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }}>
-                      {/* perfil do médico sobe como folha por cima da tela anterior, que fica visível atrás */}
+                      {/* perfil do médico sobe como folha por cima da tela anterior, que fica visível atrás;
+                          a própria tela anima a subida e o fundo escurecendo */}
                       <Stack.Screen
                         name="(doctor)"
-                        options={{ presentation: "transparentModal", animation: "slide_from_bottom", contentStyle: { backgroundColor: "transparent" } }}
+                        options={{ presentation: "transparentModal", animation: "none", contentStyle: { backgroundColor: "transparent" } }}
                       />
                     </Stack>
                   </NavigationTheme>

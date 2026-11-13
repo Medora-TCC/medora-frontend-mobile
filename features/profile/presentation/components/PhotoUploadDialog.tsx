@@ -87,6 +87,7 @@ export const PhotoUploadDialog = ({
             danger
           />
         )}
+        <PrivacyNote text={t("photoDialog.privacy")} />
       </View>
     </Dialog>
   );
@@ -117,5 +118,15 @@ const PhotoOption = ({ Icon, label, onPress, danger }: PhotoOptionProps) => {
         {label}
       </Text>
     </Pressable>
+  );
+};
+
+const PrivacyNote = ({ text }: { text: string }) => {
+  const theme = useTheme();
+
+  return (
+    <Text className="mt-1 text-xs" style={{ color: theme.textMuted, fontFamily: fonts.body }}>
+      {text}
+    </Text>
   );
 };

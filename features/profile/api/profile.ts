@@ -12,6 +12,7 @@ interface PatientProfileOutput {
   phone: string;
   phone2: string | null;
   memberSince: string;
+  hasPhoto?: boolean;
 }
 
 type ProblemDetails = { detail?: string; Erros?: string[] };
@@ -29,6 +30,7 @@ const toPatient = (output: PatientProfileOutput): Patient => {
     birthDate: `${day}/${month}/${year}`,
     phone: output.phone,
     phone2: output.phone2 ?? undefined,
+    hasPhoto: output.hasPhoto ?? false,
     memberSince: `${String(since.getMonth() + 1).padStart(2, "0")}/${since.getFullYear()}`,
   };
 };

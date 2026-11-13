@@ -1,5 +1,6 @@
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useState } from "react";
+import { deleteMyPhoto, myPhotoSource, PhotoSource, uploadMyPhoto } from "../api/photo";
 import { getMyProfile, updateMyProfile } from "../api/profile";
 import { Patient, PatientProfileChanges } from "../types/patient";
 
@@ -11,7 +12,10 @@ type PatientContextValue = {
   status: PatientStatus;
   reload: () => Promise<void>;
   updatePatient: (changes: PatientProfileChanges) => Promise<void>;
-  setPhoto: (uri: string | undefined) => void;
+  // foto salva no servidor; vazio quando o paciente não tem
+  photo: PhotoSource | undefined;
+  // envia (uri) ou apaga (undefined) a foto; lança se o servidor recusar
+  setPhoto: (uri: string | undefined) => Promise<void>;
   resetPatient: () => void;
 };
 
@@ -21,14 +25,15 @@ export const PatientProvider = ({ children }: PropsWithChildren) => {
   const { isAuthenticated } = useAuth();
   const [patient, setPatient] = useState<Patient | null>(null);
   const [status, setStatus] = useState<PatientStatus>("idle");
+  // muda a cada envio, para a imagem nova não vir do cache
+  const [photoVersion, setPhotoVersion] = useState(() => Date.now());
 
   const reload = useCallback(async () => {
     setStatus("loading");
 
     try {
       const profile = await getMyProfile();
-      // a foto ainda não vai para o servidor: preserva a que o paciente escolheu no aparelho
-      setPatient((prev) => ({ ...profile, avatarUri: prev?.avatarUri }));
+      setPatient(profile);
       setStatus("ready");
     } catch {
       setStatus("error");
@@ -51,12 +56,18 @@ export const PatientProvider = ({ children }: PropsWithChildren) => {
     setPatient((prev) => (prev ? { ...prev, ...changes } : prev));
   }, []);
 
-  const setPhoto = useCallback((uri: string | undefined) => {
-    setPatient((prev) => (prev ? { ...prev, avatarUri: uri } : prev));
+  const setPhoto = useCallback(async (uri: string | undefined) => {
+    if (uri) await uploadMyPhoto(uri);
+    else await deleteMyPhoto();
+
+    setPhotoVersion(Date.now());
+    setPatient((prev) => (prev ? { ...prev, hasPhoto: !!uri } : prev));
   }, []);
 
+  const photo = patient?.hasPhoto ? myPhotoSource(photoVersion) : undefined;
+
   return (
-    <PatientContext.Provider value={{ patient, status, reload, updatePatient, setPhoto, resetPatient }}>
+    <PatientContext.Provider value={{ patient, status, reload, updatePatient, photo, setPhoto, resetPatient }}>
       {children}
     </PatientContext.Provider>
   );

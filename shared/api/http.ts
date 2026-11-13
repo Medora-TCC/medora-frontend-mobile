@@ -114,6 +114,9 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
 
   const url = `${BASE_URL}${path}${params ? `?${params}` : ""}`;
 
+  // FormData (upload de arquivo) vai como está: o fetch monta o multipart com o boundary
+  const isForm = typeof FormData !== "undefined" && body instanceof FormData;
+
   const send = (bearer: string | null) =>
     fetchWithTimeout(
       url,
@@ -121,10 +124,10 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
         method,
         credentials: OMIT_COOKIES,
         headers: {
-          "Content-Type": "application/json",
+          ...(isForm ? {} : { "Content-Type": "application/json" }),
           ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}),
         },
-        body: body === undefined ? undefined : JSON.stringify(body),
+        body: body === undefined ? undefined : isForm ? (body as FormData) : JSON.stringify(body),
       },
       timeoutMs,
     );

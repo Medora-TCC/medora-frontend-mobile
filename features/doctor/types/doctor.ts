@@ -11,8 +11,9 @@ export type Doctor = {
     location: string;
     // "Cidade - UF" do consultório, para o topo do perfil
     city?: string;
-    // ainda não existem no backend: ficam vazios até haver onde salvar
+    // endereço da foto, quando o médico enviou uma
     image?: string;
+    // ainda não existe no backend
     yearsOfExperience?: number;
     isFavorite: boolean;
     totalConsultations?: number;

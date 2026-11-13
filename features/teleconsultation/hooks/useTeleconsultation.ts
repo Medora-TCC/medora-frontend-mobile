@@ -61,7 +61,6 @@ export const useTeleconsultation = ({
   }, [getAccessToken]);
 
   useEffect(() => {
-    console.log("[teleconsulta] effect", { enabled, meetingCode, isWebRTCAvailable });
     if (!enabled || !meetingCode) return;
     endedRef.current = false;
 
@@ -87,12 +86,9 @@ export const useTeleconsultation = ({
     const start = async () => {
       askingPermissionRef.current = true;
       try {
-        console.log("[tc] 1 permissões");
         if (!(await requestAndroidPermissions())) throw new Error("permissão negada");
 
-        console.log("[tc] 2 getUserMedia");
         const stream = await devices.getUserMedia({ audio: true, video: { facingMode: "user" } });
-        console.log("[tc] 3 stream ok");
 
         if (!active) {
           stream.getTracks().forEach((t) => t.stop());

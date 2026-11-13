@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "medora_frontend_mobile",
+    "name": "Medora",
     "slug": "medora_frontend_mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -85,7 +85,13 @@
         }
       ],
       "expo-image",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "color": "#2563EB"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

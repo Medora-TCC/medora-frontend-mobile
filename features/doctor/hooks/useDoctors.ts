@@ -2,6 +2,7 @@ import { useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
 
 import { listDoctors } from "../api/doctors";
+import { listFavoriteDoctorIds, setFavorite } from "../api/favorites";
 import { Doctor } from "../types/doctor";
 import { getUserLocation, LocationIssue, UserLocationResult } from "../utils/userLocation";
 
@@ -24,15 +25,18 @@ export const useDoctors = () => {
     try {
       location.current ??= getUserLocation();
       const { location: userLocation, issue } = await location.current;
-      const result = await listDoctors(userLocation);
+      // sem favoritos (falha ou sessão expirada) a busca continua funcionando
+      const [result, favorites] = await Promise.all([
+        listDoctors(userLocation),
+        listFavoriteDoctorIds().catch(() => null),
+      ]);
       if (id !== requestId.current) return;
       setHasLocation(userLocation !== undefined);
       lastIssue.current = issue;
       setLocationIssue(issue);
-      // favoritos ainda não existem no backend: preserva o que o usuário marcou nesta sessão
       setDoctors((previous) => {
-        const favorites = new Set(previous.filter((d) => d.isFavorite).map((d) => d.id));
-        return result.map((d) => ({ ...d, isFavorite: favorites.has(d.id) }));
+        const marked = favorites ?? new Set(previous.filter((d) => d.isFavorite).map((d) => d.id));
+        return result.map((d) => ({ ...d, isFavorite: marked.has(d.id) }));
       });
       setStatus("ready");
     } catch {
@@ -59,10 +63,19 @@ export const useDoctors = () => {
     load();
   }, [load]);
 
+  const doctorsRef = useRef(doctors);
+  doctorsRef.current = doctors;
+
+  // muda na hora e desfaz se o servidor recusar
   const toggleFavorite = useCallback((doctorId: string) => {
-    setDoctors((previous) =>
-      previous.map((d) => (d.id === doctorId ? { ...d, isFavorite: !d.isFavorite } : d)),
-    );
+    const current = doctorsRef.current.find((d) => d.id === doctorId);
+    if (!current) return;
+    const favorite = !current.isFavorite;
+    const apply = (value: boolean) =>
+      setDoctors((previous) => previous.map((d) => (d.id === doctorId ? { ...d, isFavorite: value } : d)));
+
+    apply(favorite);
+    setFavorite(doctorId, favorite).catch(() => apply(!favorite));
   }, []);
 
   return { doctors, status, hasLocation, locationIssue, reload, retryLocation, toggleFavorite };

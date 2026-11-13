@@ -1,6 +1,7 @@
 import { refreshSession, setSessionExpiredHandler } from "@/shared/api/http";
 import { readRefreshToken } from "@/shared/auth/secureTokenStorage";
 import { createContext, PropsWithChildren, useCallback, useEffect, useState } from "react";
+import { unregisterFromPush } from "@/features/notifications/push";
 import { logout as logoutRequest } from "../api/auth";
 
 export type AuthStatus = "loading" | "authenticated" | "unauthenticated";
@@ -44,6 +45,8 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 
   const signOut = useCallback(async () => {
     try {
+      // tira o celular do push antes de o token de acesso deixar de valer
+      await unregisterFromPush().catch(() => {});
       await logoutRequest();
     } finally {
       setStatus("unauthenticated");

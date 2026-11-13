@@ -15,7 +15,7 @@ import LogOut from "lucide-react-native/icons/log-out";
 import Settings from "lucide-react-native/icons/settings";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { usePatient } from "../../state/PatientProvider";
 import { MenuRow } from "../components/MenuRow";
 import { PhotoUploadDialog } from "../components/PhotoUploadDialog";
@@ -28,7 +28,7 @@ export const ProfilePatientScreen = () => {
   const theme = useTheme();
   const router = useRouter();
   const { t } = useTranslation("profile");
-  const { patient, status, reload, setPhoto, resetPatient } = usePatient();
+  const { patient, status, reload, photo, setPhoto, resetPatient } = usePatient();
   const { signOut } = useAuth();
 
   const [logoutOpen, setLogoutOpen] = useState(false);
@@ -36,6 +36,14 @@ export const ProfilePatientScreen = () => {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleEdit = () => router.push("/(profile)/edit");
+
+  const savePhoto = async (uri: string | undefined) => {
+    try {
+      await setPhoto(uri);
+    } catch {
+      Alert.alert(t("photoDialog.errorTitle"), t("photoDialog.errorMessage"));
+    }
+  };
 
   const handleLogoutConfirm = async () => {
     if (isLoggingOut) return;
@@ -65,7 +73,7 @@ export const ProfilePatientScreen = () => {
             <ProfileHeroCard
               name={patient.socialName ?? patient.name}
               email={patient.email}
-              avatarUri={patient.avatarUri}
+              photo={photo}
               memberSinceLabel={t("profile.memberSince", { date: patient.memberSince })}
               onChangePhoto={() => setPhotoOpen(true)}
             />
@@ -162,9 +170,9 @@ export const ProfilePatientScreen = () => {
       <PhotoUploadDialog
         visible={photoOpen}
         onClose={() => setPhotoOpen(false)}
-        onPicked={setPhoto}
-        onRemove={() => setPhoto(undefined)}
-        hasPhoto={!!patient?.avatarUri}
+        onPicked={(uri) => savePhoto(uri)}
+        onRemove={() => savePhoto(undefined)}
+        hasPhoto={!!patient?.hasPhoto}
       />
 
       <Dialog

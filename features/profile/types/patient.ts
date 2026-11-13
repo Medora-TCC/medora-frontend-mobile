@@ -3,7 +3,7 @@ export type Patient = {
   name: string;
   socialName?: string;
   email: string;
-  avatarUri?: string;
+  hasPhoto: boolean;
   // "MM/yyyy"
   memberSince: string;
   // só dígitos; estrangeiro pode não ter

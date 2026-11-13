@@ -138,6 +138,14 @@
         "refunded": "Revisamos tu reporte: el valor de la consulta fue devuelto a tu tarjeta.",
         "released": "Revisamos tu reporte y no encontramos fallas en la consulta."
       },
+      "issueBlocked": {
+        "inPerson": "El reporte por la app es solo para teleconsultas.",
+        "notConfirmed": "Solo puedes reportar un problema en una consulta confirmada y pagada.",
+        "notStarted": "Podrás reportar un problema a partir del horario de la consulta.",
+        "expired": "El plazo para reportar por la app es de 7 días después de la consulta.",
+        "alreadyReported": "Ya reportaste un problema en esta consulta.",
+        "email": "Si lo necesitas, envía un correo a {{email}}."
+      },
       "title": "Detalles de la cita",
       "viewProfile": "Ver perfil",
       "notFound": "Cita no encontrada",

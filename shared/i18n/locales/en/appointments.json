@@ -138,6 +138,14 @@
         "refunded": "We reviewed your report: the consultation amount was refunded to your card.",
         "released": "We reviewed your report and found no failure in the consultation."
       },
+      "issueBlocked": {
+        "inPerson": "Reporting through the app is only for telemedicine appointments.",
+        "notConfirmed": "You can only report a problem on a confirmed and paid appointment.",
+        "notStarted": "You can report a problem once the appointment time arrives.",
+        "expired": "Problems can be reported through the app up to 7 days after the appointment.",
+        "alreadyReported": "You have already reported a problem for this appointment.",
+        "email": "If you need help, email {{email}}."
+      },
       "title": "Appointment details",
       "viewProfile": "View profile",
       "notFound": "Appointment not found",

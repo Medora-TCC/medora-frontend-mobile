@@ -11,7 +11,7 @@ import Clock from "lucide-react-native/icons/clock";
 import FileText from "lucide-react-native/icons/file-text";
 import MapPin from "lucide-react-native/icons/map-pin";
 import Video from "lucide-react-native/icons/video";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { CancelAppointmentDialog } from "../components/CancelAppointmentDialog";
@@ -25,7 +25,15 @@ import { useRateDoctor } from "../hooks/useRateDoctor";
 import { useReportIssue } from "../hooks/useReportIssue";
 import { ConsultationType } from "../types/appointment";
 import { useNow } from "../hooks/useNow";
-import { AppointmentStatus, canReportIssue, isPayableStatus, isRoomOpen, isRoomPending } from "../types/myAppointment";
+import {
+  AppointmentStatus,
+  SUPPORT_EMAIL,
+  canReportIssue,
+  isPayableStatus,
+  isRoomOpen,
+  isRoomPending,
+  issueBlockReason,
+} from "../types/myAppointment";
 
 export const AppointmentDetailScreen = () => {
   const theme = useTheme();
@@ -45,6 +53,8 @@ export const AppointmentDetailScreen = () => {
   // o relato vem do servidor: depois de reabrir o app, o paciente vê o andamento em vez do botão
   const isTeleconsultation = found?.consultationType === ConsultationType.TELEMEDICINE;
   const issueFlow = useReportIssue(t, found?.id, !!found && isTeleconsultation && canReportIssue(found, Number.POSITIVE_INFINITY));
+  // o botão de relatar fica sempre ativo; quando não dá, ao tocar aparece o motivo e o e-mail de suporte
+  const [showIssueBlock, setShowIssueBlock] = useState(false);
 
   if (!appointment && status === "loading") {
     return (
@@ -90,7 +100,11 @@ export const AppointmentDetailScreen = () => {
   const canPay = isOnline && isPayableStatus(appointment.status);
   const canRate = appointment.status === AppointmentStatus.Completed;
   const issue = issueFlow.issue;
-  const canReport = isOnline && issueFlow.loaded && !issue && canReportIssue(appointment);
+  const issueBlock = issue ? "alreadyReported" : issueBlockReason(appointment, isOnline, now);
+  const handleReportIssue = () => {
+    if (issueBlock) setShowIssueBlock(true);
+    else issueFlow.open(appointment);
+  };
   const issueStatusKey = !issue
     ? null
     : issue.status === "Open"
@@ -265,12 +279,19 @@ export const AppointmentDetailScreen = () => {
               variant="primary"
             />
           )}
-          {canReport && (
-            <Button
-              title={t("myAppointments.detail.actions.reportIssue")}
-              onPress={() => issueFlow.open(appointment)}
-              variant="outline"
-            />
+          <Button
+            title={t("myAppointments.detail.actions.reportIssue")}
+            onPress={handleReportIssue}
+            variant="outline"
+          />
+          {showIssueBlock && !!issueBlock && (
+            <Text
+              accessibilityRole="alert"
+              className="text-sm text-center"
+              style={{ color: theme.textSecondary, fontFamily: fonts.body }}
+            >
+              {`${t(`myAppointments.detail.issueBlocked.${issueBlock}`)} ${t("myAppointments.detail.issueBlocked.email", { email: SUPPORT_EMAIL })}`}
+            </Text>
           )}
           {!!issueStatusKey && (
             <Text

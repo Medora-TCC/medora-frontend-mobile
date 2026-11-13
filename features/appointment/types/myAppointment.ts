@@ -27,6 +27,7 @@ export type MyAppointment = {
   time: string;
   meetingCode?: string;
   startDateTime?: string;
+  endDateTime?: string;
   consultationType: ConsultationType;
   status: AppointmentStatus;
   cancellationReason?: CancellationReason;
@@ -64,17 +65,27 @@ const canJoinRoomStatus = (s: AppointmentStatus) =>
 // a sala abre 5 minutos antes do horário marcado, a mesma janela do backend
 export const JOIN_ROOM_EARLY_MS = 5 * 60 * 1000;
 
-// confirmada e já na janela de entrada; em andamento entra a qualquer momento
-export const isRoomOpen = (appointment: MyAppointment, now = Date.now()) => {
-  if (!canJoinRoomStatus(appointment.status)) return false;
-  if (appointment.status === AppointmentStatus.InProgress) return true;
-  if (!appointment.startDateTime) return false;
-  return now >= new Date(appointment.startDateTime).getTime() - JOIN_ROOM_EARLY_MS;
+// a sala abre 5 minutos antes e fecha no fim do horário, a mesma janela do backend
+const roomWindow = (appointment: MyAppointment) => {
+  const start = appointment.startDateTime ? Date.parse(appointment.startDateTime) : NaN;
+  const end = appointment.endDateTime ? Date.parse(appointment.endDateTime) : NaN;
+  return { opensAt: start - JOIN_ROOM_EARLY_MS, end };
 };
 
-// confirmada, mas ainda fora da janela: a tela avisa quando a sala abre
+// já passou do fim da consulta: a sala não abre mais
+const isRoomClosed = (appointment: MyAppointment, now: number) => now > roomWindow(appointment).end;
+
+// confirmada (ou em andamento) e dentro da janela de entrada
+export const isRoomOpen = (appointment: MyAppointment, now = Date.now()) => {
+  if (!canJoinRoomStatus(appointment.status)) return false;
+  if (isRoomClosed(appointment, now)) return false;
+  if (appointment.status === AppointmentStatus.InProgress) return true;
+  return now >= roomWindow(appointment).opensAt;
+};
+
+// confirmada, mas a sala ainda não abriu: a tela avisa quando abre
 export const isRoomPending = (appointment: MyAppointment, now = Date.now()) =>
-  appointment.status === AppointmentStatus.Confirmed && !isRoomOpen(appointment, now);
+  appointment.status === AppointmentStatus.Confirmed && now < roomWindow(appointment).opensAt;
 
 export const isScheduledStatus = (s: AppointmentStatus) => OPEN_STATUSES.includes(s);
 
@@ -89,9 +100,25 @@ const ISSUE_REPORTABLE_STATUSES: AppointmentStatus[] = [
 ];
 
 // teleconsulta paga que já começou (ou já foi concluída) e ainda está no prazo; o servidor confere o resto
-export const canReportIssue = (appointment: MyAppointment, windowMs = ISSUE_REPORT_WINDOW_MS, now = Date.now()) => {
-  if (!appointment.startDateTime || !ISSUE_REPORTABLE_STATUSES.includes(appointment.status)) return false;
+export const canReportIssue = (appointment: MyAppointment, windowMs = ISSUE_REPORT_WINDOW_MS, now = Date.now()) =>
+  issueBlockReason(appointment, true, now, windowMs) === null;
+
+// e-mail mostrado quando o relato não pode ser feito pelo app
+export const SUPPORT_EMAIL = "suporte@medora.com.br";
+
+export type IssueBlockReason = "inPerson" | "notConfirmed" | "notStarted" | "expired";
+
+// por que o paciente não consegue relatar problema pelo app (null quando consegue)
+export const issueBlockReason = (
+  appointment: MyAppointment,
+  isOnline: boolean,
+  now = Date.now(),
+  windowMs = ISSUE_REPORT_WINDOW_MS,
+): IssueBlockReason | null => {
+  if (!isOnline) return "inPerson";
+  if (!appointment.startDateTime || !ISSUE_REPORTABLE_STATUSES.includes(appointment.status)) return "notConfirmed";
   const start = new Date(appointment.startDateTime).getTime();
   const started = start <= now || appointment.status === AppointmentStatus.Completed;
-  return started && now - start <= windowMs;
+  if (!started) return "notStarted";
+  return now - start <= windowMs ? null : "expired";
 };

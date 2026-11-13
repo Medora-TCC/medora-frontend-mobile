@@ -69,6 +69,7 @@ const toMyAppointment = (item: PatientAppointmentOutput, now: number): MyAppoint
     time,
     meetingCode: item.meetingCode,
     startDateTime: item.startDateTime,
+    endDateTime: item.endDateTime,
     consultationType: item.type === "Online" ? ConsultationType.TELEMEDICINE : ConsultationType.IN_PERSON,
     status: item.status,
     cancellationReason: item.cancellationReason ?? undefined,

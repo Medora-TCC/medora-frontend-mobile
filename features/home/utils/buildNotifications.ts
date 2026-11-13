@@ -2,6 +2,7 @@ import { ConsultationType } from "@/features/appointment/types/appointment";
 import { AppointmentStatus, isPayableStatus, MyAppointment } from "@/features/appointment/types/myAppointment";
 import { Payment, PaymentStatus } from "@/features/profile/types/payment";
 import type { TFunction } from "i18next";
+import type { ServerNotification } from "../api/notifications";
 import { NotificationItem } from "../types/notification";
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -163,12 +164,48 @@ const fromPayment = (payment: Payment, now: number, t: TFunction): NotificationI
 
 const isDefined = <T,>(value: T | undefined): value is T => value !== undefined;
 
-// Não há notificações no backend: elas saem do estado atual das consultas e dos pagamentos.
-// Primeiro o que pede ação, do mais próximo ao mais distante; depois o resto, do mais recente ao mais antigo.
+const serverLook = (category: string): Pick<NotificationItem, "icon" | "tone" | "href"> => {
+    switch (category) {
+        case "AppointmentConfirmed":
+            return { icon: "check", tone: "success", href: "/(tabs)/list" };
+        case "AppointmentCanceled":
+            return { icon: "alert", tone: "danger", href: "/(tabs)/list" };
+        case "AppointmentRescheduleNeeded":
+            return { icon: "alert", tone: "warning", href: "/(tabs)/list" };
+        case "PaymentRefunded":
+        case "PaymentApproved":
+            return { icon: "card", tone: "success", href: "/(profile)/payments" };
+        default:
+            return { icon: "calendar", tone: "primary", href: "/(tabs)/list" };
+    }
+};
+
+const formatSentAt = (iso: string, now: number, t: TFunction) => {
+    const date = new Date(iso);
+    const time = `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+    if (isSameDay(date, new Date(now))) return t("notifications.today", { time });
+    return `${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")} ${time}`;
+};
+
+const fromServer = (item: ServerNotification, now: number, t: TFunction): NotificationItem => ({
+    ...serverLook(item.category),
+    id: `server:${item.id}`,
+    title: item.title,
+    description: item.content,
+    time: formatSentAt(item.createdAt, now, t),
+    at: Date.parse(item.createdAt),
+    urgent: false,
+    unread: !item.isRead,
+});
+
+// Em cima, o que pede ação agora (pagar, remarcar, entrar), montado do estado das consultas e dos pagamentos,
+// do mais próximo ao mais distante. Embaixo, o histórico que o servidor guarda, do mais recente ao mais antigo;
+// sem ele (falha ou servidor antigo), o histórico também sai do estado das consultas.
 export const buildNotifications = (
     appointments: MyAppointment[],
     payments: Payment[],
     t: TFunction,
+    server: ServerNotification[] | null = null,
     now = Date.now(),
 ): NotificationItem[] => {
     const all = [
@@ -177,7 +214,9 @@ export const buildNotifications = (
     ].filter(isDefined);
 
     const urgent = all.filter((n) => n.urgent).sort((a, b) => a.at - b.at);
-    const updates = all.filter((n) => !n.urgent).sort((a, b) => b.at - a.at);
+    const updates = server
+        ? server.map((item) => fromServer(item, now, t)).sort((a, b) => b.at - a.at)
+        : all.filter((n) => !n.urgent).sort((a, b) => b.at - a.at);
 
     return [...urgent, ...updates];
 };
