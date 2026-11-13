@@ -102,5 +102,15 @@
   },
   "documents": {
     "rqe": "RQE · {{specialty}}"
+  },
+  "verification": {
+    "verifiedOn": "Verificado el {{date}} ({{relative}})",
+    "pendingReverification": "Reverificación en curso",
+    "suspended": "Las credenciales no pudieron ser reconfirmadas ante el consejo desde el {{date}} ({{relative}})",
+    "relative": {
+      "today": "hoy",
+      "oneDay": "hace 1 día",
+      "days": "hace {{count}} días"
+    }
   }
 }

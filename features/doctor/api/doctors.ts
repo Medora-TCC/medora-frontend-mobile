@@ -1,5 +1,12 @@
 import { BASE_URL, request } from "@/shared/api/http";
-import { Doctor, DoctorEducation, DoctorExperience, DoctorProfile, EducationType } from "../types/doctor";
+import {
+  Doctor,
+  DoctorEducation,
+  DoctorExperience,
+  DoctorProfile,
+  EducationType,
+  VerificationBadge,
+} from "../types/doctor";
 import { DOCTOR_PROFILE_SAMPLE } from "./doctorProfileSample";
 
 export interface UserLocation {
@@ -22,6 +29,8 @@ interface DoctorListItemOutput {
   ratingAverage: number | null;
   ratingCount: number;
   hasPhoto?: boolean;
+  verificationDate: string | null;
+  verificationBadge: VerificationBadge | null;
 }
 
 interface DoctorAddressOutput {
@@ -80,6 +89,8 @@ export interface GetDoctorDetailOutput {
   ratingAverage: number | null;
   ratingCount: number;
   hasPhoto?: boolean;
+  verificationDate: string | null;
+  verificationBadge: VerificationBadge | null;
 }
 
 export interface Specialty {
@@ -122,6 +133,8 @@ const toDoctor = (
     ratingAverage: number | null;
     ratingCount: number;
     hasPhoto?: boolean;
+    verificationDate: string | null;
+    verificationBadge: VerificationBadge | null;
   },
   location: string,
 ): Doctor => {
@@ -141,6 +154,8 @@ const toDoctor = (
     teleconsultationPrice: item.teleconsultationPrice ?? undefined,
     ratingAverage: item.ratingAverage,
     ratingCount: item.ratingCount,
+    verificationBadge: item.verificationBadge,
+    verificationDate: item.verificationDate,
   };
 };
 
