@@ -5,9 +5,9 @@ import { Stepper } from "@/shared/components/Stepper";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { ScreenFooter } from "@/shared/components/ScreenFooter";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, RefreshControl, Text, View } from "react-native";
+import { BackHandler, Pressable, RefreshControl, Text, View } from "react-native";
 
 import { fonts } from "@/shared/theme/constants/fonts";
 
@@ -36,6 +36,8 @@ export const RegisterAppointmentScreen = () => {
     doctorName?: string;
     doctorSpecialty?: string;
     price?: string;
+    // veio da folha do médico, que deu lugar a esta tela
+    fromDoctor?: string;
   }>();
   const doctorId = params.doctorId ?? "";
 
@@ -115,11 +117,29 @@ export const RegisterAppointmentScreen = () => {
     if (createdAppointmentId !== undefined) {
       router.replace("/(tabs)/list");
     } else if (currentStep === 0) {
-      router.back();
+      if (params.fromDoctor && doctorId) {
+        // a folha do médico foi trocada por esta tela: voltar abre a folha de novo
+        router.replace({ pathname: "/(doctor)/[id]", params: { id: doctorId } } as never);
+      } else if (router.canGoBack()) {
+        router.back();
+      } else {
+        // aberta sem histórico (link direto ou app recarregado nesta tela): volta para o início
+        router.replace("/(tabs)/home");
+      }
     } else {
       prevStep();
     }
   };
+
+  // o voltar do Android segue o mesmo caminho do botão da tela (passo anterior ou folha do médico)
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      handleBack();
+      return true;
+    });
+    return () => subscription.remove();
+  });
+
 
   // o pagamento só vale para teleconsulta
   const handleSubmit = async () => {

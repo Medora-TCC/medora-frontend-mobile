@@ -7,9 +7,9 @@ import { Stepper } from "@/shared/components/Stepper";
 import { ScreenFooter } from "@/shared/components/ScreenFooter";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, Text, View } from "react-native";
+import { BackHandler, Pressable, Text, View } from "react-native";
 
 import { StepAccess } from "../components/steps/StepAccess";
 import { StepPersonalData } from "../components/steps/StepPersonalData";
@@ -64,11 +64,22 @@ export const RegisterScreen = () => {
     setSubmitError(undefined);
 
     if (currentStep === 0) {
-      router.back();
+      // o login abre o cadastro trocando de tela: sem tela anterior, volta para o login
+      if (router.canGoBack()) router.back();
+      else router.replace("/login");
     } else {
       prevStep();
     }
   };
+  // o voltar do Android segue o mesmo caminho do botão da tela (passo anterior ou login)
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      handleBack();
+      return true;
+    });
+    return () => subscription.remove();
+  });
+
 
   const handleSubmit = async () => {
     if (!personalData.sex || !personalData.race) return;
