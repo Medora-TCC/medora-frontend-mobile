@@ -49,9 +49,9 @@ export default function HomeScreen() {
         <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
             <View
                 className="relative px-4 pb-6"
-                // mesma distância da barra do celular que o cabeçalho das outras telas
+                // um pouco mais de espaço que o cabeçalho das outras telas, por causa da linha azul no topo
                 style={{
-                    paddingTop: insets.top + 8,
+                    paddingTop: insets.top + 16,
                     backgroundColor: theme.surface,
                     borderBottomColor: theme.border,
                     borderBottomWidth: 1,
