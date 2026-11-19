@@ -12,7 +12,7 @@ import { payAppointment } from "../api/payment";
 import { StepPayment } from "../components/steps/StepPayment";
 import { AppointmentSummary } from "../components/AppointmentSummaryCard";
 import { useMyAppointments } from "../hooks/useMyAppointments";
-import { EMPTY_PAYMENT } from "../hooks/useRegisterAppointmentForm";
+import { initialPayment } from "../hooks/useRegisterAppointmentForm";
 import { AppointmentPaymentData } from "../types/appointment";
 import { validatePayment } from "../validation/appointment.validation";
 import { cardPaymentErrorKey, isPaymentOutcomeUnknown, tokenizeCard } from "../utils/cardPayment";
@@ -24,7 +24,7 @@ export const PayAppointmentScreen = () => {
   const { t } = useTranslation("appointments");
   const params = useLocalSearchParams<{ id?: string }>();
 
-  const [payment, setPayment] = useState<AppointmentPaymentData>({ ...EMPTY_PAYMENT });
+  const [payment, setPayment] = useState<AppointmentPaymentData>(initialPayment);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | undefined>();
   const [isSubmitting, setIsSubmitting] = useState(false);

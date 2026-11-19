@@ -33,6 +33,23 @@ export const EMPTY_PAYMENT: AppointmentPaymentData = {
   installments: "1",
 };
 
+// cartão de teste público do Mercado Pago (Mastercard); titular "APRO" faz o pagamento ser aprovado
+const MP_TEST_CARD: AppointmentPaymentData = {
+  ...EMPTY_PAYMENT,
+  cardNumber: "5031 4332 1540 6351",
+  cardHolder: "APRO",
+  cardholderCpf: "123.456.789-09",
+  expirationDate: "11/30",
+  cvv: "123",
+};
+
+// só para testes: em desenvolvimento, ou no APK com EXPO_PUBLIC_TEST_CARD=true, o cartão já vem preenchido
+const prefillTestCard = __DEV__ || process.env.EXPO_PUBLIC_TEST_CARD === "true";
+
+export const initialPayment = (): AppointmentPaymentData => ({
+  ...(prefillTestCard ? MP_TEST_CARD : EMPTY_PAYMENT),
+});
+
 const upcomingOnly = (days: DayAvailability[], now: number): DayAvailability[] =>
   days
     .map((day) => ({ ...day, slots: day.slots.filter((slot) => Date.parse(slot.startDateTime) > now) }))
@@ -63,7 +80,7 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
     consultationType: ConsultationType.IN_PERSON,
   });
 
-  const [payment, setPayment] = useState<AppointmentPaymentData>({ ...EMPTY_PAYMENT });
+  const [payment, setPayment] = useState<AppointmentPaymentData>(initialPayment);
 
   const [errorsSchedule, setErrorsSchedule] = useState<Record<string, string>>({});
   const [errorsPayment, setErrorsPayment] = useState<Record<string, string>>({});
