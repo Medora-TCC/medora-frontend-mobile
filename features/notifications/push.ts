@@ -1,6 +1,7 @@
 import { registerPushDevice, unregisterPushDevice } from "@/features/home/api/notifications";
 import Constants, { ExecutionEnvironment } from "expo-constants";
 import * as Device from "expo-device";
+import i18n from "i18next";
 import { Platform } from "react-native";
 
 type PushPlatform = "android" | "ios";
@@ -35,7 +36,8 @@ export async function configurePushPresentation(): Promise<void> {
   if (Platform.OS === "android") {
     // o servidor manda channelId "default"
     await Notifications.setNotificationChannelAsync("default", {
-      name: "Consultas e pagamentos",
+      // nome que aparece nas configurações de notificação do Android
+      name: i18n.t("common:notifications.channel"),
       importance: Notifications.AndroidImportance.HIGH,
     });
   }

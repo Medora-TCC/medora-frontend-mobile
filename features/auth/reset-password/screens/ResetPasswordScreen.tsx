@@ -1,3 +1,4 @@
+import { KeyboardScroll } from "@/shared/components/KeyboardScroll";
 import { resetCodeProblem, resetPassword } from "@/features/auth/api/password";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useTheme } from "@/providers/ThemeProvider";
@@ -91,9 +92,10 @@ export const ResetPasswordScreen = () => {
   };
 
   return (
-    <View
-      className="flex-1 px-4 justify-center"
+    <KeyboardScroll
+      centered
       style={{ backgroundColor: theme.surfaceAlt }}
+      contentContainerStyle={{ paddingHorizontal: 16 }}
     >
       <Pressable
         accessibilityRole="button"
@@ -161,6 +163,6 @@ export const ResetPasswordScreen = () => {
         onPress={handleSubmit}
         disabled={isSubmitting} loading={isSubmitting}
       />
-    </View>
+    </KeyboardScroll>
   );
 };

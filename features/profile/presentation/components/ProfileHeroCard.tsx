@@ -3,6 +3,7 @@ import { PhotoSource } from "@/features/profile/api/photo";
 import { Avatar } from "@/shared/components/Avatar";
 import { fonts } from "@/shared/theme/constants/fonts";
 import Camera from "lucide-react-native/icons/camera";
+import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 
 type ProfileHeroCardProps = {
@@ -21,6 +22,7 @@ export const ProfileHeroCard = ({
   onChangePhoto,
 }: ProfileHeroCardProps) => {
   const theme = useTheme();
+  const { t } = useTranslation("common");
 
   return (
     <View
@@ -28,11 +30,11 @@ export const ProfileHeroCard = ({
       style={{ backgroundColor: theme.surface, borderColor: theme.border }}
     >
       <View>
-        <Avatar name={name} uri={photo?.uri} headers={photo?.headers} size="xl" />
+        <Avatar name={name} uri={photo?.uri} size="xl" />
         {onChangePhoto && (
           <Pressable
             onPress={onChangePhoto}
-            accessibilityLabel="Alterar foto"
+            accessibilityLabel={t("a11y.changePhoto")}
             className="absolute -bottom-1 -right-1 h-9 w-9 items-center justify-center rounded-full border-2"
             style={{ backgroundColor: theme.primary, borderColor: theme.surface }}
           >

@@ -94,6 +94,10 @@
           "question": "Como agendar uma consulta?",
           "answer": "Na tela inicial, toque em \"Agendar consulta\", escolha a especialidade, o médico e o horário disponível."
         },
+        "verification": {
+          "question": "O que é o selo de verificação do médico?",
+          "answer": "É a confirmação de que o CRM e o RQE do médico foram conferidos no conselho. O selo verde mostra a data da última conferência, que vale por 30 dias. Em \"Reverificação em andamento\", a nova conferência está sendo feita. Se aparecer o aviso amarelo, as credenciais não puderam ser reconfirmadas: o médico continua na busca, mas vale ficar atento."
+        },
         "cancel": {
           "question": "Como cancelar ou reagendar uma consulta?",
           "answer": "Acesse \"Consultas\" no menu inferior, abra a consulta desejada e toque em \"Cancelar\" ou \"Reagendar\". Cancelamentos com mais de 24h de antecedência são gratuitos."
@@ -129,7 +133,7 @@
     "permissionCamera": "Habilite o acesso à câmera nas configurações do dispositivo.",
     "privacy": "Sua foto fica visível só para você e para os médicos que te atendem. A localização e outros dados da imagem são removidos.",
     "errorTitle": "Não foi possível salvar a foto",
-    "errorMessage": "Confira a conexão e tente de novo. A foto precisa ser JPG ou PNG de até 5 MB."
+    "errorMessage": "Confira a conexão e tente de novo."
   },
   "edit": {
     "title": "Editar perfil",
@@ -177,5 +181,10 @@
       "failed": "Falhou"
     },
     "installments": "{{count}}x"
+  },
+  "guest": {
+    "title": "Seu perfil",
+    "description": "Faça login para ver seu perfil e acessar seus dados.",
+    "login": "Fazer login"
   }
 }

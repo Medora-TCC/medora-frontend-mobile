@@ -94,6 +94,10 @@
           "question": "How do I schedule an appointment?",
           "answer": "On the home screen, tap \"Schedule appointment\", choose a specialty, doctor and an available time slot."
         },
+        "verification": {
+          "question": "What is the doctor's verification badge?",
+          "answer": "It confirms that the doctor's medical license (CRM) and specialist registration (RQE) were checked with the medical council. The green badge shows the date of the last check, which is valid for 30 days. \"Re-verification in progress\" means a new check is under way. If the yellow notice appears, the credentials could not be reconfirmed: the doctor is still listed, but keep that in mind."
+        },
         "cancel": {
           "question": "How do I cancel or reschedule an appointment?",
           "answer": "Go to \"Appointments\" in the bottom menu, open the appointment and tap \"Cancel\" or \"Reschedule\". Cancellations made more than 24h in advance are free."
@@ -129,7 +133,7 @@
     "permissionCamera": "Enable camera access in your device settings.",
     "privacy": "Your photo is visible only to you and the doctors who treat you. Location and other image data are removed.",
     "errorTitle": "Couldn't save the photo",
-    "errorMessage": "Check your connection and try again. The photo must be a JPG or PNG up to 5 MB."
+    "errorMessage": "Check your connection and try again."
   },
   "edit": {
     "title": "Edit profile",
@@ -177,5 +181,10 @@
       "failed": "Failed"
     },
     "installments": "{{count}}x"
+  },
+  "guest": {
+    "title": "Your profile",
+    "description": "Sign in to see your profile and access your data.",
+    "login": "Sign in"
   }
 }

@@ -7,14 +7,16 @@ import Mail from "lucide-react-native/icons/mail";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ProfileSectionCard } from "../components/ProfileSectionCard";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
 
 const SUPPORT_EMAIL = "ContatoMedora@gmail.com";
-const FAQ_KEYS = ["schedule", "cancel", "telemedicine", "payments", "records"] as const;
+const FAQ_KEYS = ["schedule", "verification", "cancel", "telemedicine", "payments", "records"] as const;
 
 export const SupportScreen = () => {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation("profile");
   const [openKey, setOpenKey] = useState<string | null>(null);
 
@@ -32,7 +34,7 @@ export const SupportScreen = () => {
 
       <ScrollView
         className="flex-1 px-4 pt-4"
-        contentContainerStyle={{ paddingBottom: 24 }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
       >
         <ProfileSectionCard title={t("support.faq.title")}>
           {FAQ_KEYS.map((key) => (

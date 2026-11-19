@@ -1,6 +1,7 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import { formatCurrency } from "@/shared/utils/currency";
+import { useSpecialtyLabel } from "@/features/doctor/utils/specialtyLabel";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { ConsultationType } from "../types/appointment";
@@ -23,6 +24,7 @@ type Props = { summary: AppointmentSummary };
 export const AppointmentSummaryCard = ({ summary }: Props) => {
   const theme = useTheme();
   const { t } = useTranslation("appointments");
+  const specialtyLabel = useSpecialtyLabel();
   const { doctorName, doctorSpecialty, date, time, consultationType, price, cardLastDigits } = summary;
 
   return (
@@ -40,7 +42,7 @@ export const AppointmentSummaryCard = ({ summary }: Props) => {
 
       {!!doctorSpecialty && (
         <Text className="text-sm" style={{ color: theme.textSecondary, fontFamily: fonts.body }}>
-          {doctorSpecialty}
+          {doctorSpecialty.split(", ").map(specialtyLabel).join(", ")}
         </Text>
       )}
 

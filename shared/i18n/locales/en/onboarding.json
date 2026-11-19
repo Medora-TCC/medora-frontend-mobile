@@ -1,0 +1,29 @@
+{
+  "skip": "Skip",
+  "next": "Next",
+  "start": "Get started",
+  "dontShowAgain": "Don't show again",
+  "progress": "Step {{current}} of {{total}}",
+  "slides": {
+    "find": {
+      "title": "Find your doctor",
+      "description": "Search by name or specialty and filter by telemedicine or in-person."
+    },
+    "verification": {
+      "title": "Verified doctors",
+      "description": "The green badge shows the doctor's license was checked with the medical council, with the date of the last check."
+    },
+    "book": {
+      "title": "Book in minutes",
+      "description": "On the doctor's profile, tap Book appointment and pick the type, day and time."
+    },
+    "teleconsultation": {
+      "title": "Video appointments",
+      "description": "The room opens 5 minutes before the time. Join straight from the home screen."
+    },
+    "appointments": {
+      "title": "Track your appointments",
+      "description": "See the status, cancel, rate the doctor or report a problem."
+    }
+  }
+}

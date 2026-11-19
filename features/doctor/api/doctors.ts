@@ -95,20 +95,13 @@ export interface GetDoctorDetailOutput {
 
 export interface Specialty {
   id: number;
+  // nome como está no banco ("CLÍNICA MÉDICA"); a tela traduz com useSpecialtyLabel
   name: string;
 }
 
-const LOWERCASE_WORDS = new Set(["de", "da", "do", "das", "dos", "e"]);
-
-// O banco guarda as especialidades em maiúsculas ("CLÍNICA MÉDICA")
-export const formatSpecialty = (name: string) =>
-  name
-    .toLocaleLowerCase("pt-BR")
-    .split(" ")
-    .map((word, index) =>
-      index > 0 && LOWERCASE_WORDS.has(word) ? word : word.charAt(0).toLocaleUpperCase("pt-BR") + word.slice(1),
-    )
-    .join(" ");
+// Especialidades ficam com o nome do banco nos dados (filtro, sugestões e rota usam esse nome);
+// a tradução sai na hora de mostrar (features/doctor/utils/specialtyLabel.ts), para acompanhar a troca de idioma
+const formatSpecialty = (name: string) => name.trim();
 
 const joinLocation = (city: string | null, state: string | null) => [city, state].filter(Boolean).join(" - ");
 
@@ -278,7 +271,7 @@ const pickSample = (output: GetDoctorDetailOutput): Partial<GetDoctorDetailOutpu
 });
 
 export async function listSpecialties(): Promise<Specialty[]> {
-  const items = await request<Specialty[]>("/api/v1/Specialty");
+  const items = await request<{ id: number; name: string }[]>("/api/v1/Specialty");
 
-  return items.map((item) => ({ ...item, name: formatSpecialty(item.name) }));
+  return items.map((item) => ({ id: item.id, name: formatSpecialty(item.name) }));
 }

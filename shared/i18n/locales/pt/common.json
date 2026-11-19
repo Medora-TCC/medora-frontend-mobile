@@ -21,7 +21,8 @@
     "unfavorite": "Desfavoritar",
     "notifications": "Notificações",
     "togglePasswordVisibility": "Mostrar ou ocultar senha",
-    "openFilters": "Abrir filtros"
+    "openFilters": "Abrir filtros",
+    "changePhoto": "Alterar foto"
   },
   "nav": {
     "home": "Início",
@@ -75,6 +76,10 @@
       "title": "Pagamento pendente",
       "description": "Pague a teleconsulta com {{doctor}} para garantir o horário de {{when}}."
     },
+    "completed": {
+      "title": "Consulta concluída",
+      "description": "Como foi sua consulta com {{doctor}}? Avalie o atendimento."
+    },
     "refunded": {
       "title": "Reembolso feito",
       "description": "O pagamento da consulta com {{doctor}} foi devolvido."
@@ -82,6 +87,8 @@
     "failed": {
       "title": "Pagamento não aprovado",
       "description": "O pagamento da consulta com {{doctor}} não foi aprovado. Tente outro cartão."
-    }
+    },
+    "emptyHint": "Quando algo novo chegar, vai aparecer aqui.",
+    "channel": "Consultas e pagamentos"
   }
 }

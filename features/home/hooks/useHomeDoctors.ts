@@ -3,7 +3,7 @@ import { listDoctors } from "@/features/doctor/api/doctors";
 import { Doctor } from "@/features/doctor/types/doctor";
 import { getUserLocation } from "@/features/doctor/utils/userLocation";
 import * as Location from "expo-location";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const MAX_DOCTORS = 5;
 
@@ -22,19 +22,29 @@ const loadLocation = async () => {
 
 export const useHomeDoctors = (appointments: MyAppointment[]) => {
     const [doctors, setDoctors] = useState<Doctor[]>([]);
+    const active = useRef(true);
+
+    // busca de novo a lista; se falhar, mantém a que já está na tela
+    const refresh = useCallback(async () => {
+        try {
+            const result = await listDoctors(await loadLocation());
+            if (active.current) setDoctors(result);
+        } catch {
+            // sem internet: segue com o que havia
+        }
+    }, []);
 
     useEffect(() => {
-        let active = true;
-
+        active.current = true;
         loadLocation()
             .then(listDoctors)
             .then((result) => {
-                if (active) setDoctors(result);
+                if (active.current) setDoctors(result);
             })
             .catch(() => {});
 
         return () => {
-            active = false;
+            active.current = false;
         };
     }, []);
 
@@ -61,5 +71,5 @@ export const useHomeDoctors = (appointments: MyAppointment[]) => {
             .slice(0, MAX_DOCTORS);
     }, [appointments, doctors]);
 
-    return { nearby, recent };
+    return { nearby, recent, refresh };
 };

@@ -2,6 +2,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
 import X from "lucide-react-native/icons/x";
 import { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Modal, Pressable, Text, View } from "react-native";
 
 type DialogProps = {
@@ -14,6 +15,7 @@ type DialogProps = {
 
 export const Dialog = ({ visible, onClose, title, children, footer }: DialogProps) => {
   const theme = useTheme();
+  const { t } = useTranslation("common");
 
   return (
     <Modal
@@ -50,7 +52,7 @@ export const Dialog = ({ visible, onClose, title, children, footer }: DialogProp
             </Text>
             <Pressable
               onPress={onClose}
-              accessibilityLabel="Fechar"
+              accessibilityLabel={t("a11y.close")}
               className="h-11 w-11 items-center justify-center rounded-full -mr-2 -mt-2"
             >
               <X size={20} color={theme.textSecondary} />

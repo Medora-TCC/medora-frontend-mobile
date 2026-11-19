@@ -1,5 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
+import { useSpecialtyLabel } from "@/features/doctor/utils/specialtyLabel";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
@@ -12,6 +13,7 @@ type SpecialtyFilterSectionProps = {
 export const SpecialtyFilterSection = ({ specialties, selectedSpecialty, onSelectSpecialty }: SpecialtyFilterSectionProps) => {
     const theme = useTheme();
     const { t } = useTranslation("doctor");
+    const specialtyLabel = useSpecialtyLabel();
 
     if (specialties.length === 0) return null;
 
@@ -57,7 +59,7 @@ export const SpecialtyFilterSection = ({ specialties, selectedSpecialty, onSelec
                                 fontSize: 12,
                             }}
                         >
-                            {specialty}
+                            {specialtyLabel(specialty)}
                         </Text>
                     </Pressable>
                 ))}

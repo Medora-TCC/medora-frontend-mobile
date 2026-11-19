@@ -1,6 +1,6 @@
 import { useTheme } from "@/providers/ThemeProvider";
 import { fonts } from "@/shared/theme/constants/fonts";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Image, Text, View } from "react-native";
 
 type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
@@ -33,9 +33,9 @@ export const Avatar = ({ name, uri, headers, size = "md", bordered = false }: Av
   const theme = useTheme();
   const { box, font } = sizeMap[size];
   // sem foto no servidor (404) ou sem rede, ficam as iniciais
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => setFailed(false), [uri]);
+  // guarda qual endereço falhou: trocar a foto (outro endereço) tenta carregar de novo
+  const [failedUri, setFailedUri] = useState<string>();
+  const failed = !!uri && failedUri === uri;
 
   const containerStyle = {
     width: box,
@@ -47,7 +47,7 @@ export const Avatar = ({ name, uri, headers, size = "md", bordered = false }: Av
   };
 
   if (uri && !failed) {
-    return <Image source={{ uri, headers }} style={containerStyle} onError={() => setFailed(true)} />;
+    return <Image source={{ uri, headers }} style={containerStyle} onError={() => setFailedUri(uri)} />;
   }
 
   return (

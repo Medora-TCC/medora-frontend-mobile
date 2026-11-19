@@ -1,3 +1,4 @@
+import { KeyboardScroll } from "@/shared/components/KeyboardScroll";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
 import { Input } from "@/shared/components/Input";
@@ -7,7 +8,8 @@ import { maskPhone } from "@/shared/utils/masks";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { updateProfileErrorMessage } from "../../api/profile";
 import { usePatient } from "../../state/PatientProvider";
 import { Patient } from "../../types/patient";
@@ -41,6 +43,7 @@ export const EditProfileScreen = () => {
 
 const EditProfileForm = ({ patient }: { patient: Patient }) => {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { t } = useTranslation("profile");
   const { updatePatient } = usePatient();
@@ -84,10 +87,7 @@ const EditProfileForm = ({ patient }: { patient: Patient }) => {
     <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
       <ScreenHeader title={t("edit.title")} />
 
-      <ScrollView
-        className="flex-1 px-4 pt-4"
-        contentContainerStyle={{ paddingBottom: 32 }}
-      >
+      <KeyboardScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: insets.bottom + 32 }}>
         <ProfileSectionCard title={t("profile.sections.personalData.title")}>
           <FormField label={t("edit.name")} error={nameError} required>
             <Input value={name} onChangeText={setName} autoCapitalize="words" error={!!nameError} maxLength={200} />
@@ -131,7 +131,7 @@ const EditProfileForm = ({ patient }: { patient: Patient }) => {
           <Button title={t("edit.save")} onPress={handleSave} disabled={saving} loading={saving} />
           <Button title={t("edit.cancel")} variant="secondary" onPress={() => router.back()} disabled={saving} />
         </View>
-      </ScrollView>
+      </KeyboardScroll>
     </View>
   );
 };

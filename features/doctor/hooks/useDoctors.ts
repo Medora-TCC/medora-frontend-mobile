@@ -1,5 +1,5 @@
 import { useFocusEffect } from "expo-router";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { listDoctors } from "../api/doctors";
 import { listFavoriteDoctorIds, setFavorite } from "../api/favorites";
@@ -57,14 +57,28 @@ export const useDoctors = () => {
     load();
   }, [load]);
 
+  // puxar para atualizar: só o indicador do gesto, sem trocar a lista por um carregando
+  const [refreshing, setRefreshing] = useState(false);
+  const refresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      await load();
+    } finally {
+      setRefreshing(false);
+    }
+  }, [load]);
+
   // depois de ligar o GPS ou liberar a permissão, pede a posição de novo
   const retryLocation = useCallback(() => {
     location.current = null;
     load();
   }, [load]);
 
+  // o toggle lê a lista atual sem ser recriado a cada mudança; a ref é atualizada depois do render
   const doctorsRef = useRef(doctors);
-  doctorsRef.current = doctors;
+  useEffect(() => {
+    doctorsRef.current = doctors;
+  }, [doctors]);
 
   // muda na hora e desfaz se o servidor recusar
   const toggleFavorite = useCallback((doctorId: string) => {
@@ -78,5 +92,5 @@ export const useDoctors = () => {
     setFavorite(doctorId, favorite).catch(() => apply(!favorite));
   }, []);
 
-  return { doctors, status, hasLocation, locationIssue, reload, retryLocation, toggleFavorite };
+  return { doctors, status, hasLocation, locationIssue, reload, refresh, refreshing, retryLocation, toggleFavorite };
 };

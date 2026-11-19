@@ -7,6 +7,7 @@ import Heart from "lucide-react-native/icons/heart";
 import MapPin from "lucide-react-native/icons/map-pin";
 import Star from "lucide-react-native/icons/star";
 import Video from "lucide-react-native/icons/video";
+import { joinSpecialties, useSpecialtyLabel } from "@/features/doctor/utils/specialtyLabel";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { Doctor } from "../types/doctor";
@@ -29,7 +30,8 @@ export const DoctorCard = ({
     showDistance = false,
 }: DoctorCardProps) => {
     const theme = useTheme();
-    const { t } = useTranslation("doctor");
+    const { t, i18n } = useTranslation("doctor");
+    const specialtyLabel = useSpecialtyLabel();
     const place = showDistance && doctor.distance != null ? `${doctor.distance} km` : doctor.location;
     const hasRating = doctor.ratingAverage != null;
 
@@ -79,7 +81,7 @@ export const DoctorCard = ({
                         }}
                         className="mb-2"
                     >
-                        {doctor.specialty}
+                        {joinSpecialties(doctor.specialties, specialtyLabel)}
                     </Text>
 
                     <View className="mb-2">
@@ -89,35 +91,6 @@ export const DoctorCard = ({
                             size="sm"
                         />
                     </View>
-
-                    {/* Rating */}
-                    {doctor.ratingAverage != null && (
-                        <View
-                            className="flex-row items-center gap-1 mb-2"
-                            accessible
-                            accessibilityLabel={`Nota ${formatRating(doctor.ratingAverage)} de 5, ${doctor.ratingCount} ${doctor.ratingCount === 1 ? "avaliação" : "avaliações"}`}
-                        >
-                            <Star size={12} color={theme.warning} fill={theme.warning} />
-                            <Text
-                                style={{
-                                    color: theme.textPrimary,
-                                    fontFamily: fonts.body,
-                                    fontSize: 12,
-                                }}
-                            >
-                                {formatRating(doctor.ratingAverage)}
-                            </Text>
-                            <Text
-                                style={{
-                                    color: theme.textSecondary,
-                                    fontFamily: fonts.body,
-                                    fontSize: 11,
-                                }}
-                            >
-                                ({doctor.ratingCount.toLocaleString("pt-BR")})
-                            </Text>
-                        </View>
-                    )}
 
                     {/* Experience */}
                     {doctor.yearsOfExperience != null && (
@@ -158,14 +131,14 @@ export const DoctorCard = ({
                                 <View
                                     className="flex-row items-center gap-1"
                                     accessible
-                                    accessibilityLabel={`Nota ${formatRating(doctor.ratingAverage!)} de 5, ${doctor.ratingCount} ${doctor.ratingCount === 1 ? "avaliação" : "avaliações"}`}
+                                    accessibilityLabel={t("search.card.ratingA11y", { rating: formatRating(doctor.ratingAverage!, i18n.language), count: doctor.ratingCount })}
                                 >
                                     <Star size={12} color={theme.warning} fill={theme.warning} />
                                     <Text style={{ color: theme.textPrimary, fontFamily: fonts.body, fontSize: 12 }}>
-                                        {formatRating(doctor.ratingAverage!)}
+                                        {formatRating(doctor.ratingAverage!, i18n.language)}
                                     </Text>
                                     <Text style={{ color: theme.textSecondary, fontFamily: fonts.body, fontSize: 11 }}>
-                                        ({doctor.ratingCount.toLocaleString("pt-BR")})
+                                        ({doctor.ratingCount.toLocaleString(i18n.language)})
                                     </Text>
                                 </View>
                             )}

@@ -58,6 +58,19 @@ const fromAppointment = (appointment: MyAppointment, now: number, t: TFunction):
         };
     }
 
+    // concluída: já dá para avaliar o médico (o botão fica no histórico)
+    if (appointment.status === AppointmentStatus.Completed) {
+        if (now - start > RECENT_WINDOW_MS) return undefined;
+        return {
+            ...base,
+            id: `completed:${appointment.id}`,
+            title: t("notifications.completed.title"),
+            description: t("notifications.completed.description", { doctor }),
+            icon: "check",
+            tone: "success",
+        };
+    }
+
     if (!isAhead) return undefined;
 
     if (appointment.status === AppointmentStatus.Confirmed && start - now <= DAY_MS) {
@@ -167,6 +180,7 @@ const isDefined = <T,>(value: T | undefined): value is T => value !== undefined;
 const serverLook = (category: string): Pick<NotificationItem, "icon" | "tone" | "href"> => {
     switch (category) {
         case "AppointmentConfirmed":
+        case "AppointmentCompleted":
             return { icon: "check", tone: "success", href: "/(tabs)/list" };
         case "AppointmentCanceled":
             return { icon: "alert", tone: "danger", href: "/(tabs)/list" };
@@ -187,11 +201,53 @@ const formatSentAt = (iso: string, now: number, t: TFunction) => {
     return `${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")} ${time}`;
 };
 
-const fromServer = (item: ServerNotification, now: number, t: TFunction): NotificationItem => ({
+// O servidor grava título e texto em português. Com a consulta na lista, o texto é montado de novo no idioma do
+// app (mesmas frases dos avisos daqui); sem ela, ou numa categoria nova, fica o texto do servidor.
+const serverText = (
+    item: ServerNotification,
+    appointment: MyAppointment | undefined,
+    t: TFunction,
+): Pick<NotificationItem, "title" | "description"> => {
+    if (!appointment) return { title: item.title, description: item.content };
+
+    const doctor = appointment.doctorName;
+    const when = t("notifications.when", { date: appointment.date, time: appointment.time });
+
+    switch (item.category) {
+        case "AppointmentConfirmed":
+            return { title: t("notifications.confirmed.title"), description: t("notifications.confirmed.description", { doctor, when }) };
+        case "AppointmentCanceled":
+            return { title: t("notifications.canceled.title"), description: t("notifications.canceled.description", { doctor, when }) };
+        case "AppointmentRescheduleNeeded":
+            return { title: t("notifications.reschedule.title"), description: t("notifications.reschedule.description", { doctor, when }) };
+        case "PaymentRefunded":
+            return { title: t("notifications.refunded.title"), description: t("notifications.refunded.description", { doctor }) };
+        case "AppointmentCompleted":
+            return { title: t("notifications.completed.title"), description: t("notifications.completed.description", { doctor }) };
+        case "AppointmentRemminder":
+            return {
+                title: t("notifications.soon.titleReminder"),
+                description: t(
+                    appointment.consultationType === ConsultationType.TELEMEDICINE
+                        ? "notifications.soon.online"
+                        : "notifications.soon.inPerson",
+                    { doctor, time: appointment.time },
+                ),
+            };
+        default:
+            return { title: item.title, description: item.content };
+    }
+};
+
+const fromServer = (
+    item: ServerNotification,
+    appointments: Map<string, MyAppointment>,
+    now: number,
+    t: TFunction,
+): NotificationItem => ({
     ...serverLook(item.category),
+    ...serverText(item, item.appointmentId == null ? undefined : appointments.get(String(item.appointmentId)), t),
     id: `server:${item.id}`,
-    title: item.title,
-    description: item.content,
     time: formatSentAt(item.createdAt, now, t),
     at: Date.parse(item.createdAt),
     urgent: false,
@@ -214,8 +270,9 @@ export const buildNotifications = (
     ].filter(isDefined);
 
     const urgent = all.filter((n) => n.urgent).sort((a, b) => a.at - b.at);
+    const byId = new Map(appointments.map((appointment) => [appointment.id, appointment]));
     const updates = server
-        ? server.map((item) => fromServer(item, now, t)).sort((a, b) => b.at - a.at)
+        ? server.map((item) => fromServer(item, byId, now, t)).sort((a, b) => b.at - a.at)
         : all.filter((n) => !n.urgent).sort((a, b) => b.at - a.at);
 
     return [...urgent, ...updates];

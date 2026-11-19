@@ -2,6 +2,7 @@
   "expo": {
     "name": "Medora",
     "slug": "medora_frontend_mobile",
+    "owner": "gustavogogola91s-team",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",

@@ -1,3 +1,4 @@
+import { KeyboardScroll } from "@/shared/components/KeyboardScroll";
 import { registerErrorMessage, registerPatient } from "@/features/auth/api/register";
 import { useTheme } from "@/providers/ThemeProvider";
 import { ApiError } from "@/shared/api/http";
@@ -6,9 +7,9 @@ import { Stepper } from "@/shared/components/Stepper";
 import { ScreenFooter } from "@/shared/components/ScreenFooter";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { BackHandler, Pressable, Text, View } from "react-native";
 
 import { StepAccess } from "../components/steps/StepAccess";
 import { StepPersonalData } from "../components/steps/StepPersonalData";
@@ -63,11 +64,22 @@ export const RegisterScreen = () => {
     setSubmitError(undefined);
 
     if (currentStep === 0) {
-      router.back();
+      // o login abre o cadastro trocando de tela: sem tela anterior, volta para o login
+      if (router.canGoBack()) router.back();
+      else router.replace("/login");
     } else {
       prevStep();
     }
   };
+  // o voltar do Android segue o mesmo caminho do botão da tela (passo anterior ou login)
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      handleBack();
+      return true;
+    });
+    return () => subscription.remove();
+  });
+
 
   const handleSubmit = async () => {
     if (!personalData.sex || !personalData.race) return;
@@ -104,24 +116,23 @@ export const RegisterScreen = () => {
   };
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1"
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      style={{ backgroundColor: theme.surfaceAlt }}
-    >
+    <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
       <ScreenHeader title={t("register.title")} onBack={handleBack} />
 
       <View className="px-4 pt-3 pb-2" style={{ backgroundColor: theme.surface }}>
         <Stepper steps={steps} currentStep={currentStep} />
       </View>
 
-      <ScrollView className="flex-1 px-4 pt-6" style={{ backgroundColor: theme.surface }}>
+      <KeyboardScroll
+        style={{ backgroundColor: theme.surface }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24 }}
+      >
         {currentStep === 0 && (<StepPersonalData data={personalData} onChange={setPersonalData} errors={errorsStep1} onBlurField={handleBlurStep1}/>)}
 
         {currentStep === 1 && (<StepAccess data={access} onChange={setAccess} errors={errorsAccess}/>)}
 
         <View className="h-24" />
-      </ScrollView>
+      </KeyboardScroll>
 
       <ScreenFooter>
         {!!submitError && (
@@ -145,6 +156,6 @@ export const RegisterScreen = () => {
           </Text>
         </Pressable>
       </ScreenFooter>
-    </KeyboardAvoidingView>
+    </View>
   );
 };

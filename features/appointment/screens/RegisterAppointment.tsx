@@ -1,19 +1,13 @@
+import { KeyboardScroll } from "@/shared/components/KeyboardScroll";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { Stepper } from "@/shared/components/Stepper";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
 import { ScreenFooter } from "@/shared/components/ScreenFooter";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { BackHandler, Pressable, RefreshControl, Text, View } from "react-native";
 
 import { fonts } from "@/shared/theme/constants/fonts";
 
@@ -42,6 +36,8 @@ export const RegisterAppointmentScreen = () => {
     doctorName?: string;
     doctorSpecialty?: string;
     price?: string;
+    // veio da folha do médico, que deu lugar a esta tela
+    fromDoctor?: string;
   }>();
   const doctorId = params.doctorId ?? "";
 
@@ -67,6 +63,8 @@ export const RegisterAppointmentScreen = () => {
     prevStep,
     goToStep,
     reloadAvailability,
+    refreshAvailability,
+    refreshingAvailability,
     validateCurrentStep,
   } = useRegisterAppointmentForm(t, doctorId);
 
@@ -119,11 +117,29 @@ export const RegisterAppointmentScreen = () => {
     if (createdAppointmentId !== undefined) {
       router.replace("/(tabs)/list");
     } else if (currentStep === 0) {
-      router.back();
+      if (params.fromDoctor && doctorId) {
+        // a folha do médico foi trocada por esta tela: voltar abre a folha de novo
+        router.replace({ pathname: "/(doctor)/[id]", params: { id: doctorId } } as never);
+      } else if (router.canGoBack()) {
+        router.back();
+      } else {
+        // aberta sem histórico (link direto ou app recarregado nesta tela): volta para o início
+        router.replace("/(tabs)/home");
+      }
     } else {
       prevStep();
     }
   };
+
+  // o voltar do Android segue o mesmo caminho do botão da tela (passo anterior ou folha do médico)
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      handleBack();
+      return true;
+    });
+    return () => subscription.remove();
+  });
+
 
   // o pagamento só vale para teleconsulta
   const handleSubmit = async () => {
@@ -195,11 +211,7 @@ export const RegisterAppointmentScreen = () => {
   }
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1"
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      style={{ backgroundColor: theme.surfaceAlt }}
-    >
+    <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
       <ScreenHeader title={t("appointment.title")} onBack={handleBack} />
 
       <View className="px-4 pt-3 pb-2" style={{ backgroundColor: theme.surface }}>
@@ -215,7 +227,21 @@ export const RegisterAppointmentScreen = () => {
         <Stepper steps={steps} currentStep={safeStep} />
       </View>
 
-      <ScrollView className="flex-1 px-4 pt-6" style={{ backgroundColor: theme.surface }}>
+      <KeyboardScroll
+        style={{ backgroundColor: theme.surface }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24 }}
+        // só na escolha do horário: busca de novo os horários livres do médico
+        refreshControl={
+          currentStepKey === "schedule" ? (
+            <RefreshControl
+              refreshing={refreshingAvailability}
+              onRefresh={refreshAvailability}
+              tintColor={theme.primary}
+              colors={[theme.primary]}
+            />
+          ) : undefined
+        }
+      >
         {currentStepKey === "schedule" && (
           <StepSchedule
             data={schedule}
@@ -248,7 +274,7 @@ export const RegisterAppointmentScreen = () => {
         )}
 
         <View className="h-24" />
-      </ScrollView>
+      </KeyboardScroll>
 
       <ScreenFooter>
         {!!submitError && (
@@ -281,6 +307,6 @@ export const RegisterAppointmentScreen = () => {
           </Text>
         </Pressable>
       </ScreenFooter>
-    </KeyboardAvoidingView>
+    </View>
   );
 };

@@ -94,6 +94,10 @@
           "question": "¿Cómo agendar una cita?",
           "answer": "En la pantalla de inicio, toca \"Agendar cita\", elige la especialidad, el médico y un horario disponible."
         },
+        "verification": {
+          "question": "¿Qué es el sello de verificación del médico?",
+          "answer": "Es la confirmación de que el CRM y el RQE del médico fueron verificados ante el consejo. El sello verde muestra la fecha de la última verificación, válida por 30 días. \"Reverificación en curso\" indica que se está haciendo una nueva verificación. Si aparece el aviso amarillo, las credenciales no se pudieron reconfirmar: el médico sigue en la búsqueda, pero tenlo en cuenta."
+        },
         "cancel": {
           "question": "¿Cómo cancelar o reprogramar una cita?",
           "answer": "Accede a \"Citas\" en el menú inferior, abre la cita y toca \"Cancelar\" o \"Reprogramar\". Las cancelaciones con más de 24h de antelación son gratuitas."
@@ -129,7 +133,7 @@
     "permissionCamera": "Habilita el acceso a la cámara en los ajustes del dispositivo.",
     "privacy": "Tu foto solo es visible para ti y para los médicos que te atienden. La ubicación y otros datos de la imagen se eliminan.",
     "errorTitle": "No se pudo guardar la foto",
-    "errorMessage": "Revisa la conexión e inténtalo de nuevo. La foto debe ser JPG o PNG de hasta 5 MB."
+    "errorMessage": "Revisa la conexión e inténtalo de nuevo."
   },
   "edit": {
     "title": "Editar perfil",
@@ -177,5 +181,10 @@
       "failed": "Fallido"
     },
     "installments": "{{count}}x"
+  },
+  "guest": {
+    "title": "Tu perfil",
+    "description": "Inicia sesión para ver tu perfil y acceder a tus datos.",
+    "login": "Iniciar sesión"
   }
 }

@@ -105,7 +105,8 @@
     },
 
     "card": {
-      "online": "Online",
+      "online": "Telemedicine",
+      "inPerson": "In person",
       "joinRoom": "Join room",
       "rate": "Rate appointment",
       "editRating": "Edit rating",

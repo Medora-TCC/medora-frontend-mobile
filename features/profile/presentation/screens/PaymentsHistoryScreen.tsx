@@ -6,6 +6,7 @@ import CreditCard from "lucide-react-native/icons/credit-card";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePaymentsHistory } from "../../hooks/usePaymentsHistory";
 import { PaymentListItem } from "../components/PaymentListItem";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
@@ -29,6 +30,7 @@ const filterByPeriod = (isoDate: string, period: PeriodKey, now = new Date()) =>
 
 export const PaymentsHistoryScreen = () => {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation("profile");
   const [period, setPeriod] = useState<PeriodKey>("all");
   const { payments, status, reload, refresh, refreshing } = usePaymentsHistory();
@@ -62,7 +64,7 @@ export const PaymentsHistoryScreen = () => {
 
       <ScrollView
         className="flex-1 px-4 pt-4"
-        contentContainerStyle={{ paddingBottom: 24 }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={theme.primary} colors={[theme.primary]} />
         }

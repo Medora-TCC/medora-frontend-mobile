@@ -3,6 +3,7 @@ import { fonts } from "@/shared/theme/constants/fonts";
 import { formatCurrency } from "@/shared/utils/currency";
 import CreditCard from "lucide-react-native/icons/credit-card";
 import QrCode from "lucide-react-native/icons/qr-code";
+import { useSpecialtyLabel } from "@/features/doctor/utils/specialtyLabel";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { Payment, PaymentMethod } from "../../types/payment";
@@ -23,6 +24,7 @@ const formatDate = (iso: string) => {
 export const PaymentListItem = ({ payment }: PaymentListItemProps) => {
   const theme = useTheme();
   const { t } = useTranslation("profile");
+  const specialtyLabel = useSpecialtyLabel();
   const isPix = payment.method === PaymentMethod.PIX;
   const Icon = isPix ? QrCode : CreditCard;
 
@@ -50,7 +52,7 @@ export const PaymentListItem = ({ payment }: PaymentListItemProps) => {
           className="text-xs mt-0.5"
           style={{ color: theme.textSecondary, fontFamily: fonts.body }}
         >
-          {[payment.specialty, formatDate(payment.date)].filter(Boolean).join(" • ")}
+          {[payment.specialty && specialtyLabel(payment.specialty), formatDate(payment.date)].filter(Boolean).join(" • ")}
         </Text>
         <Text
           className="text-xs mt-0.5"

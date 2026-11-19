@@ -140,13 +140,16 @@ export const DoctorDetailScreen = () => {
 
     const handleScheduleConsultation = () => {
         if (!doctor) return;
-        router.push({
+        // a folha do médico dá lugar ao agendamento: aberto por cima dela ele viraria modal, e no modal o
+        // teclado cobria os campos do cartão; voltar do agendamento abre a folha de novo (fromDoctor)
+        router.replace({
             pathname: "/(appointment)/book",
             params: {
                 doctorId: doctor.id,
                 doctorName: doctor.name,
                 doctorSpecialty: doctor.specialty,
                 price: doctor.teleconsultationPrice,
+                fromDoctor: "1",
             },
         });
     };

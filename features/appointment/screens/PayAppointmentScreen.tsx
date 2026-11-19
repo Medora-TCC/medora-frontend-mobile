@@ -1,3 +1,4 @@
+import { KeyboardScroll } from "@/shared/components/KeyboardScroll";
 import { useTheme } from "@/providers/ThemeProvider";
 import { Button } from "@/shared/components/Button";
 import { ScreenHeader } from "@/shared/components/ScreenHeader";
@@ -5,7 +6,7 @@ import { ScreenFooter } from "@/shared/components/ScreenFooter";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 import { payAppointment } from "../api/payment";
 import { StepPayment } from "../components/steps/StepPayment";
@@ -67,11 +68,7 @@ export const PayAppointmentScreen = () => {
   };
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1"
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      style={{ backgroundColor: theme.surfaceAlt }}
-    >
+    <View className="flex-1" style={{ backgroundColor: theme.surfaceAlt }}>
       <ScreenHeader
         title={t("myAppointments.pay.title")}
         onBack={() => {
@@ -79,11 +76,14 @@ export const PayAppointmentScreen = () => {
         }}
       />
 
-      <ScrollView className="flex-1 px-4 pt-6" style={{ backgroundColor: theme.surface }}>
+      <KeyboardScroll
+        style={{ backgroundColor: theme.surface }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24 }}
+      >
         <StepPayment data={payment} onChange={setPayment} errors={errors} summary={summary} />
 
         <View className="h-24" />
-      </ScrollView>
+      </KeyboardScroll>
 
       <ScreenFooter>
         {!!submitError && (
@@ -109,6 +109,6 @@ export const PayAppointmentScreen = () => {
           disabled={!params.id}
         />
       </ScreenFooter>
-    </KeyboardAvoidingView>
+    </View>
   );
 };

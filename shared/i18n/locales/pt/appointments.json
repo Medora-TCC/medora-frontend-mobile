@@ -105,7 +105,8 @@
     },
 
     "card": {
-      "online": "Online",
+      "online": "Teleconsulta",
+      "inPerson": "Presencial",
       "joinRoom": "Entrar na sala",
       "rate": "Avaliar consulta",
       "editRating": "Editar avaliação",
