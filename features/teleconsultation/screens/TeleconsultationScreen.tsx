@@ -7,6 +7,7 @@ import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { CallControls } from "../components/CallControls";
+import { CallNotice } from "../components/CallNotice";
 import { ConsentDialog } from "../components/ConsentDialog";
 import { LocalVideoPiP } from "../components/LocalVideoPiP";
 import { RemoteVideoView } from "../components/RemoteVideoView";
@@ -37,6 +38,7 @@ export const TeleconsultationScreen = () => {
     localStream,
     remoteStream,
     status,
+    problem,
     isMicOn,
     isCameraOn,
     toggleMic,
@@ -63,6 +65,7 @@ export const TeleconsultationScreen = () => {
           doctorName={doctorName}
           specialty={doctorSpecialty}
           inCall={status === "in-call"}
+          reconnecting={status === "reconnecting"}
         />
       </SafeAreaView>
 
@@ -74,6 +77,8 @@ export const TeleconsultationScreen = () => {
           isCameraOn={isCameraOn}
           selfName={t("self.label")}
         />
+
+        <CallNotice status={status} problem={problem} />
       </View>
 
       <SafeAreaView edges={["bottom"]} style={{ backgroundColor: darkTheme.surface }}>

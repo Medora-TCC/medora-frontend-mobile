@@ -1,10 +1,19 @@
 {
   "status": {
-    "inCall": "En consulta"
+    "inCall": "En consulta",
+    "reconnecting": "Reconectando"
   },
   "waiting": {
     "title": "Esperando a {{name}}",
     "subtitle": "para entrar a la sala..."
+  },
+  "notice": {
+    "unsupported": "La videollamada solo funciona en la app instalada (APK). En Expo Go no hay cámara ni video.",
+    "permission": "Sin acceso a la cámara o al micrófono. Permítelo en la configuración del teléfono y vuelve a entrar a la sala.",
+    "notAllowed": "No fue posible entrar a esta sala. Verifica que la consulta sea tuya o contacta a soporte.",
+    "busy": "Esta consulta está abierta en otro dispositivo. Intentando entrar de nuevo…",
+    "connection": "Sin conexión con el servidor. Intentando de nuevo…",
+    "reconnecting": "Conexión inestable. Reconectando la llamada…"
   },
   "self": {
     "label": "Tú"

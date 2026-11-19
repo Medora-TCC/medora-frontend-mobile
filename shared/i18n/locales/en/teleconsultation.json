@@ -1,10 +1,19 @@
 {
   "status": {
-    "inCall": "In call"
+    "inCall": "In call",
+    "reconnecting": "Reconnecting"
   },
   "waiting": {
     "title": "Waiting for {{name}}",
     "subtitle": "to join the room..."
+  },
+  "notice": {
+    "unsupported": "Video calls only work in the installed app (APK). Expo Go has no camera or video.",
+    "permission": "No access to the camera or microphone. Allow it in your phone settings and join the room again.",
+    "notAllowed": "Could not join this room. Check that this is your appointment or contact support.",
+    "busy": "This appointment is open on another device. Trying to join again…",
+    "connection": "No connection to the server. Trying again…",
+    "reconnecting": "Unstable connection. Reconnecting the call…"
   },
   "self": {
     "label": "You"

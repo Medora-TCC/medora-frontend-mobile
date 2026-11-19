@@ -11,14 +11,28 @@ import {
   RTCSessionDescription,
   type MediaStream,
 } from "../lib/webrtc";
-import type { CallStatus } from "../types";
+import type { CallProblem, CallStatus } from "../types";
 
 const ICE_SERVERS = {
   iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
 };
 
 const RETRY_MS = 3000;
-const FATAL_ERRORS = ["inválido", "não encontrado", "Acesso negado", "já está em uma sala"];
+// tempo para o médico tentar recuperar a conexão (ele manda uma nova oferta) antes de o app refazer tudo
+const ICE_RECOVER_MS = 8000;
+
+// mensagens do hub (TeleAppointmentHub e validadores) que não adianta repetir: o paciente não pode entrar nesta sala
+const NOT_ALLOWED_ERRORS = [
+  "Usuário inválido",
+  "Perfil",
+  "not a patient",
+  "Patient not found",
+  "not in this appointment",
+  "não encontrada",
+  "Acesso negado",
+];
+const ROOM_NOT_OPEN = "ainda não foi aberta";
+const ROOM_BUSY = "outro participante";
 
 const requestAndroidPermissions = async () => {
   if (Platform.OS !== "android") return true;
@@ -28,6 +42,8 @@ const requestAndroidPermissions = async () => {
   ]);
   return Object.values(res).every((r) => r === PermissionsAndroid.RESULTS.GRANTED);
 };
+
+class PermissionDeniedError extends Error {}
 
 type Options = {
   enabled?: boolean;
@@ -45,6 +61,7 @@ export const useTeleconsultation = ({
   const [localStream, setLocalStream] = useState<MediaStream | null>(null);
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
   const [status, setStatus] = useState<CallStatus>("connecting");
+  const [problem, setProblem] = useState<CallProblem | null>(null);
   const [isMicOn, setIsMicOn] = useState(true);
   const [isCameraOn, setIsCameraOn] = useState(true);
   const [unreadMessages] = useState(0);
@@ -60,15 +77,24 @@ export const useTeleconsultation = ({
     getTokenRef.current = getAccessToken;
   }, [getAccessToken]);
 
+  // derruba a chamada e entra de novo na sala com uma conexão nova; ao entrar, o médico recebe
+  // "paciente entrou" e manda a oferta outra vez
+  const restartSession = useCallback(() => {
+    if (!endedRef.current) setSession((s) => s + 1);
+  }, []);
+
   useEffect(() => {
     if (!enabled || !meetingCode) return;
     endedRef.current = false;
+    setProblem(null);
 
     if (
       !isWebRTCAvailable || !mediaDevices || !RTCPeerConnection ||
       !RTCIceCandidate || !RTCSessionDescription
     ) {
+      // Expo Go e web não têm o módulo nativo de vídeo
       setStatus("waiting");
+      setProblem("unsupported");
       return;
     }
 
@@ -80,15 +106,33 @@ export const useTeleconsultation = ({
     let active = true;
     let started: MediaStream | null = null;
     let retryTimer: ReturnType<typeof setTimeout> | null = null;
+    let iceTimer: ReturnType<typeof setTimeout> | null = null;
     let remoteDescSet = false;
+    let hasRemote = false;
     const pendingCandidates: any[] = [];
+
+    // um só reinício agendado por vez (onclose e a falha do start podem chegar juntos)
+    const scheduleRestart = () => {
+      if (retryTimer) clearTimeout(retryTimer);
+      retryTimer = setTimeout(restartSession, RETRY_MS);
+    };
+
+    const clearIceTimer = () => {
+      if (iceTimer) clearTimeout(iceTimer);
+      iceTimer = null;
+    };
 
     const start = async () => {
       askingPermissionRef.current = true;
       try {
-        if (!(await requestAndroidPermissions())) throw new Error("permissão negada");
+        if (!(await requestAndroidPermissions())) throw new PermissionDeniedError();
 
-        const stream = await devices.getUserMedia({ audio: true, video: { facingMode: "user" } });
+        let stream: MediaStream;
+        try {
+          stream = await devices.getUserMedia({ audio: true, video: { facingMode: "user" } });
+        } catch {
+          throw new PermissionDeniedError();
+        }
 
         if (!active) {
           stream.getTracks().forEach((t) => t.stop());
@@ -123,6 +167,7 @@ export const useTeleconsultation = ({
         // @ts-ignore — react-native-webrtc
         pc.ontrack = (event: { streams: MediaStream[] }) => {
           if (event.streams[0]) {
+            hasRemote = true;
             setRemoteStream(event.streams[0]);
             setStatus("in-call");
           }
@@ -131,9 +176,32 @@ export const useTeleconsultation = ({
         pc.onicecandidate = (e: { candidate: any }) => {
           if (e.candidate) send("ice-candidate", JSON.stringify(e.candidate));
         };
+        // queda de rede no meio da chamada: avisa e, se o médico não recuperar a conexão, refaz tudo
+        // @ts-ignore
+        pc.oniceconnectionstatechange = () => {
+          if (!active) return;
+          const state = pc.iceConnectionState;
+          if (state === "connected" || state === "completed") {
+            clearIceTimer();
+            if (hasRemote) setStatus("in-call");
+            return;
+          }
+          if ((state === "disconnected" || state === "failed") && hasRemote) {
+            setStatus("reconnecting");
+            if (!iceTimer) {
+              iceTimer = setTimeout(() => {
+                iceTimer = null;
+                const now = pc.iceConnectionState;
+                if (active && now !== "connected" && now !== "completed") restartSession();
+              }, ICE_RECOVER_MS);
+            }
+          }
+        };
 
+        // o médico só entra depois do paciente quando saiu e voltou (recarregou a página ou caiu):
+        // a conexão de vídeo antiga não serve para a nova dele, então o app entra de novo na sala
         connection.on("UserJoined", (role: string) => {
-          if (role === "doctor") send("ready");
+          if (role === "doctor") restartSession();
         });
 
         connection.on("ReceiveSignal", async ({ type, payload }: { type: string; payload: string }) => {
@@ -155,7 +223,10 @@ export const useTeleconsultation = ({
           }
         });
 
-        connection.on("UserLeft", () => {
+        connection.on("UserLeft", (role: string) => {
+          if (role !== "doctor") return;
+          clearIceTimer();
+          hasRemote = false;
           setRemoteStream(null);
           setStatus("waiting");
         });
@@ -164,26 +235,50 @@ export const useTeleconsultation = ({
           if (!active) return;
           try {
             await connection.invoke("JoinRoom", meetingCode);
-            if (active) setStatus("waiting");
+            if (active) {
+              setProblem(null);
+              setStatus("waiting");
+            }
           } catch (err: any) {
             if (!active) return;
             const msg = String(err?.message ?? err);
-            if (FATAL_ERRORS.some((m) => msg.includes(m))) {
+            setStatus("waiting");
+            if (NOT_ALLOWED_ERRORS.some((m) => msg.includes(m))) {
               console.warn("JoinRoom falhou:", msg);
-              setStatus("waiting");
+              setProblem("notAllowed");
               return;
             }
-            setStatus("waiting");
+            // sala ainda fechada é a espera normal pelo médico; o resto aparece na tela enquanto tenta de novo
+            if (msg.includes(ROOM_NOT_OPEN)) setProblem(null);
+            else if (msg.includes(ROOM_BUSY)) setProblem("busy");
+            else setProblem("connection");
             retryTimer = setTimeout(join, RETRY_MS);
           }
         };
 
+        connection.onreconnecting(() => {
+          if (active) setProblem("connection");
+        });
         connection.onreconnected(() => {
           join();
         });
+        connection.onclose(() => {
+          // a reconexão automática desistiu: começa de novo do zero
+          if (active) {
+            setProblem("connection");
+            scheduleRestart();
+          }
+        });
 
         setStatus("waiting");
-        await connection.start();
+        try {
+          await connection.start();
+        } catch {
+          if (!active) return;
+          setProblem("connection");
+          scheduleRestart();
+          return;
+        }
         await join();
       } finally {
         // o AppState volta a 'active' um instante depois do diálogo fechar
@@ -192,13 +287,20 @@ export const useTeleconsultation = ({
     };
 
     start().catch((e) => {
+      if (!active) return;
+      setStatus("waiting");
+      if (e instanceof PermissionDeniedError) {
+        setProblem("permission");
+        return;
+      }
       console.warn("[teleconsulta] start falhou:", e);
-      if (active) setStatus("waiting");
+      setProblem("connection");
     });
 
     return () => {
       active = false;
       if (retryTimer) clearTimeout(retryTimer);
+      clearIceTimer();
       connectionRef.current?.stop().catch(() => { });
       connectionRef.current = null;
       peerConnection.current?.close();
@@ -207,18 +309,18 @@ export const useTeleconsultation = ({
       incall.stop();
       setRemoteStream(null);
     };
-  }, [enabled, meetingCode, apiBase, session]);
+  }, [enabled, meetingCode, apiBase, session, restartSession]);
 
   useEffect(() => {
     let prev = AppState.currentState!;
     const sub = AppState.addEventListener("change", (next) => {
-      if (/inactive|background/.test(prev) && next === "active" && !endedRef.current) {
-        setSession((s) => s + 1);
+      if (/inactive|background/.test(prev) && next === "active" && !askingPermissionRef.current) {
+        restartSession();
       }
       prev = next;
     });
     return () => sub.remove();
-  }, []);
+  }, [restartSession]);
 
   const toggleMic = useCallback(() => {
     localStream?.getAudioTracks().forEach((t) => (t.enabled = !t.enabled));
@@ -243,6 +345,7 @@ export const useTeleconsultation = ({
     localStream,
     remoteStream,
     status,
+    problem,
     isMicOn,
     isCameraOn,
     unreadMessages,
