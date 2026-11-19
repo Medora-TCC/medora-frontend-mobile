@@ -22,7 +22,7 @@ import { PaymentMethod } from "@/shared/types/payment";
 
 export type AvailabilityStatus = "loading" | "ready" | "error";
 
-// o cartão nunca vem preenchido: os dados são digitados a cada pagamento e descartados depois
+// formulário de cartão vazio; os dados digitados são descartados depois do pagamento
 export const EMPTY_PAYMENT: AppointmentPaymentData = {
   paymentMethod: PaymentMethod.CARD,
   cardNumber: "",
@@ -43,12 +43,8 @@ const MP_TEST_CARD: AppointmentPaymentData = {
   cvv: "123",
 };
 
-// só para testes: em desenvolvimento, ou no APK com EXPO_PUBLIC_TEST_CARD=true, o cartão já vem preenchido
-const prefillTestCard = __DEV__ || process.env.EXPO_PUBLIC_TEST_CARD === "true";
-
-export const initialPayment = (): AppointmentPaymentData => ({
-  ...(prefillTestCard ? MP_TEST_CARD : EMPTY_PAYMENT),
-});
+// fase de testes do TCC: o pagamento já abre com o cartão de teste, no Expo e no APK
+export const initialPayment = (): AppointmentPaymentData => ({ ...MP_TEST_CARD });
 
 const upcomingOnly = (days: DayAvailability[], now: number): DayAvailability[] =>
   days
