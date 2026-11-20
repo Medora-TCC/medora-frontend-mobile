@@ -5,7 +5,15 @@
   },
   "waiting": {
     "title": "Aguardando {{name}}",
-    "subtitle": "entrar na sala..."
+    "subtitle": "O médico ainda não entrou na sala. A chamada começa sozinha quando ele entrar."
+  },
+  "left": {
+    "title": "{{name}} saiu da sala",
+    "subtitle": "Aguarde aqui: a chamada volta sozinha quando o médico entrar de novo."
+  },
+  "remote": {
+    "cameraOff": "Câmera do médico desligada",
+    "micOff": "Microfone do médico desligado"
   },
   "notice": {
     "unsupported": "A videochamada só funciona no app instalado (APK). No Expo Go não há câmera nem vídeo.",
@@ -24,6 +32,12 @@
     "stopCamera": "Desligar câmera",
     "startCamera": "Ligar câmera",
     "endCall": "Encerrar chamada"
+  },
+  "leave": {
+    "title": "Sair da teleconsulta?",
+    "message": "A chamada com o médico será encerrada. Você pode entrar de novo enquanto a consulta estiver no horário.",
+    "stay": "Continuar na chamada",
+    "confirm": "Sair"
   },
   "consent": {
     "title": "Antes de entrar na consulta",

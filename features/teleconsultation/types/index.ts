@@ -8,6 +8,13 @@ export type CallProblem =
   | "busy" // a sala está aberta com este paciente em outro aparelho
   | "connection"; // sem conexão com o servidor, tentando de novo
 
+// câmera, microfone e tela de um participante, trocados pelo sinal "media-state" do hub
+export type MediaState = {
+  camera: boolean;
+  mic: boolean;
+  screen: boolean;
+};
+
 export type ChatMessage = {
   id: string;
   author: string;

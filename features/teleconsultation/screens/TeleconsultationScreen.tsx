@@ -1,9 +1,11 @@
 import { useMyAppointments } from "@/features/appointment/hooks/useMyAppointments";
 import { darkTheme } from "@/shared/theme/constants/dark";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { usePreventRemove } from "@react-navigation/native";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { View } from "react-native";
+import { Alert, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { CallControls } from "../components/CallControls";
@@ -15,12 +17,12 @@ import { TeleconsultationHeader } from "../components/TeleconsultationHeader";
 import { useTelemedicineConsent } from "../hooks/useTelemedicineConsent";
 import { useTeleconsultation } from "../hooks/useTeleconsultation";
 
-import * as SecureStore from "expo-secure-store";
 import { getAccessToken } from "@/shared/auth/tokenStore";
 import { BASE_URL } from "@/shared/api/http";
 
 export const TeleconsultationScreen = () => {
   const router = useRouter();
+  const navigation = useNavigation();
   const { t } = useTranslation("teleconsultation");
   const params = useLocalSearchParams<{ id?: string }>();
 
@@ -37,6 +39,8 @@ export const TeleconsultationScreen = () => {
   const {
     localStream,
     remoteStream,
+    remoteMedia,
+    doctorLeft,
     status,
     problem,
     isMicOn,
@@ -51,10 +55,30 @@ export const TeleconsultationScreen = () => {
     getAccessToken: getAccessToken,
   });
 
-  const handleEndCall = () => {
-    endCall();
-    router.back();
-  };
+  const confirmLeave = useCallback(
+    (leave: () => void) => {
+      Alert.alert(t("leave.title"), t("leave.message"), [
+        { text: t("leave.stay"), style: "cancel" },
+        {
+          text: t("leave.confirm"),
+          style: "destructive",
+          onPress: () => {
+            endCall();
+            leave();
+          },
+        },
+      ]);
+    },
+    [t, endCall],
+  );
+
+  // encerrar, voltar pelo gesto, pelo botão do Android ou pela seta: todos perguntam antes de sair
+  // (repetir a mesma ação depois de confirmar não é bloqueada de novo)
+  const handleEndCall = () => router.back();
+
+  usePreventRemove(consented && status !== "ended", ({ data }) => {
+    confirmLeave(() => navigation.dispatch(data.action));
+  });
 
   return (
     <View className="flex-1" style={{ backgroundColor: darkTheme.surface }}>
@@ -70,7 +94,12 @@ export const TeleconsultationScreen = () => {
       </SafeAreaView>
 
       <View className="flex-1">
-        <RemoteVideoView stream={remoteStream} doctorName={doctorName} />
+        <RemoteVideoView
+          stream={remoteStream}
+          doctorName={doctorName}
+          remoteMedia={remoteMedia}
+          doctorLeft={doctorLeft}
+        />
 
         <LocalVideoPiP
           stream={localStream}

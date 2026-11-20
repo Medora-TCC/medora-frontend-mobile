@@ -5,7 +5,15 @@
   },
   "waiting": {
     "title": "Waiting for {{name}}",
-    "subtitle": "to join the room..."
+    "subtitle": "The doctor hasn't joined the room yet. The call starts on its own when they join."
+  },
+  "left": {
+    "title": "{{name}} left the room",
+    "subtitle": "Please wait here: the call resumes on its own when the doctor joins again."
+  },
+  "remote": {
+    "cameraOff": "Doctor's camera is off",
+    "micOff": "Doctor's microphone is off"
   },
   "notice": {
     "unsupported": "Video calls only work in the installed app (APK). Expo Go has no camera or video.",
@@ -24,6 +32,12 @@
     "stopCamera": "Turn camera off",
     "startCamera": "Turn camera on",
     "endCall": "End call"
+  },
+  "leave": {
+    "title": "Leave the teleconsultation?",
+    "message": "The call with the doctor will end. You can join again while the appointment is in progress.",
+    "stay": "Stay in the call",
+    "confirm": "Leave"
   },
   "consent": {
     "title": "Before joining the consultation",

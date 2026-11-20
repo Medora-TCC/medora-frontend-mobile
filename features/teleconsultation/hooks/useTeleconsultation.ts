@@ -11,7 +11,7 @@ import {
   RTCSessionDescription,
   type MediaStream,
 } from "../lib/webrtc";
-import type { CallProblem, CallStatus } from "../types";
+import type { CallProblem, CallStatus, MediaState } from "../types";
 
 const ICE_SERVERS = {
   iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
@@ -33,6 +33,9 @@ const NOT_ALLOWED_ERRORS = [
 ];
 const ROOM_NOT_OPEN = "ainda não foi aberta";
 const ROOM_BUSY = "outro participante";
+
+// o médico avisa pelo sinal "media-state" quando desliga a câmera, o microfone ou apresenta a tela
+const DEFAULT_REMOTE_MEDIA: MediaState = { camera: true, mic: true, screen: false };
 
 const requestAndroidPermissions = async () => {
   if (Platform.OS !== "android") return true;
@@ -64,6 +67,12 @@ export const useTeleconsultation = ({
   const [problem, setProblem] = useState<CallProblem | null>(null);
   const [isMicOn, setIsMicOn] = useState(true);
   const [isCameraOn, setIsCameraOn] = useState(true);
+  const [remoteMedia, setRemoteMedia] = useState<MediaState>(DEFAULT_REMOTE_MEDIA);
+  // o médico esteve na sala e saiu (fechou a aba, caiu)
+  const [doctorLeft, setDoctorLeft] = useState(false);
+  // lidos pela chamada sem recriá-la: um reinício abre trilhas novas e precisa manter mic e câmera como estavam
+  const micOnRef = useRef(true);
+  const cameraOnRef = useRef(true);
   const [unreadMessages] = useState(0);
   const [session, setSession] = useState(0);
   const askingPermissionRef = useRef(false);
@@ -81,6 +90,14 @@ export const useTeleconsultation = ({
   // "paciente entrou" e manda a oferta outra vez
   const restartSession = useCallback(() => {
     if (!endedRef.current) setSession((s) => s + 1);
+  }, []);
+
+  // conta ao médico se o microfone e a câmera do paciente estão ligados
+  const sendMediaState = useCallback(() => {
+    const payload: MediaState = { camera: cameraOnRef.current, mic: micOnRef.current, screen: false };
+    connectionRef.current
+      ?.invoke("SendSignal", { type: "media-state", payload: JSON.stringify(payload) })
+      .catch(() => { });
   }, []);
 
   useEffect(() => {
@@ -139,6 +156,8 @@ export const useTeleconsultation = ({
           return;
         }
         started = stream;
+        stream.getAudioTracks().forEach((t) => (t.enabled = micOnRef.current));
+        stream.getVideoTracks().forEach((t) => (t.enabled = cameraOnRef.current));
         setLocalStream(stream);
         incall.start();
 
@@ -168,6 +187,7 @@ export const useTeleconsultation = ({
         pc.ontrack = (event: { streams: MediaStream[] }) => {
           if (event.streams[0]) {
             hasRemote = true;
+            setDoctorLeft(false);
             setRemoteStream(event.streams[0]);
             setStatus("in-call");
           }
@@ -204,6 +224,14 @@ export const useTeleconsultation = ({
           if (role === "doctor") restartSession();
         });
 
+        const applyRemoteMedia = (payload: string) => {
+          try {
+            setRemoteMedia({ ...DEFAULT_REMOTE_MEDIA, ...JSON.parse(payload) });
+          } catch {
+            // sinal malformado: mantém o último estado
+          }
+        };
+
         connection.on("ReceiveSignal", async ({ type, payload }: { type: string; payload: string }) => {
           try {
             if (type === "offer") {
@@ -217,6 +245,8 @@ export const useTeleconsultation = ({
               const candidate = JSON.parse(payload);
               if (remoteDescSet) await pc.addIceCandidate(new IceCandidate(candidate));
               else pendingCandidates.push(candidate);
+            } else if (type === "media-state") {
+              applyRemoteMedia(payload);
             }
           } catch (e) {
             console.warn("Erro ao tratar sinal", type, e);
@@ -228,6 +258,8 @@ export const useTeleconsultation = ({
           clearIceTimer();
           hasRemote = false;
           setRemoteStream(null);
+          setRemoteMedia(DEFAULT_REMOTE_MEDIA);
+          setDoctorLeft(true);
           setStatus("waiting");
         });
 
@@ -238,6 +270,7 @@ export const useTeleconsultation = ({
             if (active) {
               setProblem(null);
               setStatus("waiting");
+              sendMediaState();
             }
           } catch (err: any) {
             if (!active) return;
@@ -309,7 +342,7 @@ export const useTeleconsultation = ({
       incall.stop();
       setRemoteStream(null);
     };
-  }, [enabled, meetingCode, apiBase, session, restartSession]);
+  }, [enabled, meetingCode, apiBase, session, restartSession, sendMediaState]);
 
   useEffect(() => {
     let prev = AppState.currentState!;
@@ -323,14 +356,18 @@ export const useTeleconsultation = ({
   }, [restartSession]);
 
   const toggleMic = useCallback(() => {
-    localStream?.getAudioTracks().forEach((t) => (t.enabled = !t.enabled));
-    setIsMicOn((v) => !v);
-  }, [localStream]);
+    micOnRef.current = !micOnRef.current;
+    localStream?.getAudioTracks().forEach((t) => (t.enabled = micOnRef.current));
+    setIsMicOn(micOnRef.current);
+    sendMediaState();
+  }, [localStream, sendMediaState]);
 
   const toggleCamera = useCallback(() => {
-    localStream?.getVideoTracks().forEach((t) => (t.enabled = !t.enabled));
-    setIsCameraOn((v) => !v);
-  }, [localStream]);
+    cameraOnRef.current = !cameraOnRef.current;
+    localStream?.getVideoTracks().forEach((t) => (t.enabled = cameraOnRef.current));
+    setIsCameraOn(cameraOnRef.current);
+    sendMediaState();
+  }, [localStream, sendMediaState]);
 
   const endCall = useCallback(() => {
     endedRef.current = true;
@@ -344,6 +381,8 @@ export const useTeleconsultation = ({
   return {
     localStream,
     remoteStream,
+    remoteMedia,
+    doctorLeft,
     status,
     problem,
     isMicOn,
