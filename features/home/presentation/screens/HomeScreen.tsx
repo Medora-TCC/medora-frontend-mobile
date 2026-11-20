@@ -34,10 +34,12 @@ export default function HomeScreen() {
         [appointments, isAuthenticated, now]
     );
 
-    // puxar para atualizar: consultas (card e notificações) e médicos
+    // puxar para atualizar: consultas (card e notificações), médicos e a grade de especialidades
     const [refreshing, setRefreshing] = useState(false);
+    const [refreshCount, setRefreshCount] = useState(0);
     const refresh = async () => {
         setRefreshing(true);
+        setRefreshCount((n) => n + 1);
         try {
             await Promise.all([isAuthenticated ? refreshAppointments() : null, refreshDoctors()]);
         } finally {
@@ -111,7 +113,7 @@ export default function HomeScreen() {
                     />
                 }
             >
-                <HomeSpecialtiesSection />
+                <HomeSpecialtiesSection refreshCount={refreshCount} />
                 {upcomingAppointment && (
                     <HomeUpcomingAppointmentCard appointment={upcomingAppointment} />
                 )}
