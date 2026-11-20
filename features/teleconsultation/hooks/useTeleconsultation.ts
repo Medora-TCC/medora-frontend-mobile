@@ -146,7 +146,11 @@ export const useTeleconsultation = ({
 
         let stream: MediaStream;
         try {
-          stream = await devices.getUserMedia({ audio: true, video: { facingMode: "user" } });
+          // sem resolução o Android manda 640x480, que fica borrado na tela do médico
+          stream = await devices.getUserMedia({
+            audio: true,
+            video: { facingMode: "user", width: 1280, height: 720, frameRate: 30 },
+          });
         } catch {
           throw new PermissionDeniedError();
         }
