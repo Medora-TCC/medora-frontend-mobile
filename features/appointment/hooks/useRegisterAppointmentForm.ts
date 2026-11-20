@@ -33,10 +33,10 @@ export const EMPTY_PAYMENT: AppointmentPaymentData = {
   installments: "1",
 };
 
-// cartão de teste público do Mercado Pago (Mastercard); titular "APRO" faz o pagamento ser aprovado
+// cartão de teste público do Mercado Pago (Visa); titular "APRO" faz o pagamento ser aprovado
 const MP_TEST_CARD: AppointmentPaymentData = {
   ...EMPTY_PAYMENT,
-  cardNumber: "5031 4332 1540 6351",
+  cardNumber: "4235 6477 2802 5682",
   cardHolder: "APRO",
   cardholderCpf: "123.456.789-09",
   expirationDate: "11/30",
