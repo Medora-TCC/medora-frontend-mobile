@@ -11,11 +11,12 @@ import type { MediaState } from "../types";
 type Props = {
   stream: MediaStream | null;
   doctorName: string;
+  doctorImage?: string;
   remoteMedia: MediaState;
   doctorLeft: boolean;
 };
 
-export const RemoteVideoView = ({ stream, doctorName, remoteMedia, doctorLeft }: Props) => {
+export const RemoteVideoView = ({ stream, doctorName, doctorImage, remoteMedia, doctorLeft }: Props) => {
   const { t } = useTranslation("teleconsultation");
 
   // com a câmera desligada o vídeo chega preto: mostra a foto e o aviso no lugar
@@ -44,7 +45,7 @@ export const RemoteVideoView = ({ stream, doctorName, remoteMedia, doctorLeft }:
 
       {!showVideo && (
         <View className="absolute inset-0 items-center justify-center px-8">
-          <Avatar name={doctorName} size="xl" />
+          <Avatar name={doctorName} uri={doctorImage} size="xl" />
           <Text
             className="mt-4 text-center"
             style={{

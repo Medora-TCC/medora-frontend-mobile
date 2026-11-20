@@ -9,6 +9,18 @@ import {
 } from "../types/doctor";
 import { DOCTOR_PROFILE_SAMPLE } from "./doctorProfileSample";
 
+// sem a versão da foto (a lista de consultas não manda), o endereço muda a cada vez que o app abre:
+// pula o cache da imagem no celular sem baixar a foto de novo a cada tela
+const APP_SESSION = Date.now();
+
+/**
+ * Endereço da foto do médico (pública no app: ele escolheu enviar sabendo disso).
+ * O ?v= muda quando ele troca a foto: a API deixa a imagem 5 min em cache e o endereço novo pula esse cache.
+ * Sem foto a API responde 404 e o Avatar mostra as iniciais.
+ */
+export const doctorPhotoUrl = (doctorId: string, photoVersion?: number | null) =>
+  `${BASE_URL}/api/v1/Doctor/${doctorId}/photo?v=${photoVersion ?? `s${APP_SESSION}`}`;
+
 export interface UserLocation {
   latitude: number;
   longitude: number;
@@ -143,11 +155,7 @@ const toDoctor = (
     specialties,
     specialty: specialties.join(", "),
     location,
-    // a foto do médico é pública no app (ele escolheu enviar sabendo disso)
-    // ?v= muda quando ele troca a foto: a API deixa a imagem 5 min em cache e o endereço novo pula esse cache
-    image: item.hasPhoto
-      ? `${BASE_URL}/api/v1/Doctor/${item.id}/photo${item.photoVersion ? `?v=${item.photoVersion}` : ""}`
-      : undefined,
+    image: item.hasPhoto ? doctorPhotoUrl(item.id, item.photoVersion) : undefined,
     isFavorite: false,
     presentialConsultation: item.inPerson,
     teleconsultation: item.online,

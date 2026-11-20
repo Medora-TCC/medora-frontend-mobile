@@ -97,6 +97,7 @@ export const TeleconsultationScreen = () => {
         <RemoteVideoView
           stream={remoteStream}
           doctorName={doctorName}
+          doctorImage={appointment?.doctorImage}
           remoteMedia={remoteMedia}
           doctorLeft={doctorLeft}
         />
