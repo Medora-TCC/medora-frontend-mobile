@@ -19,7 +19,7 @@ export const RemoteVideoView = ({ stream, doctorName, remoteMedia, doctorLeft }:
   const { t } = useTranslation("teleconsultation");
 
   // com a câmera desligada o vídeo chega preto: mostra a foto e o aviso no lugar
-  const showVideo = !!stream && !!RTCView && (remoteMedia.camera || remoteMedia.screen);
+  const showVideo = !!stream && !!RTCView && remoteMedia.camera;
 
   let title = t("waiting.title", { name: doctorName });
   let subtitle = t("waiting.subtitle");
@@ -37,8 +37,7 @@ export const RemoteVideoView = ({ stream, doctorName, remoteMedia, doctorLeft }:
       {stream && RTCView && (
         <RTCView
           streamURL={stream.toURL()}
-          // a tela compartilhada não pode ser cortada; a câmera preenche o espaço
-          objectFit={remoteMedia.screen ? "contain" : "cover"}
+          objectFit="cover"
           style={{ flex: 1, backgroundColor: darkTheme.surface, opacity: showVideo ? 1 : 0 }}
         />
       )}

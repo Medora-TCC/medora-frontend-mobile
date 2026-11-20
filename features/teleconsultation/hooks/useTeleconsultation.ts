@@ -34,8 +34,8 @@ const NOT_ALLOWED_ERRORS = [
 const ROOM_NOT_OPEN = "ainda não foi aberta";
 const ROOM_BUSY = "outro participante";
 
-// o médico avisa pelo sinal "media-state" quando desliga a câmera, o microfone ou apresenta a tela
-const DEFAULT_REMOTE_MEDIA: MediaState = { camera: true, mic: true, screen: false };
+// o médico avisa pelo sinal "media-state" quando desliga a câmera ou o microfone
+const DEFAULT_REMOTE_MEDIA: MediaState = { camera: true, mic: true };
 
 const requestAndroidPermissions = async () => {
   if (Platform.OS !== "android") return true;
@@ -94,7 +94,7 @@ export const useTeleconsultation = ({
 
   // conta ao médico se o microfone e a câmera do paciente estão ligados
   const sendMediaState = useCallback(() => {
-    const payload: MediaState = { camera: cameraOnRef.current, mic: micOnRef.current, screen: false };
+    const payload: MediaState = { camera: cameraOnRef.current, mic: micOnRef.current };
     connectionRef.current
       ?.invoke("SendSignal", { type: "media-state", payload: JSON.stringify(payload) })
       .catch(() => { });
