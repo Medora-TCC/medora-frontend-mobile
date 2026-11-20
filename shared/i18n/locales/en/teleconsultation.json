@@ -21,7 +21,8 @@
     "notAllowed": "Could not join this room. Check that this is your appointment or contact support.",
     "busy": "This appointment is open on another device. Trying to join again…",
     "connection": "No connection to the server. Trying again…",
-    "reconnecting": "Unstable connection. Reconnecting the call…"
+    "reconnecting": "Unstable connection. Reconnecting the call…",
+    "finished": "This appointment has already ended."
   },
   "self": {
     "label": "You"
@@ -38,6 +39,17 @@
     "message": "The call with the doctor will end. You can join again while the appointment is in progress.",
     "stay": "Stay in the call",
     "confirm": "Leave"
+  },
+  "finished": {
+    "completed": {
+      "title": "Appointment completed",
+      "subtitle": "The doctor has completed the appointment. Details and rating are in My appointments."
+    },
+    "ended": {
+      "title": "Teleconsultation ended",
+      "subtitle": "The time for this teleconsultation is over and the room no longer opens."
+    },
+    "back": "Back"
   },
   "consent": {
     "title": "Before joining the consultation",

@@ -32,6 +32,8 @@ const NOT_ALLOWED_ERRORS = [
   "Acesso negado",
 ];
 const ROOM_NOT_OPEN = "ainda não foi aberta";
+// consulta concluída (deixa de estar confirmada) ou horário encerrado: o hub recusa a entrada de vez
+const ROOM_FINISHED = ["not confirmed", "already ended"];
 const ROOM_BUSY = "outro participante";
 
 // o médico avisa pelo sinal "media-state" quando desliga a câmera ou o microfone
@@ -53,6 +55,8 @@ type Options = {
   meetingCode: string;
   apiBase: string;
   getAccessToken: () => string | null;
+  // o médico saiu ou a sala recusou por ter acabado: a tela confere se a consulta foi concluída
+  onCheckStatus?: () => void;
 };
 
 export const useTeleconsultation = ({
@@ -60,6 +64,7 @@ export const useTeleconsultation = ({
   meetingCode,
   apiBase,
   getAccessToken,
+  onCheckStatus,
 }: Options) => {
   const [localStream, setLocalStream] = useState<MediaStream | null>(null);
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
@@ -82,9 +87,12 @@ export const useTeleconsultation = ({
   const endedRef = useRef(false);
   const getTokenRef = useRef(getAccessToken);
 
+  const onCheckStatusRef = useRef(onCheckStatus);
+
   useEffect(() => {
     getTokenRef.current = getAccessToken;
-  }, [getAccessToken]);
+    onCheckStatusRef.current = onCheckStatus;
+  }, [getAccessToken, onCheckStatus]);
 
   // derruba a chamada e entra de novo na sala com uma conexão nova; ao entrar, o médico recebe
   // "paciente entrou" e manda a oferta outra vez
@@ -265,6 +273,7 @@ export const useTeleconsultation = ({
           setRemoteMedia(DEFAULT_REMOTE_MEDIA);
           setDoctorLeft(true);
           setStatus("waiting");
+          onCheckStatusRef.current?.();
         });
 
         const join = async () => {
@@ -280,6 +289,11 @@ export const useTeleconsultation = ({
             if (!active) return;
             const msg = String(err?.message ?? err);
             setStatus("waiting");
+            if (ROOM_FINISHED.some((m) => msg.includes(m))) {
+              setProblem("finished");
+              onCheckStatusRef.current?.();
+              return;
+            }
             if (NOT_ALLOWED_ERRORS.some((m) => msg.includes(m))) {
               console.warn("JoinRoom falhou:", msg);
               setProblem("notAllowed");

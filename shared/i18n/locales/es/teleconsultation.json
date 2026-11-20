@@ -21,7 +21,8 @@
     "notAllowed": "No fue posible entrar a esta sala. Verifica que la consulta sea tuya o contacta a soporte.",
     "busy": "Esta consulta está abierta en otro dispositivo. Intentando entrar de nuevo…",
     "connection": "Sin conexión con el servidor. Intentando de nuevo…",
-    "reconnecting": "Conexión inestable. Reconectando la llamada…"
+    "reconnecting": "Conexión inestable. Reconectando la llamada…",
+    "finished": "Esta consulta ya terminó."
   },
   "self": {
     "label": "Tú"
@@ -38,6 +39,17 @@
     "message": "La llamada con el médico terminará. Puedes volver a entrar mientras la consulta esté en horario.",
     "stay": "Seguir en la llamada",
     "confirm": "Salir"
+  },
+  "finished": {
+    "completed": {
+      "title": "Consulta concluida",
+      "subtitle": "El médico concluyó la atención. Los detalles y la evaluación están en Mis consultas."
+    },
+    "ended": {
+      "title": "Teleconsulta finalizada",
+      "subtitle": "El horario de esta teleconsulta ya terminó y la sala no se abre más."
+    },
+    "back": "Volver"
   },
   "consent": {
     "title": "Antes de entrar a la consulta",

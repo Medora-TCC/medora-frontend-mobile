@@ -1,4 +1,5 @@
 import { useMyAppointments } from "@/features/appointment/hooks/useMyAppointments";
+import { AppointmentStatus } from "@/features/appointment/types/myAppointment";
 import { darkTheme } from "@/shared/theme/constants/dark";
 import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -9,6 +10,7 @@ import { Alert, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { CallControls } from "../components/CallControls";
+import { CallFinished } from "../components/CallFinished";
 import { CallNotice } from "../components/CallNotice";
 import { ConsentDialog } from "../components/ConsentDialog";
 import { LocalVideoPiP } from "../components/LocalVideoPiP";
@@ -27,8 +29,10 @@ export const TeleconsultationScreen = () => {
   const params = useLocalSearchParams<{ id?: string }>();
 
   // não existe GET de uma consulta só: busca a lista e procura pelo id (como no detalhe)
-  const { appointments } = useMyAppointments();
+  const { appointments, refresh } = useMyAppointments();
   const appointment = appointments.find((a) => a.id === params.id);
+  // concluída pelo médico (aparece ao recarregar a lista quando ele sai da sala)
+  const completed = appointment?.status === AppointmentStatus.Completed;
   const doctorName = appointment?.doctorName ?? "";
   const doctorSpecialty = appointment?.doctorSpecialty ?? "";
 
@@ -49,11 +53,16 @@ export const TeleconsultationScreen = () => {
     toggleCamera,
     endCall,
   } = useTeleconsultation({
-    enabled: consented && !!meetingCode,
+    // consulta concluída: desliga câmera, microfone e a conexão com a sala
+    enabled: consented && !!meetingCode && !completed,
     meetingCode: meetingCode ?? "",
-    apiBase: BASE_URL, 
+    apiBase: BASE_URL,
     getAccessToken: getAccessToken,
+    onCheckStatus: refresh,
   });
+
+  // a sala recusou a entrada porque a consulta acabou (a lista recarregada diz se foi concluída)
+  const finished = completed || problem === "finished";
 
   const confirmLeave = useCallback(
     (leave: () => void) => {
@@ -76,7 +85,7 @@ export const TeleconsultationScreen = () => {
   // (repetir a mesma ação depois de confirmar não é bloqueada de novo)
   const handleEndCall = () => router.back();
 
-  usePreventRemove(consented && status !== "ended", ({ data }) => {
+  usePreventRemove(consented && status !== "ended" && !finished, ({ data }) => {
     confirmLeave(() => navigation.dispatch(data.action));
   });
 
@@ -121,7 +130,9 @@ export const TeleconsultationScreen = () => {
         />
       </SafeAreaView>
 
-      {!consented && (
+      {finished && <CallFinished completed={completed} onBack={() => router.back()} />}
+
+      {!consented && !finished && (
         <ConsentDialog
           state={consent.state}
           term={consent.term}

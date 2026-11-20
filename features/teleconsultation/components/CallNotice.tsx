@@ -11,7 +11,7 @@ type Props = {
 };
 
 // problemas que não se resolvem sozinhos (vermelho); os outros o app está tentando resolver (amarelo)
-const BLOCKING: CallProblem[] = ["unsupported", "permission", "notAllowed"];
+const BLOCKING: CallProblem[] = ["unsupported", "permission", "notAllowed", "finished"];
 
 // aviso sobre o vídeo quando a chamada não pode seguir ou a conexão caiu, no lugar de só "aguardando"
 export const CallNotice = ({ status, problem }: Props) => {

@@ -6,6 +6,7 @@ export type CallProblem =
   | "permission" // câmera ou microfone negados
   | "notAllowed" // o servidor recusou a entrada nesta sala
   | "busy" // a sala está aberta com este paciente em outro aparelho
+  | "finished" // a consulta foi concluída ou o horário acabou: não adianta tentar de novo
   | "connection"; // sem conexão com o servidor, tentando de novo
 
 // câmera e microfone de um participante, trocados pelo sinal "media-state" do hub
