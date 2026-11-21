@@ -45,6 +45,8 @@ interface PatientAppointmentOutput {
   type: AvailabilityType;
   doctorId: string;
   doctorName: string;
+  // muda quando o médico troca a foto; null = sem foto (ausente num backend antigo)
+  doctorPhotoVersion?: number | null;
 }
 
 interface GetPatientAppointmentsOutput {
@@ -66,8 +68,13 @@ const toMyAppointment = (item: PatientAppointmentOutput, now: number): MyAppoint
     id: String(item.appointmentId),
     doctorId: item.doctorId,
     doctorName: item.doctorName,
-    // a lista de consultas não diz se o médico tem foto: sem foto a API responde 404 e ficam as iniciais
-    doctorImage: doctorPhotoUrl(item.doctorId),
+    // a versão muda quando o médico troca a foto no portal: o endereço novo não reaproveita a foto antiga
+    // do cache (puxar para atualizar já traz a nova). Sem foto ficam as iniciais; backend antigo sem o
+    // campo: endereço por sessão do app, como antes
+    doctorImage:
+      item.doctorPhotoVersion === null
+        ? undefined
+        : doctorPhotoUrl(item.doctorId, item.doctorPhotoVersion),
     date,
     time,
     meetingCode: item.meetingCode,
