@@ -3,6 +3,7 @@ import { AuthProvider } from "@/features/auth/state/AuthProvider";
 import { usePushNotifications } from "@/features/notifications/usePushNotifications";
 import { PatientProvider } from "@/features/profile/state/PatientProvider";
 import { SplashScreen } from "@/features/splash/presentation/screens/SplashScreen";
+import { setLogoutReason } from "@/shared/auth/logoutReason";
 import { useSessionTimeout } from "@/shared/auth/useSessionTimeout";
 import {
   Inter_400Regular,
@@ -32,6 +33,8 @@ function SessionTimeoutShell({ children }: Readonly<{ children: React.ReactNode 
     if (!isAuthenticated) return;
 
     await signOut();
+    // depois do signOut: ele limpa o motivo (sair pelo menu não mostra aviso)
+    setLogoutReason("inactivity");
     router.replace("/(auth)/login");
   });
 

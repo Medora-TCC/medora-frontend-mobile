@@ -1,4 +1,5 @@
 import { refreshSession, setSessionExpiredHandler } from "@/shared/api/http";
+import { setLogoutReason } from "@/shared/auth/logoutReason";
 import { readRefreshToken } from "@/shared/auth/secureTokenStorage";
 import { createContext, PropsWithChildren, useCallback, useEffect, useState } from "react";
 import { unregisterFromPush } from "@/features/notifications/push";
@@ -49,6 +50,8 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
       await unregisterFromPush().catch(() => {});
       await logoutRequest();
     } finally {
+      // saiu porque quis: sem aviso de sessão encerrada no login, mesmo que a sessão já tivesse caído
+      setLogoutReason(null);
       setStatus("unauthenticated");
     }
   }, []);

@@ -7,6 +7,7 @@ import { Alert, Pressable, Text, View } from "react-native";
 import { login } from "@/features/auth/api/auth";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { ApiError } from "@/shared/api/http";
+import { peekLogoutReason, setLogoutReason, type LogoutReason } from "@/shared/auth/logoutReason";
 import { useLoginAttempts } from "@/shared/auth/useLoginAttempts";
 import { Button } from "@/shared/components/Button";
 import { FormField } from "@/shared/components/FormField";
@@ -33,6 +34,12 @@ export const LoginScreen = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  // por que caiu no login sem pedir (inatividade, sessão encerrada): mostrado uma vez ao abrir a tela
+  const [logoutReason] = useState<LogoutReason | null>(peekLogoutReason);
+
+  useEffect(() => {
+    setLogoutReason(null);
+  }, []);
 
   const { locked, registerFailure, registerSuccess } = useLoginAttempts();
 
@@ -43,6 +50,9 @@ export const LoginScreen = () => {
   const messageForError = (error: unknown) => {
     if (error instanceof ApiError) {
       if (error.status === 401) return t("login.errors.invalidCredentials");
+      if (error.status === 403 && (error.body as { type?: string } | null)?.type === "account_inactive") {
+        return t("login.errors.inactive");
+      }
       if (error.status === 429) return t("login.errors.rateLimited");
       return t("login.errors.generic");
     }
@@ -101,6 +111,27 @@ export const LoginScreen = () => {
           {t("login.subtitle")}
         </Text>
       </View>
+
+      {logoutReason && !notice && errorMessage === "" && (
+        <View
+          accessibilityRole="alert"
+          className="mb-4 rounded-lg border p-3"
+          style={{ backgroundColor: theme.warningSubtle, borderColor: theme.warning }}
+        >
+          <Text
+            className="text-sm text-center"
+            style={{ color: theme.warningText, fontFamily: fonts.bodySemiBold }}
+          >
+            {t(`login.logout.${logoutReason}.title`)}
+          </Text>
+          <Text
+            className="mt-1 text-sm text-center"
+            style={{ color: theme.warningText, fontFamily: fonts.body }}
+          >
+            {t(`login.logout.${logoutReason}.message`)}
+          </Text>
+        </View>
+      )}
 
       {(notice === "passwordReset" || notice === "passwordChanged") && errorMessage === "" && (
         <View
