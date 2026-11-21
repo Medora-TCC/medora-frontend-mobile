@@ -1,9 +1,10 @@
 import { useMyAppointments } from "@/features/appointment/hooks/useMyAppointments";
 import { AppointmentStatus } from "@/features/appointment/types/myAppointment";
 import { darkTheme } from "@/shared/theme/constants/dark";
-import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
+// usePreventRemove vem do expo-router: ele tem a própria cópia da navegação, e o do
+// @react-navigation/native não acha a navegação do app e derruba a tela ao abrir
+import { useLocalSearchParams, useNavigation, usePreventRemove, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { usePreventRemove } from "@react-navigation/native";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, View } from "react-native";
