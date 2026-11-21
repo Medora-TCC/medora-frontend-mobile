@@ -29,6 +29,8 @@ interface DoctorListItemOutput {
   ratingAverage: number | null;
   ratingCount: number;
   hasPhoto?: boolean;
+  // muda quando o médico troca a foto; vai no endereço da foto para não mostrar a antiga do cache
+  photoVersion?: number | null;
   verificationDate: string | null;
   verificationBadge: VerificationBadge | null;
 }
@@ -89,6 +91,7 @@ export interface GetDoctorDetailOutput {
   ratingAverage: number | null;
   ratingCount: number;
   hasPhoto?: boolean;
+  photoVersion?: number | null;
   verificationDate: string | null;
   verificationBadge: VerificationBadge | null;
 }
@@ -126,6 +129,7 @@ const toDoctor = (
     ratingAverage: number | null;
     ratingCount: number;
     hasPhoto?: boolean;
+    photoVersion?: number | null;
     verificationDate: string | null;
     verificationBadge: VerificationBadge | null;
   },
@@ -140,7 +144,10 @@ const toDoctor = (
     specialty: specialties.join(", "),
     location,
     // a foto do médico é pública no app (ele escolheu enviar sabendo disso)
-    image: item.hasPhoto ? `${BASE_URL}/api/v1/Doctor/${item.id}/photo` : undefined,
+    // ?v= muda quando ele troca a foto: a API deixa a imagem 5 min em cache e o endereço novo pula esse cache
+    image: item.hasPhoto
+      ? `${BASE_URL}/api/v1/Doctor/${item.id}/photo${item.photoVersion ? `?v=${item.photoVersion}` : ""}`
+      : undefined,
     isFavorite: false,
     presentialConsultation: item.inPerson,
     teleconsultation: item.online,
