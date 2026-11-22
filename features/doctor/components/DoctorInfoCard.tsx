@@ -77,11 +77,9 @@ export const DoctorInfoCard = ({ doctor, onSchedule, onToggleFavorite }: DoctorI
                         </Pressable>
                     </View>
 
-                    {!!doctor.specialty && (
-                        <Text className="mt-0.5" style={{ color: theme.primary, fontFamily: fonts.bodySemiBold, fontSize: 13 }}>
-                            {joinSpecialties(doctor.specialties, specialtyLabel)}
-                        </Text>
-                    )}
+                    <Text className="mt-0.5" style={{ color: theme.primary, fontFamily: fonts.bodySemiBold, fontSize: 13 }}>
+                        {joinSpecialties(doctor.specialties, specialtyLabel)}
+                    </Text>
                     {!!registry && (
                         <Text className="mt-1" style={{ color: theme.textSecondary, fontFamily: fonts.body, fontSize: 12 }}>
                             {registry}
