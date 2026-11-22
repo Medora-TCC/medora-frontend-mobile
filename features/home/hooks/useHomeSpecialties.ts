@@ -6,7 +6,8 @@ import { createElement, useEffect, useMemo, useState } from "react";
 import { SpecialtyItem } from "../types/SpecialtyItem";
 import { specialtyIcon } from "../utils/specialtyIcon";
 
-export const useHomeSpecialties = () => {
+// refreshCount: muda quando o início é puxado para atualizar, e a contagem de médicos é refeita
+export const useHomeSpecialties = (refreshCount = 0) => {
     // se a API falhar, vem [] e a seção fica vazia (mesmo comportamento dos chips da busca)
     const data = useSpecialties();
     const specialtyLabel = useSpecialtyLabel();
@@ -32,7 +33,7 @@ export const useHomeSpecialties = () => {
         return () => {
             active = false;
         };
-    }, []);
+    }, [refreshCount]);
 
     const specialties = useMemo<SpecialtyItem[]>(
         () =>

@@ -1,10 +1,28 @@
 {
   "status": {
-    "inCall": "In call"
+    "inCall": "In call",
+    "reconnecting": "Reconnecting"
   },
   "waiting": {
     "title": "Waiting for {{name}}",
-    "subtitle": "to join the room..."
+    "subtitle": "The doctor hasn't joined the room yet. The call starts on its own when they join."
+  },
+  "left": {
+    "title": "{{name}} left the room",
+    "subtitle": "Please wait here: the call resumes on its own when the doctor joins again."
+  },
+  "remote": {
+    "cameraOff": "Doctor's camera is off",
+    "micOff": "Doctor's microphone is off"
+  },
+  "notice": {
+    "unsupported": "Video calls only work in the installed app (APK). Expo Go has no camera or video.",
+    "permission": "No access to the camera or microphone. Allow it in your phone settings and join the room again.",
+    "notAllowed": "Could not join this room. Check that this is your appointment or contact support.",
+    "busy": "This appointment is open on another device. Trying to join again…",
+    "connection": "No connection to the server. Trying again…",
+    "reconnecting": "Unstable connection. Reconnecting the call…",
+    "finished": "This appointment has already ended."
   },
   "self": {
     "label": "You"
@@ -15,6 +33,23 @@
     "stopCamera": "Turn camera off",
     "startCamera": "Turn camera on",
     "endCall": "End call"
+  },
+  "leave": {
+    "title": "Leave the teleconsultation?",
+    "message": "The call with the doctor will end. You can join again while the appointment is in progress.",
+    "stay": "Stay in the call",
+    "confirm": "Leave"
+  },
+  "finished": {
+    "completed": {
+      "title": "Appointment completed",
+      "subtitle": "The doctor has completed the appointment. Details and rating are in My appointments."
+    },
+    "ended": {
+      "title": "Teleconsultation ended",
+      "subtitle": "The time for this teleconsultation is over and the room no longer opens."
+    },
+    "back": "Back"
   },
   "consent": {
     "title": "Before joining the consultation",

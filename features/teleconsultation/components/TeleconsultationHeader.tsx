@@ -7,9 +7,10 @@ type Props = {
   doctorName: string;
   specialty: string;
   inCall: boolean;
+  reconnecting?: boolean;
 };
 
-export const TeleconsultationHeader = ({ doctorName, specialty, inCall }: Props) => {
+export const TeleconsultationHeader = ({ doctorName, specialty, inCall, reconnecting = false }: Props) => {
   const { t } = useTranslation("teleconsultation");
 
   return (
@@ -38,19 +39,19 @@ export const TeleconsultationHeader = ({ doctorName, specialty, inCall }: Props)
         </Text>
       </View>
 
-      {inCall && (
+      {(inCall || reconnecting) && (
         <View
           className="px-2 py-1 rounded-sm"
-          style={{ backgroundColor: darkTheme.successSubtle }}
+          style={{ backgroundColor: reconnecting ? darkTheme.warningSubtle : darkTheme.successSubtle }}
         >
           <Text
             style={{
-              color: darkTheme.successText,
+              color: reconnecting ? darkTheme.warningText : darkTheme.successText,
               fontFamily: fonts.bodySemiBold,
               fontSize: 12,
             }}
           >
-            {t("status.inCall")}
+            {t(reconnecting ? "status.reconnecting" : "status.inCall")}
           </Text>
         </View>
       )}

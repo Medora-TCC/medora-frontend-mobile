@@ -1,4 +1,5 @@
 import { AvailabilityType, toAvailabilityType } from "@/features/doctor/api/availability";
+import { doctorPhotoUrl } from "@/features/doctor/api/doctors";
 import { ApiError, request } from "@/shared/api/http";
 import { ConsultationType } from "../types/appointment";
 import { AppointmentStatus, CANCELLABLE_STATUSES, CancellationReason, MyAppointment } from "../types/myAppointment";
@@ -65,6 +66,8 @@ const toMyAppointment = (item: PatientAppointmentOutput, now: number): MyAppoint
     id: String(item.appointmentId),
     doctorId: item.doctorId,
     doctorName: item.doctorName,
+    // a lista de consultas não diz se o médico tem foto: sem foto a API responde 404 e ficam as iniciais
+    doctorImage: doctorPhotoUrl(item.doctorId),
     date,
     time,
     meetingCode: item.meetingCode,

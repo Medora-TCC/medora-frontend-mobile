@@ -22,7 +22,7 @@ import { PaymentMethod } from "@/shared/types/payment";
 
 export type AvailabilityStatus = "loading" | "ready" | "error";
 
-// o cartão nunca vem preenchido: os dados são digitados a cada pagamento e descartados depois
+// formulário de cartão vazio; os dados digitados são descartados depois do pagamento
 export const EMPTY_PAYMENT: AppointmentPaymentData = {
   paymentMethod: PaymentMethod.CARD,
   cardNumber: "",
@@ -32,6 +32,19 @@ export const EMPTY_PAYMENT: AppointmentPaymentData = {
   cvv: "",
   installments: "1",
 };
+
+// cartão de teste público do Mercado Pago (Visa); titular "APRO" faz o pagamento ser aprovado
+const MP_TEST_CARD: AppointmentPaymentData = {
+  ...EMPTY_PAYMENT,
+  cardNumber: "4235 6477 2802 5682",
+  cardHolder: "APRO",
+  cardholderCpf: "123.456.789-09",
+  expirationDate: "11/30",
+  cvv: "123",
+};
+
+// fase de testes do TCC: o pagamento já abre com o cartão de teste, no Expo e no APK
+export const initialPayment = (): AppointmentPaymentData => ({ ...MP_TEST_CARD });
 
 const upcomingOnly = (days: DayAvailability[], now: number): DayAvailability[] =>
   days
@@ -63,7 +76,7 @@ export const useRegisterAppointmentForm = (t: (key: string) => string, doctorId:
     consultationType: ConsultationType.IN_PERSON,
   });
 
-  const [payment, setPayment] = useState<AppointmentPaymentData>({ ...EMPTY_PAYMENT });
+  const [payment, setPayment] = useState<AppointmentPaymentData>(initialPayment);
 
   const [errorsSchedule, setErrorsSchedule] = useState<Record<string, string>>({});
   const [errorsPayment, setErrorsPayment] = useState<Record<string, string>>({});
