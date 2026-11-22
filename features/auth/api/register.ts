@@ -1,7 +1,6 @@
 import { ApiError, persistSession, request } from "@/shared/api/http";
 
 export type Sex = "Male" | "Female" | "Intersex" | "Unknown";
-export type Race = "White" | "Black" | "Yellow" | "Brown" | "Indigenous" | "None";
 
 export interface RegisterPatientInput {
   fullName: string;
@@ -12,7 +11,6 @@ export interface RegisterPatientInput {
   // só dígitos, com DDD
   phone: string;
   sex: Sex;
-  race: Race;
   email: string;
   password: string;
 }

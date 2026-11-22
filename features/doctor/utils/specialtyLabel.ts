@@ -30,5 +30,9 @@ export const useSpecialtyLabel = () => {
   return useCallback((name: string) => t(specialtyKey(name), { defaultValue: titleCase(name) }), [t]);
 };
 
+// médico sem RQE não tem especialidade cadastrada; mostra "Clínico Geral" só como rótulo (não é especialidade gravada)
+const GENERAL_PRACTITIONER = "Clínico Geral";
+
 // várias especialidades numa linha: "Cardiology, Internal Medicine"
-export const joinSpecialties = (names: string[], label: (name: string) => string) => names.map(label).join(", ");
+export const joinSpecialties = (names: string[], label: (name: string) => string) =>
+  names.length > 0 ? names.map(label).join(", ") : label(GENERAL_PRACTITIONER);

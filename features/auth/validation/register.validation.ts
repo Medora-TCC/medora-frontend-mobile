@@ -103,9 +103,5 @@ export const validateStep1 = (data: StepPersonalData, t: (key: string) => string
     errors.sex = t("register.errors.required");
   }
 
-  if (!data.race) {
-    errors.race = t("register.errors.required");
-  }
-
   return errors;
 };
