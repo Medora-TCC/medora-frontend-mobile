@@ -1,4 +1,4 @@
-import type { Race, Sex } from "@/features/auth/api/register";
+import type { Sex } from "@/features/auth/api/register";
 import { useTheme } from "@/providers/ThemeProvider";
 import { ChipSelector } from "@/shared/components/ChipSelector";
 import { FormField } from "@/shared/components/FormField";
@@ -14,12 +14,9 @@ export type StepPersonalData = {
   birthDate: string;
   telephone: string;
   sex?: Sex;
-  race?: Race;
 };
 
 const SEX_OPTIONS: Sex[] = ["Female", "Male", "Intersex", "Unknown"];
-
-const RACE_OPTIONS: Race[] = ["White", "Black", "Brown", "Yellow", "Indigenous", "None"];
 
 type Props = {
   data: StepPersonalData;
@@ -87,15 +84,6 @@ export const StepPersonalData = ({ data, onChange, errors = {}, onBlurField, }: 
           onChange={(sex) => onChange({ ...data, sex })}
           error={!!errors.sex}
           options={SEX_OPTIONS.map((value) => ({ value, label: t(`register.sex.${value}`) }))}
-        />
-      </FormField>
-
-      <FormField label={t("register.step1.race")} error={errors.race}>
-        <ChipSelector
-          value={data.race}
-          onChange={(race) => onChange({ ...data, race })}
-          error={!!errors.race}
-          options={RACE_OPTIONS.map((value) => ({ value, label: t(`register.race.${value}`) }))}
         />
       </FormField>
     </View>

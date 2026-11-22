@@ -82,7 +82,7 @@ export const RegisterScreen = () => {
 
 
   const handleSubmit = async () => {
-    if (!personalData.sex || !personalData.race) return;
+    if (!personalData.sex) return;
 
     const [day, month, year] = personalData.birthDate.split("/");
     const email = access.email.trim();
@@ -96,7 +96,6 @@ export const RegisterScreen = () => {
         birthDate: `${year}-${month}-${day}`,
         phone: personalData.telephone.replaceAll(/\D/g, ""),
         sex: personalData.sex,
-        race: personalData.race,
         email,
         password: access.password,
       });
