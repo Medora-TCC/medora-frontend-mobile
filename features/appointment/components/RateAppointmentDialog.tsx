@@ -46,12 +46,14 @@ export const RateAppointmentDialog = ({
       title={t("myAppointments.rateDialog.title")}
       footer={
         <>
-          <Button
-            title={t("myAppointments.rateDialog.cancel")}
-            onPress={onClose}
-            variant="secondary"
-            disabled={submitting}
-          />
+          {/* enviando: só o botão de avaliar (com o carregando) fica na tela */}
+          {!submitting && (
+            <Button
+              title={t("myAppointments.rateDialog.cancel")}
+              onPress={onClose}
+              variant="secondary"
+            />
+          )}
           <Button
             title={t("myAppointments.rateDialog.submit")}
             onPress={() => canSubmit && onSubmit(rating)}

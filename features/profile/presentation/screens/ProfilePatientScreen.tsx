@@ -186,11 +186,14 @@ export const ProfilePatientScreen = () => {
         title={t("logoutDialog.title")}
         footer={
           <>
-            <Button
-              title={t("logoutDialog.cancel")}
-              variant="secondary"
-              onPress={() => setLogoutOpen(false)}
-            />
+            {/* enviando: só o botão principal (com o carregando) fica, senão ele cresce e empurra o outro para fora */}
+            {!isLoggingOut && (
+              <Button
+                title={t("logoutDialog.cancel")}
+                variant="secondary"
+                onPress={() => setLogoutOpen(false)}
+              />
+            )}
             <Button
               title={t("logoutDialog.confirm")}
               onPress={handleLogoutConfirm}

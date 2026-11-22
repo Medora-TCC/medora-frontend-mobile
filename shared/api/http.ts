@@ -1,4 +1,5 @@
 import { clearRefreshToken, readRefreshToken, saveRefreshToken, } from "@/shared/auth/secureTokenStorage";
+import { setLogoutReason } from "@/shared/auth/logoutReason";
 import { getAccessToken, setAccessToken } from "@/shared/auth/tokenStore";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
@@ -139,6 +140,8 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
       response = await send(await refreshSession());
     } catch {
       await clearSession();
+      // a tela de login explica que a sessão terminou, em vez de só aparecer sem motivo
+      setLogoutReason("sessionEnded");
       onSessionExpired?.();
       throw new ApiError(401, null);
     }

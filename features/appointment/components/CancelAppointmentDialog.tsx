@@ -37,12 +37,14 @@ export const CancelAppointmentDialog = ({
       title={t("myAppointments.cancelDialog.title")}
       footer={
         <>
-          <Button
-            title={t("myAppointments.cancelDialog.keep")}
-            onPress={onClose}
-            variant="secondary"
-            disabled={submitting}
-          />
+          {/* enviando: só o botão principal (com o carregando) fica, senão ele cresce e empurra o outro para fora */}
+          {!submitting && (
+            <Button
+              title={t("myAppointments.cancelDialog.keep")}
+              onPress={onClose}
+              variant="secondary"
+            />
+          )}
           <Button
             title={t("myAppointments.cancelDialog.confirm")}
             onPress={() => onConfirm(appointment.id)}

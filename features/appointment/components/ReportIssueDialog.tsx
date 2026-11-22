@@ -42,12 +42,14 @@ export const ReportIssueDialog = ({
       title={t("myAppointments.issueDialog.title")}
       footer={
         <>
-          <Button
-            title={t("myAppointments.issueDialog.cancel")}
-            onPress={onClose}
-            variant="secondary"
-            disabled={submitting}
-          />
+          {/* enviando: só o botão principal (com o carregando) fica, senão ele cresce e empurra o outro para fora */}
+          {!submitting && (
+            <Button
+              title={t("myAppointments.issueDialog.cancel")}
+              onPress={onClose}
+              variant="secondary"
+            />
+          )}
           <Button
             title={t("myAppointments.issueDialog.submit")}
             onPress={() => reason && onSubmit(reason)}

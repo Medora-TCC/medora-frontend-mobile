@@ -31,7 +31,7 @@ function SessionTimeoutShell({ children }: Readonly<{ children: React.ReactNode 
   const { touch } = useSessionTimeout(async () => {
     if (!isAuthenticated) return;
 
-    await signOut();
+    await signOut("inactivity");
     router.replace("/(auth)/login");
   });
 
